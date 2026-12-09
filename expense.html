@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#000000; --sub:#557273; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --ink:#000000; --sub:#557273; --accent:#1C7F82; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
   --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0;
   --pad:80px; --float-out:24px;
   /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
@@ -221,7 +221,7 @@ ul,ol{padding-left:1.4em}
 }
 
 /* ===== 2026.12.05 Figma 案例頁新排版 ===== */
-:root{--teal:#319D9F}
+:root{--teal:#1C7F82}
 .top{padding-top:32px}
 .hero-img{border-radius:var(--r-l)}
 .info{margin-top:32px;gap:32px;padding-bottom:60px}
@@ -537,7 +537,7 @@ body.ialock{overflow:hidden}
 
 .cards2>.box.span-all{grid-column:1/-1}  /* 2026.12.07：視覺規範兩段合併成一段，佔滿整列 */
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
-   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #319D9F 粗｜標籤、註解 14/20 */
+   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
 .chapter h2{font-size:20px;line-height:28px}
 .brand{font-size:14px;line-height:20px}
@@ -562,19 +562,15 @@ body.ialock{overflow:hidden}
     <div class="left">
       <a class="logo" href="index.html">Ellie<span>.</span></a>
       <div class="links">
-        <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
+        <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="about.html">關於我</a>
       </div>
     </div>
-    <a class="btn" href="#">履歷 PDF
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
-    </a>
     <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
   <div class="mobile-menu">
-    <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
-    <a class="btn" href="#">履歷 PDF ↓</a>
+    <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="about.html">關於我</a>
   </div>
 </nav>
 
@@ -744,67 +740,67 @@ body.ialock{overflow:hidden}
 <text x="916" y="52" font-size="13" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">綠框＝判斷條件</text>
 <text x="796" y="52" font-size="13" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">青綠底＝系統內操作</text>
 <text x="56" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">1. 送單前先看預算</text>
-<rect x="56" y="138.0" width="200" height="64" rx="8" fill="#319D9F"/>
+<rect x="56" y="138.0" width="200" height="64" rx="8" fill="#1C7F82"/>
 <text x="156.0" y="159.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">先看預算</text>
 <text x="156.0" y="181.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">本月／年度剩餘額度</text>
 <path d="M256 170H280" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="280.75" y="138.75" width="138.5" height="62.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<rect x="280.75" y="138.75" width="138.5" height="62.5" rx="7.5" fill="#fff" stroke="#1C7F82" stroke-width="1.5"/>
 <text x="350.0" y="170.0" font-size="16" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">預算夠嗎？</text>
 <path d="M420 170H444M444 140V200M444 140H468M444 200H468" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="468.75" y="116.75" width="94.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<rect x="468.75" y="116.75" width="94.5" height="46.5" rx="7.5" fill="#fff" stroke="#1C7F82" stroke-width="1.5"/>
 <text x="516.0" y="140.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">足夠</text>
 <path d="M564 140H584" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="584" y="116.0" width="160" height="48" rx="8" fill="#319D9F"/>
+<rect x="584" y="116.0" width="160" height="48" rx="8" fill="#1C7F82"/>
 <text x="664.0" y="140.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點「新增」</text>
-<rect x="468.75" y="176.75" width="148.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<rect x="468.75" y="176.75" width="148.5" height="46.5" rx="7.5" fill="#fff" stroke="#1C7F82" stroke-width="1.5"/>
 <text x="543.0" y="200.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">接近上限／超支</text>
 <path d="M618 200H638" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="638" y="176.0" width="200" height="48" rx="8" fill="#319D9F"/>
+<rect x="638" y="176.0" width="200" height="48" rx="8" fill="#1C7F82"/>
 <text x="738.0" y="200.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">金額變橘／紅色提醒</text>
 <path d="M838 200H858" stroke="#D8DCE0" stroke-width="1" fill="none"/>
 <rect x="858.5" y="176.5" width="207" height="47" rx="7.5" fill="#fff" stroke="#B4BBC2" stroke-dasharray="4 4"/>
 <text x="962.0" y="200.0" font-size="15" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">調整金額／改期／知會主管</text>
 <text x="56" y="272" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">2. 請款 4 步</text>
-<rect x="56" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<rect x="56" y="300.0" width="178" height="64" rx="8" fill="#1C7F82"/>
 <text x="145.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">1/4 基本資料</text>
 <path d="M234 332H264" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="264" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<rect x="264" y="300.0" width="178" height="64" rx="8" fill="#1C7F82"/>
 <text x="353.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">2/4 項目資料</text>
 <path d="M442 332H472" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="472" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<rect x="472" y="300.0" width="178" height="64" rx="8" fill="#1C7F82"/>
 <text x="561.0" y="321.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">3/4 請款費用</text>
 <text x="561.0" y="343.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">稅額自動計算 5%</text>
 <path d="M650 332H680" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="680" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<rect x="680" y="300.0" width="178" height="64" rx="8" fill="#1C7F82"/>
 <text x="769.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">4/4 確認</text>
 <path d="M858 332H888" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="888" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<rect x="888" y="300.0" width="178" height="64" rx="8" fill="#1C7F82"/>
 <text x="977.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">送出成功</text>
 <text x="56" y="434" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">3. 審核 4 關</text>
-<rect x="56" y="478.0" width="140" height="64" rx="8" fill="#319D9F"/>
+<rect x="56" y="478.0" width="140" height="64" rx="8" fill="#1C7F82"/>
 <text x="126.0" y="510.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">報價</text>
 <path d="M196 510H216" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="216" y="478.0" width="140" height="64" rx="8" fill="#319D9F"/>
+<rect x="216" y="478.0" width="140" height="64" rx="8" fill="#1C7F82"/>
 <text x="286.0" y="510.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">主管審核</text>
 <path d="M356 510H376" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="376" y="478.0" width="140" height="64" rx="8" fill="#319D9F"/>
+<rect x="376" y="478.0" width="140" height="64" rx="8" fill="#1C7F82"/>
 <text x="446.0" y="510.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">會計審核</text>
 <path d="M516 510H556M556 480V540M556 480H576M556 540H576" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="576.75" y="456.75" width="94.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<rect x="576.75" y="456.75" width="94.5" height="46.5" rx="7.5" fill="#fff" stroke="#1C7F82" stroke-width="1.5"/>
 <text x="624.0" y="480.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">通過</text>
 <path d="M672 480H692" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="692" y="456.0" width="140" height="48" rx="8" fill="#319D9F"/>
+<rect x="692" y="456.0" width="140" height="48" rx="8" fill="#1C7F82"/>
 <text x="762.0" y="480.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">轉請款</text>
 <path d="M832 480H852" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="852" y="456.0" width="214" height="48" rx="8" fill="#319D9F"/>
+<rect x="852" y="456.0" width="214" height="48" rx="8" fill="#1C7F82"/>
 <text x="959.0" y="480.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">移到請款列表</text>
-<rect x="576.75" y="516.75" width="118.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<rect x="576.75" y="516.75" width="118.5" height="46.5" rx="7.5" fill="#fff" stroke="#1C7F82" stroke-width="1.5"/>
 <text x="636.0" y="540.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">任一關退回</text>
 <path d="M696 540H716" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="716" y="516.0" width="116" height="48" rx="8" fill="#319D9F"/>
+<rect x="716" y="516.0" width="116" height="48" rx="8" fill="#1C7F82"/>
 <text x="774.0" y="540.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">修改</text>
 <path d="M832 540H852" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="852" y="516.0" width="214" height="48" rx="8" fill="#319D9F"/>
+<rect x="852" y="516.0" width="214" height="48" rx="8" fill="#1C7F82"/>
 <text x="959.0" y="540.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">重新送出審核</text>
 </svg></div>
         </div>
@@ -820,24 +816,24 @@ body.ialock{overflow:hidden}
 <text x="842" y="44" font-size="14" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">青綠底＝核心流程（第一階段）</text>
 <path d="M56.75 106V310" stroke="#D8DCE0" stroke-width="1" fill="none"/>
 <path d="M56.75 106H76.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="76.75" y="80.0" width="128" height="52" rx="8" fill="#319D9F"/>
+<rect x="76.75" y="80.0" width="128" height="52" rx="8" fill="#1C7F82"/>
 <text x="140.75" y="106.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">費用申請</text>
 <path d="M204.75 106H224.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="224.75" y="86.0" width="168" height="40" rx="8" fill="#319D9F"/>
+<rect x="224.75" y="86.0" width="168" height="40" rx="8" fill="#1C7F82"/>
 <text x="308.75" y="106.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">我的／部門申請單</text>
 <path d="M392.75 106H412.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="412.75" y="86.0" width="169" height="40" rx="8" fill="#319D9F"/>
+<rect x="412.75" y="86.0" width="169" height="40" rx="8" fill="#1C7F82"/>
 <text x="497.25" y="106.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">新增申請（4 步）</text>
 <path d="M581.75 106H601.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="601.75" y="86.0" width="152" height="40" rx="8" fill="#319D9F"/>
+<rect x="601.75" y="86.0" width="152" height="40" rx="8" fill="#1C7F82"/>
 <text x="677.75" y="106.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">送出後查看進度</text>
 <path d="M56.75 174H76.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="76.75" y="148.0" width="128" height="52" rx="8" fill="#319D9F"/>
+<rect x="76.75" y="148.0" width="128" height="52" rx="8" fill="#1C7F82"/>
 <text x="140.75" y="174.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">經費總覽</text>
 <path d="M204.75 174H224.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
-<rect x="224.75" y="154.0" width="104" height="40" rx="8" fill="#319D9F"/>
+<rect x="224.75" y="154.0" width="104" height="40" rx="8" fill="#1C7F82"/>
 <text x="276.75" y="174.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">本月總覽</text>
-<rect x="348.75" y="154.0" width="104" height="40" rx="8" fill="#319D9F"/>
+<rect x="348.75" y="154.0" width="104" height="40" rx="8" fill="#1C7F82"/>
 <text x="400.75" y="174.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">年度總覽</text>
 <path d="M56.75 242H76.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
 <rect x="77.25" y="216.5" width="127" height="51" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
@@ -947,7 +943,6 @@ body.ialock{overflow:hidden}
       <div class="fgroup g-resume">
         <h4>線上履歷</h4>
         <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
-        <a href="#">104</a>
       </div>
       <div class="sp"></div>
       <div class="fgroup g-contact">

@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#000000; --sub:#557273; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --ink:#000000; --sub:#557273; --accent:#1C7F82; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
   --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0;
   --pad:80px; --float-out:24px;
   /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
@@ -221,7 +221,7 @@ ul,ol{padding-left:1.4em}
 }
 
 /* ===== 2026.12.05 Figma 案例頁新排版 ===== */
-:root{--teal:#319D9F}
+:root{--teal:#1C7F82}
 .top{padding-top:32px}
 .hero-img{border-radius:var(--r-l)}
 .info{margin-top:32px;gap:32px;padding-bottom:60px}
@@ -559,7 +559,7 @@ body.ialock{overflow:hidden}
 @media (max-width:559px){.vwork .top{padding-top:16px}.vwork .meta{flex-direction:column}.vsec>.wrap{gap:24px}}
 
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
-   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #319D9F 粗｜標籤、註解 14/20 */
+   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
 .chapter h2{font-size:20px;line-height:28px}
 .brand{font-size:14px;line-height:20px}
@@ -583,19 +583,15 @@ body.ialock{overflow:hidden}
     <div class="left">
       <a class="logo" href="index.html">Ellie<span>.</span></a>
       <div class="links">
-        <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
+        <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="about.html">關於我</a>
       </div>
     </div>
-    <a class="btn" href="#">履歷 PDF
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
-    </a>
     <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
   <div class="mobile-menu">
-    <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
-    <a class="btn" href="#">履歷 PDF ↓</a>
+    <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="about.html">關於我</a>
   </div>
 </nav>
 
@@ -666,7 +662,6 @@ body.ialock{overflow:hidden}
       <div class="fgroup g-resume">
         <h4>線上履歷</h4>
         <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
-        <a href="#">104</a>
       </div>
       <div class="sp"></div>
       <div class="fgroup g-contact">

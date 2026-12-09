@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#000000; --sub:#557273; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --ink:#000000; --sub:#557273; --accent:#1C7F82; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
   --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0;
   --pad:80px; --float-out:24px;
   /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
@@ -220,7 +220,7 @@ ul,ol{padding-left:1.4em}
 }
 
 /* ===== 2026.12.05 Figma 案例頁新排版 ===== */
-:root{--teal:#319D9F}
+:root{--teal:#1C7F82}
 .top{padding-top:32px}
 .hero-img{border-radius:var(--r-l)}
 .info{margin-top:32px;gap:32px;padding-bottom:60px}
@@ -536,7 +536,7 @@ body.ialock{overflow:hidden}
 
 .cards2>.box.span-all{grid-column:1/-1}  /* 2026.12.07：視覺規範兩段合併成一段，佔滿整列 */
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
-   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #319D9F 粗｜標籤、註解 14/20 */
+   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
 .chapter h2{font-size:20px;line-height:28px}
 .brand{font-size:14px;line-height:20px}
@@ -561,19 +561,15 @@ body.ialock{overflow:hidden}
     <div class="left">
       <a class="logo" href="index.html">Ellie<span>.</span></a>
       <div class="links">
-        <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
+        <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="about.html">關於我</a>
       </div>
     </div>
-    <a class="btn" href="#">履歷 PDF
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
-    </a>
     <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
   <div class="mobile-menu">
-    <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
-    <a class="btn" href="#">履歷 PDF ↓</a>
+    <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="about.html">關於我</a>
   </div>
 </nav>
 
@@ -590,7 +586,7 @@ body.ialock{overflow:hidden}
       <div><dt>解法</dt><dd>嵌入 LINE 的請假工具，線上請假加老師補登，匯整成同一份點名單</dd></div>
     </dl>
     <dl class="meta">
-      <div><dt>我的角色</dt><dd>需求訪談、流程設計、UI 設計、測試迭代、網站部署（程式與部署由 Claude 協助）</dd></div>
+      <div><dt>我的角色</dt><dd>流程設計、UI 設計、使用者訪談、測試迭代、網站部署（程式與部署由 Claude 協助）</dd></div>
       <div><dt>使用平台</dt><dd>LINE 內開啟的網頁工具</dd></div>
       <div><dt>專案狀態</dt><dd>已部署上線，與老師進行 3 次訪談（2 次原型回饋、1 次實際操作），尚未正式導入</dd></div>
       <div><dt>使用工具</dt><dd>Figma · Claude · Netlify · Supabase</dd></div>
@@ -721,37 +717,37 @@ body.ialock{overflow:hidden}
 <text x="628" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">3. 點名</text>
 <text x="858" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">4. 另外紀錄</text>
 <path d="M144 164.0H858" stroke="#D8DCE0" stroke-width="1"/>
-<rect x="56" y="132" width="88" height="64" rx="8" fill="#319D9F"/>
+<rect x="56" y="132" width="88" height="64" rx="8" fill="#1C7F82"/>
 <text x="100.0" y="164.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">家長</text>
-<rect x="168" y="132" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="168" y="132" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="271.0" y="164.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">LINE 官方帳號開啟</text>
-<rect x="398" y="132" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="398" y="132" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="501.0" y="153.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">填寫請假／補課資訊</text>
 <text x="501.0" y="175.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">後送出</text>
 <rect x="858.5" y="132.5" width="205" height="63" rx="7.5" fill="#fff" stroke="#B4BBC2" stroke-dasharray="4 4"/>
 <text x="961.0" y="164.0" font-size="15" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">課後請假直接聯繫老師</text>
 <path d="M144 252.0H858" stroke="#D8DCE0" stroke-width="1"/>
-<rect x="56" y="220" width="88" height="64" rx="8" fill="#319D9F"/>
+<rect x="56" y="220" width="88" height="64" rx="8" fill="#1C7F82"/>
 <text x="100.0" y="252.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">系統</text>
-<rect x="168" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="168" y="220" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="271.0" y="252.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">手機號碼辨識家長與孩子</text>
-<rect x="398" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="398" y="220" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="501.0" y="241.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">建立請假紀錄，</text>
 <text x="501.0" y="263.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">發信件至收信夾</text>
-<rect x="628" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="628" y="220" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="731.0" y="241.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">帶入當日點名單，</text>
 <text x="731.0" y="263.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">標為「假」</text>
-<rect x="858" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="858" y="220" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="961.0" y="252.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點名結果累計到出席紀錄</text>
 <path d="M144 340.0H858" stroke="#D8DCE0" stroke-width="1"/>
-<rect x="56" y="308" width="88" height="64" rx="8" fill="#319D9F"/>
+<rect x="56" y="308" width="88" height="64" rx="8" fill="#1C7F82"/>
 <text x="100.0" y="340.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">老師</text>
-<rect x="398" y="308" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="398" y="308" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="501.0" y="340.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">在信件查看，按下已查閱</text>
-<rect x="628" y="308" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="628" y="308" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="731.0" y="329.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點名時直接看到</text>
 <text x="731.0" y="351.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">誰請假、誰補課</text>
-<rect x="858" y="308" width="206" height="64" rx="8" fill="#319D9F"/>
+<rect x="858" y="308" width="206" height="64" rx="8" fill="#1C7F82"/>
 <text x="961.0" y="329.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">補課：手動加入點名單</text>
 <text x="961.0" y="351.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">請假：不點選，記為缺席</text>
 </svg></div>
@@ -770,10 +766,10 @@ body.ialock{overflow:hidden}
 <path d="M56.75 146.75H76.75" stroke="#D8DCE0"/>
 <path d="M56.75 215.75H76.75" stroke="#D8DCE0"/>
 <path d="M56.75 285.75H76.75" stroke="#D8DCE0"/>
-<rect x="76.75" y="120.75" width="88" height="52" rx="8" fill="#319D9F"/>
+<rect x="76.75" y="120.75" width="88" height="52" rx="8" fill="#1C7F82"/>
 <text x="120.75" y="146.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">首頁</text>
 <path d="M164.75 146.75H184.75" stroke="#D8DCE0"/>
-<rect x="184.75" y="126.75" width="135" height="40" rx="8" fill="#319D9F"/>
+<rect x="184.75" y="126.75" width="135" height="40" rx="8" fill="#1C7F82"/>
 <text x="252.25" y="146.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">請假/補課流程</text>
 <path d="M319.75 146.75H339.75" stroke="#D8DCE0"/>
 <rect x="340.25" y="127.25" width="95" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
@@ -798,28 +794,28 @@ body.ialock{overflow:hidden}
 <path d="M564.75 214.75H584.75" stroke="#D8DCE0"/>
 <path d="M564.75 282.75H584.75" stroke="#D8DCE0"/>
 <path d="M564.75 351.75H584.75" stroke="#D8DCE0"/>
-<rect x="584.75" y="120.75" width="88" height="52" rx="8" fill="#319D9F"/>
+<rect x="584.75" y="120.75" width="88" height="52" rx="8" fill="#1C7F82"/>
 <text x="628.75" y="146.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">信件</text>
 <path d="M672.75 146.75H692.75" stroke="#D8DCE0"/>
-<rect x="692.75" y="126.75" width="135" height="40" rx="8" fill="#319D9F"/>
+<rect x="692.75" y="126.75" width="135" height="40" rx="8" fill="#1C7F82"/>
 <text x="760.25" y="146.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">請假/補課信件</text>
-<rect x="584.75" y="188.75" width="108" height="52" rx="8" fill="#319D9F"/>
+<rect x="584.75" y="188.75" width="108" height="52" rx="8" fill="#1C7F82"/>
 <text x="638.75" y="214.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點名單</text>
 <path d="M692.75 214.75H712.75" stroke="#D8DCE0"/>
-<rect x="712.75" y="194.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<rect x="712.75" y="194.75" width="96" height="40" rx="8" fill="#1C7F82"/>
 <text x="760.75" y="214.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">當日點名</text>
-<rect x="828.75" y="194.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<rect x="828.75" y="194.75" width="96" height="40" rx="8" fill="#1C7F82"/>
 <text x="876.75" y="214.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">查詢紀錄</text>
-<rect x="944.75" y="194.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<rect x="944.75" y="194.75" width="96" height="40" rx="8" fill="#1C7F82"/>
 <text x="992.75" y="214.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">加入補課</text>
-<rect x="584.75" y="256.75" width="88" height="52" rx="8" fill="#319D9F"/>
+<rect x="584.75" y="256.75" width="88" height="52" rx="8" fill="#1C7F82"/>
 <text x="628.75" y="282.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">紀錄</text>
 <path d="M672.75 282.75H692.75" stroke="#D8DCE0"/>
-<rect x="692.75" y="262.75" width="135" height="40" rx="8" fill="#319D9F"/>
+<rect x="692.75" y="262.75" width="135" height="40" rx="8" fill="#1C7F82"/>
 <text x="760.25" y="282.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">總覽/每月出席</text>
-<rect x="847.75" y="262.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<rect x="847.75" y="262.75" width="96" height="40" rx="8" fill="#1C7F82"/>
 <text x="895.75" y="282.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">新增學生</text>
-<rect x="963.75" y="262.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<rect x="963.75" y="262.75" width="96" height="40" rx="8" fill="#1C7F82"/>
 <text x="1011.75" y="282.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">學生頁</text>
 <rect x="585.25" y="326.25" width="188" height="51" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
 <text x="679.25" y="351.75" font-size="20" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">管理家長端內容</text>
@@ -1190,7 +1186,6 @@ body.ialock{overflow:hidden}
       <div class="fgroup g-resume">
         <h4>線上履歷</h4>
         <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
-        <a href="#">104</a>
       </div>
       <div class="sp"></div>
       <div class="fgroup g-contact">

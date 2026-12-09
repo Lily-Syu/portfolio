@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#000000; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --ink:#000000; --accent:#1C7F82; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
   --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0; --line-hover:#B4BBC2; --img-bg:#E4E6E9; --gray:#557273; --chip-gray:rgba(7,26,49,.05);
   --pad:80px; --float-out:24px;
   /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
@@ -149,19 +149,15 @@ button{font:inherit;color:inherit}
     <div class="left">
       <a class="logo" href="index.html">Ellie<span>.</span></a>
       <div class="links">
-        <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
+        <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="about.html">關於我</a>
       </div>
     </div>
-    <a class="btn" href="#">履歷 PDF
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
-    </a>
     <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
   <div class="mobile-menu">
-    <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
-    <a class="btn" href="#">履歷 PDF ↓</a>
+    <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="about.html">關於我</a>
   </div>
 </nav>
 
@@ -204,7 +200,6 @@ button{font:inherit;color:inherit}
       <div class="fgroup g-resume">
         <h4>線上履歷</h4>
         <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
-        <a href="#">104</a>
       </div>
       <div class="sp"></div>
       <div class="fgroup g-contact">

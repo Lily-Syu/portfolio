@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#000000; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --ink:#000000; --accent:#1C7F82; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
   --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273;
   --pad:80px; --float-out:24px;
   /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
@@ -102,9 +102,8 @@ a{color:inherit;text-decoration:none}
   .card{height:auto;min-height:260px;align-items:stretch;padding:0 32px;gap:32px;border-radius:var(--r-m)}  /* 2026.12.09：高度改成至少 260，文字多時卡片跟著變高，不會超出 */
   .content{padding:24px 0;gap:20px}  /* 2026.12.09：上方資訊到品牌間距 24 → 20，讓 5 張卡片一樣高 */
   .cover{width:260px;height:auto;min-height:260px}  /* 圖片跟著卡片高度，以 cover 填滿 */
-  .hero{flex-direction:column;align-items:flex-end;gap:24px}
+  .hero{gap:40px}  /* 2026.12.09：照片統一在左側 */
   .photo{width:205px;height:205px}
-  .intro{align-self:stretch}
 }
 
 /* ===== 699px 以下：卡片 520 版、首屏 560 版 ===== */
@@ -113,7 +112,8 @@ a{color:inherit;text-decoration:none}
   .card{flex-direction:column;align-items:stretch;height:auto;padding:24px 0 0;gap:16px;border-radius:var(--r-m)}
   .content{padding:0 24px;gap:24px}
   .cover{width:100%;height:auto;aspect-ratio:16/9}
-  .hero{align-items:flex-end;gap:48px}
+  .hero{flex-direction:column;align-items:center;gap:48px}  /* 699 以下照片在上方置中 */
+  .intro{align-self:stretch}
   .section .wrap{gap:32px}
   .foot-cols{flex-direction:column;gap:24px}
   .foot-cols .sp{display:none}
@@ -157,19 +157,15 @@ a{color:inherit;text-decoration:none}
     <div class="left">
       <a class="logo" href="#">Ellie<span>.</span></a>
       <div class="links">
-        <a href="#uiux">UI/UX</a><a href="visual.html">視覺設計</a><a href="#about">關於我</a>
+        <a href="#uiux">UI/UX</a><a href="visual.html">視覺設計</a><a href="about.html">關於我</a>
       </div>
     </div>
-    <a class="btn" href="#">履歷 PDF
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
-    </a>
     <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
   <div class="mobile-menu">
-    <a href="#uiux">UI/UX</a><a href="visual.html">視覺設計</a><a href="#about">關於我</a>
-    <a class="btn" href="#">履歷 PDF ↓</a>
+    <a href="#uiux">UI/UX</a><a href="visual.html">視覺設計</a><a href="about.html">關於我</a>
   </div>
 </nav>
 
@@ -181,8 +177,8 @@ a{color:inherit;text-decoration:none}
       <div class="role-line">UI/UX 設計師｜產品設計與平面設計背景</div>
     </div>
     <div class="intro-text">
-      <p>6 年以上設計經驗，橫跨產品設計、平面設計與工藝教學。擅長挖掘使用者需求，把複雜的事拆解成清楚好懂的流程，並熟悉規格交付與跨部門溝通。相信這些經歷讓我具備產品設計師的能力。</p>
-      <p>工具為 Figma / Photoshop / Illustrator。近期正為畫室設計一套請假出勤系統的 UI/UX 專案，從需求訪談、流程設計到測試迭代皆由我主導，程式與部署由 Claude 協助完成。</p>
+      <p>6 年以上設計經驗，做過家飾產品設計、平面設計與工藝教學。產品設計與 3D 建模讓我具備空間感，習慣從實際使用情境思考；平面設計讓我擅長掌握視覺層級、排版與配色；第一線觀察與教學經驗，則讓我能從需求出發，把複雜的事拆解成清楚好懂的流程。</p>
+      <p>近期為畫室設計一套請假出勤系統，從流程設計、UI 設計到使用者訪談與測試迭代皆由我主導，並與 Claude 協作完成程式與部署。</p>
     </div>
   </div>
 </header>
@@ -199,7 +195,7 @@ a{color:inherit;text-decoration:none}
         </div>
         <div class="details">
           <p>品牌｜都走走藝術工作室</p>
-          <p>我的角色｜需求訪談、流程與 UI 設計、測試迭代</p>
+          <p>我的角色｜流程與 UI 設計、使用者訪談、測試迭代</p>
         </div>
       </div>
       <div class="cover"><picture><source media="(max-width:699px)" srcset="images/douzozo-home-card-wide.jpg" width="1280" height="720"><img src="images/douzozo-home-card.jpg" width="1200" height="1200" alt="都走走請假系統：家長端請假頁與老師端點名頁" loading="lazy"></picture></div>
@@ -286,7 +282,6 @@ a{color:inherit;text-decoration:none}
       <div class="fgroup g-resume">
         <h4>線上履歷</h4>
         <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
-        <a href="#">104</a>
       </div>
       <div class="sp"></div>
       <div class="fgroup g-contact">
