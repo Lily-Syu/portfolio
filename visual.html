@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>視覺設計｜許雅淨 Ellie</title>
+<meta name="claude:search" content="作品集的視覺設計列表頁，以上圖下文的卡片展示包裝設計作品，點卡片進入各作品頁；白底、青綠色重點。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0; --line-hover:#B4BBC2; --img-bg:#E4E6E9; --gray:#557273; --chip-gray:rgba(7,26,49,.05);
+  --pad:80px; --float-out:24px;
+  /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
+  --r-s:8px; --r-m:24px; --r-l:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+
+/* ===== 導覽列（同首頁） ===== */
+.nav{position:sticky;top:0;z-index:50;background:#fff;transition:background .3s,padding .3s,margin .3s}
+/* 往下捲動後：導覽列變成懸浮卡片（Figma 導覽列區：白底、圓角 8、陰影、內距左右 24、高 80） */
+.nav.scrolled{background:transparent;padding-top:16px;margin-bottom:-32px}
+.nav-inner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;height:64px;transition:height .3s,margin .3s}
+.nav-inner::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5);opacity:0;transition:opacity .3s}
+.nav.scrolled .nav-inner{height:80px}
+.nav.scrolled .nav-inner::before{opacity:1}
+.nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
+.left{display:flex;align-items:center}
+.logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
+.logo span{color:var(--accent)}
+.links{display:flex}
+.links a{font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;border-radius:10px;transition:background .2s,color .2s}
+.links a:hover,.links a:active,.links a:focus-visible,.links a[aria-current="page"]{color:var(--accent-text)}
+.btn{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 24px;background:#000;color:#fff;border-radius:var(--r-s);font-size:16px;line-height:24px;font-weight:500;transition:transform .2s,background .2s}
+.btn:hover,.btn:active,.btn:focus-visible{background:var(--accent);transform:translateY(-2px)}
+.btn svg{width:24px;height:24px}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+.mobile-menu{display:none}
+
+/* ===== 圖片牆 ===== */
+.section{background:#fff}
+.section .wrap{display:flex;flex-direction:column;gap:32px;padding-top:64px;padding-bottom:64px}
+.page-title{display:flex;align-items:baseline;gap:16px}
+.page-title h1{font-size:32px;line-height:40px;font-weight:700}
+.page-title span{font-size:14px;line-height:20px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+/* 作品卡片：上圖下文（參考卡片形式＋網站規範） */
+.work{display:flex;flex-direction:column;gap:8px;text-align:left;background:none;border:none;cursor:pointer;opacity:0;transform:translateY(24px)}
+.work.in{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+.thumb{display:block;width:100%;aspect-ratio:4/3;border-radius:var(--r-l);overflow:hidden;background:var(--img-bg);transition:transform .3s}
+.thumb .ph,.thumb img{width:100%;height:100%;display:grid;place-items:center;object-fit:cover;background:var(--img-bg);color:var(--gray);font-size:14px;transition:transform .4s}
+.work.in:hover .thumb,.work.in:focus-visible .thumb{transform:translateY(-4px)}
+.work:hover .thumb .ph,.work:hover .thumb img{transform:scale(1.03)}
+.work:focus-visible{outline:none}
+.work:focus-visible .thumb{outline:2px solid var(--accent-text);outline-offset:4px}
+.info{display:flex;flex-direction:column;gap:16px}
+.header{display:flex;align-items:baseline;gap:8px}
+.meta{display:flex;align-items:center;gap:12px;flex:none}
+.tag{align-self:flex-start;background:var(--chip-bg);color:var(--chip-ink);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.date{font-size:14px;line-height:20px;color:var(--gray)}
+/* 之後要加：灰色標籤 <span class="chip">插畫</span>、灰色說明 <p class="desc">…</p> */
+.chip{background:var(--chip-gray);color:var(--gray);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.desc{font-size:14px;line-height:20px;color:var(--gray)}
+.work h3{font-size:14px;line-height:22px;font-weight:400;transition:color .2s}
+.work:hover h3,.work:focus-visible h3{color:var(--accent-text)}
+.details{display:flex;flex-direction:column}
+.details p{font-size:14px;line-height:20px}
+
+/* ===== 點開放大 ===== */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:64px 96px 32px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.lb.open{opacity:1;visibility:visible}
+.lb-img{width:min(100%,1000px);max-height:calc(100vh - 180px);aspect-ratio:4/3;border-radius:var(--r-m);overflow:hidden;display:grid;place-items:center;background:var(--ph);color:var(--ph-ink);font-size:16px}
+.lb-img img{width:100%;height:100%;object-fit:contain;background:#111}
+.lb-cap{display:flex;align-items:center;gap:16px;color:#fff;width:min(100%,1000px)}
+.lb-cap h3{flex:1;font-size:16px;line-height:24px;font-weight:700}
+.lb-cap .tag{align-self:center}
+.lb-count{font-size:14px;line-height:20px;color:rgba(255,255,255,.7)}
+.lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:none;border:none;color:#fff;cursor:pointer;border-radius:var(--r-m);transition:color .2s}
+.lb-btn:hover,.lb-btn:focus-visible{color:var(--chip-bg)}
+.lb-btn svg{width:28px;height:28px}
+.lb-close{top:12px;right:16px}
+.lb-prev{left:24px;top:50%;transform:translateY(-50%)}
+.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+
+/* ===== 頁尾（同首頁） ===== */
+.foot .wrap{display:flex;flex-direction:column;gap:16px;padding-top:64px;padding-bottom:80px}
+.foot h2{font-size:20px;line-height:28px;font-weight:700}
+.foot-cols{display:flex;align-items:flex-start}
+.foot-cols .sp{flex:1;min-width:24px}
+.fgroup{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px}
+.fgroup h4{font-size:14px;line-height:22px;font-weight:700}
+.fgroup a{align-self:flex-start;transition:color .2s}
+.fgroup a:hover,.fgroup a:active,.fgroup a:focus-visible{color:var(--accent-text)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail svg{width:20px;height:20px;flex-shrink:0}
+
+/* ===== 響應式（切換點同首頁） ===== */
+@media (max-width:1099px){
+  :root{--pad:60px}
+  .grid{gap:24px}
+}
+@media (max-width:899px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+  .thumb{border-radius:var(--r-m)}  /* 同首頁卡片：899 以下圓角 24 */
+  .lb{padding:64px 72px 32px}
+  .lb-prev{left:12px}.lb-next{right:12px}
+}
+@media (max-width:699px){
+  :root{--pad:40px}
+  .section .wrap{gap:32px}
+  .foot-cols{flex-direction:column;gap:24px}
+  .foot-cols .sp{display:none}
+  .g-works{order:1}.g-contact{order:2}.g-resume{order:3}
+}
+@media (max-width:559px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .details p{font-size:14px;line-height:20px}
+  .page-title h1{font-size:24px;line-height:36px}
+  .links,.nav .btn{display:none}
+  .menu-btn{display:flex}
+  .mobile-menu.open{display:flex;flex-direction:column;padding:0 var(--pad) 16px}
+  .mobile-menu a{padding:12px 16px;border-radius:10px;font-weight:500}
+  .mobile-menu a:not(.btn){transition:background .2s,color .2s}
+  .mobile-menu a:not(.btn):hover,.mobile-menu a:not(.btn):active,.mobile-menu a[aria-current="page"]{color:var(--accent-text)}
+  .mobile-menu .btn{justify-content:center;margin-top:8px}
+  .section .wrap{padding-top:48px;padding-bottom:48px}
+  .foot .wrap{padding-top:48px;padding-bottom:56px}
+  .lb{padding:56px 16px 88px}
+  .lb-prev,.lb-next{top:auto;bottom:20px;transform:none}
+  .lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}
+}
+@media (max-width:430px){:root{--pad:24px;--float-out:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.work{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="left">
+      <a class="logo" href="index.html">Ellie<span>.</span></a>
+      <div class="links">
+        <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
+      </div>
+    </div>
+    <a class="btn" href="#">履歷 PDF
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
+    </a>
+    <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
+    <a class="btn" href="#">履歷 PDF ↓</a>
+  </div>
+</nav>
+
+<main class="section">
+  <div class="wrap">
+    <div class="page-title">
+      <h1>視覺設計</h1>
+    </div>
+
+    <!-- 2026.12.09：先只放故宮兩件，點卡片進入作品頁（不開放大檢視）；其他作品之後再加 -->
+    <div class="grid">
+      <a class="work" href="palace-tea.html"><span class="thumb"><img src="images/palace-tea-thumb.jpg" width="1200" height="900" alt="多寶格造型茶包禮盒外盒：橘色盒身配白色與金色紋樣"></span><span class="info"><span class="header"><span class="meta"><span class="date">2025</span></span><h3>故宮 × 米薩維奇｜多寶格造型茶包禮盒</h3></span></span></a>
+      <a class="work" href="palace-sauerkraut.html"><span class="thumb"><img src="images/sauerkraut-thumb.jpg" width="1200" height="900" alt="酸菜白肉鍋造型茶禮盒：盒面是毛公鼎裝著白菜與肉形石的插畫"></span><span class="info"><span class="header"><span class="meta"><span class="date">2025</span></span><h3>故宮 × 米薩維奇｜酸菜白肉鍋茶禮盒與翠玉白菜茶包</h3></span></span></a>
+    </div>
+  </div>
+</main>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="作品放大檢視">
+  <button class="lb-btn lb-close" type="button" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" aria-label="上一件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="lb-img"></div>
+  <div class="lb-cap"><h3></h3><span class="lb-count"></span></div>
+  <button class="lb-btn lb-next" type="button" aria-label="下一件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>許雅淨 Ellie</h2>
+    <div class="foot-cols">
+      <div class="fgroup">
+        <p>UI/UX 設計師｜產品設計與平面設計背景</p>
+        <p>工具｜Figma / Photoshop / Illustrator</p>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-works">
+        <h4>更多作品</h4>
+        <a href="https://www.behance.net/a194dac2" target="_blank" rel="noopener">Behance</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-resume">
+        <h4>線上履歷</h4>
+        <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
+        <a href="#">104</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-contact">
+        <h4>聯繫我</h4>
+        <a class="mail" href="mailto:if113013@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          if113013@gmail.com
+        </a>
+      </div>
+      <div class="sp"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('touchstart', () => {}, { passive: true });
+const nav = document.querySelector('.nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+
+// 進場：捲動到時從下方淡入
+const works = [...document.querySelectorAll('.work')];
+const lbWorks = works.filter(w => w.tagName === 'BUTTON');  // 連到作品頁的卡片不開放大檢視
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+works.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+// 點開放大
+const lb = document.querySelector('.lb');
+const lbImg = lb.querySelector('.lb-img');
+const lbTitle = lb.querySelector('.lb-cap h3');
+const lbCount = lb.querySelector('.lb-count');
+let cur = 0, lastFocus = null;
+
+function show(i){
+  cur = (i + lbWorks.length) % lbWorks.length;
+  const w = lbWorks[cur];
+  const img = w.querySelector('.thumb img');
+  lbImg.innerHTML = img ? `<img src="${img.getAttribute('src')}" alt="${img.alt}">` : '作品圖片';
+  lbTitle.textContent = w.querySelector('h3').textContent;
+  lbCount.textContent = `${cur + 1} / ${lbWorks.length}`;
+}
+function openLb(i){ lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.body.classList.add('lock'); lb.querySelector('.lb-close').focus(); }
+function closeLb(){ lb.classList.remove('open'); document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus(); }
+
+lbWorks.forEach((w, i) => w.addEventListener('click', () => openLb(i)));
+lb.querySelector('.lb-close').onclick = closeLb;
+lb.querySelector('.lb-prev').onclick = () => show(cur - 1);
+lb.querySelector('.lb-next').onclick = () => show(cur + 1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') show(cur - 1);
+  if (e.key === 'ArrowRight') show(cur + 1);
+});
+// 手機左右滑動切換
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  sx = null;
+});
+</script>
+</body>
+</html>

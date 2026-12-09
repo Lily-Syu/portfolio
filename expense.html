@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC Payline 請款系統｜許雅淨 Ellie</title>
+<meta name="claude:search" content="UI/UX 作品集的案例頁，介紹一個整合請款與預算控管的手機 App 概念設計。依序說明專案背景、使用者、問題定義、設計規劃與反思，版面是白底配青綠色重點與手機畫面。類似設計作品集的 case study 頁面。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000; --sub:#557273; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0;
+  --pad:80px; --float-out:24px;
+  /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
+  --r-s:8px; --r-m:24px; --r-l:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul,ol{padding-left:1.4em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+
+/* ===== 導覽列（同首頁） ===== */
+.nav{position:sticky;top:0;z-index:50;background:#fff;transition:background .3s,padding .3s,margin .3s}
+/* 往下捲動後：導覽列變成懸浮卡片（Figma 導覽列區：白底、圓角 8、陰影、內距左右 24、高 80） */
+.nav.scrolled{background:transparent;padding-top:16px;margin-bottom:-32px}
+.nav-inner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;height:64px;transition:height .3s,margin .3s}
+.nav-inner::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5);opacity:0;transition:opacity .3s}
+.nav.scrolled .nav-inner{height:80px}
+.nav.scrolled .nav-inner::before{opacity:1}
+.nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
+.left{display:flex;align-items:center}
+.logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
+.logo span{color:var(--accent)}
+.links{display:flex}
+.links a{font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;border-radius:10px;transition:color .2s}
+.links a:hover,.links a:active,.links a:focus-visible,.links a[aria-current="page"]{color:var(--accent-text)}
+.btn{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 24px;background:#000;color:#fff;border-radius:var(--r-s);font-size:16px;line-height:24px;font-weight:500;transition:transform .2s,background .2s}
+.btn:hover,.btn:active,.btn:focus-visible{background:var(--accent);transform:translateY(-2px)}
+.btn svg{width:24px;height:24px}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+.mobile-menu{display:none}
+
+/* ===== 主視覺＋專案資訊 ===== */
+.top{padding-top:32px}
+/* 主視覺：框固定 16:9、圓角 24、不加細線；圖片 fill（object-fit:cover）填滿，超出部分裁切 */
+.hero-img{aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:#E4E6E9}
+.hero-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.info{margin-top:40px;display:flex;flex-direction:column;gap:24px;padding-bottom:64px}
+.brand{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
+.info h1{font-size:32px;line-height:40px;font-weight:700;margin-top:8px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid var(--line)}
+.meta dt{font-size:14px;line-height:20px;font-weight:700}
+.meta dd{font-size:14px;line-height:22px;margin-top:4px}
+
+/* ===== 目錄＋內文 ===== */
+
+.toc{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.toc p{font-size:14px;line-height:20px;font-weight:700;margin-bottom:8px}
+.toc a{font-size:14px;line-height:20px;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--sub);transition:color .2s,border-color .2s}
+.toc a:hover,.toc a.on{color:var(--accent-text);border-color:var(--accent-text)}
+.toc a.on{font-weight:700}
+
+.chapter{display:flex;flex-direction:column;gap:48px}
+.chapter>h2{font-size:20px;line-height:28px;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.unit{display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
+.unit h3{font-size:24px;line-height:36px;font-weight:700}
+.unit>p,.box p,.box li{font-size:16px;line-height:26px}
+.label{font-size:14px;line-height:20px;font-weight:700;margin-top:8px}
+
+/* 方框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:28px 32px;display:flex;flex-direction:column;gap:12px}
+.box h4{font-size:16px;line-height:24px;font-weight:700}
+
+/* 問題 → 調整 */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.flow h4{font-size:16px;line-height:24px;font-weight:700;padding:20px 32px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:16px;align-items:center;padding:16px 32px;font-size:16px;line-height:26px}
+.row+.row{border-top:1px solid var(--line)}
+.row svg{width:20px;height:20px;color:var(--accent-text)}
+.row .to{font-weight:700}
+.flow-head{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:16px;padding:16px 32px 0;font-size:14px;line-height:20px;color:var(--sub)}
+
+/* 人物誌 */
+
+.pname{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pname strong{font-size:24px;line-height:36px}
+.tag{background:var(--chip-bg);color:var(--chip-ink);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.pdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin-top:20px;font-size:16px;line-height:26px}
+.pdl dt{font-weight:700}
+
+/* 資訊架構 */
+
+/* 設計規範 */
+
+/* 關鍵洞察 */
+
+/* ===== 頁尾（同首頁） ===== */
+.foot .wrap{display:flex;flex-direction:column;gap:16px;padding-top:64px;padding-bottom:80px}
+.foot h2{font-size:20px;line-height:28px;font-weight:700}
+.foot-cols{display:flex;align-items:flex-start}
+.foot-cols .sp{flex:1;min-width:24px}
+.fgroup{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px}
+.fgroup h4{font-size:14px;line-height:22px;font-weight:700}
+.fgroup a{align-self:flex-start;transition:color .2s}
+.fgroup a:hover,.fgroup a:active,.fgroup a:focus-visible{color:var(--accent-text)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail svg{width:20px;height:20px;flex-shrink:0}
+
+/* ===== 響應式 ===== */
+@media (max-width:1099px){
+  :root{--pad:60px}
+  
+  
+  
+  
+  
+}
+@media (max-width:899px){
+  
+  .toc{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
+  .toc p{display:none}
+  .toc a{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  
+  
+}
+@media (max-width:699px){
+  :root{--pad:40px}
+  .row,.flow-head{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 24px}
+  .flow-head{display:none}
+  .row svg{transform:rotate(90deg)}
+  .flow h4{padding:20px 24px 0}
+  .box{padding:24px}
+  
+  
+  
+  
+  
+  .foot-cols{flex-direction:column;gap:24px}
+  .foot-cols .sp{display:none}
+  .g-works{order:1}.g-contact{order:2}.g-resume{order:3}
+}
+@media (max-width:559px){
+  .info h1{font-size:24px;line-height:36px}
+  .unit h3{font-size:20px;line-height:30px}
+  .links,.nav .btn{display:none}
+  .menu-btn{display:flex}
+  .mobile-menu.open{display:flex;flex-direction:column;padding:0 var(--pad) 16px}
+  .mobile-menu a{padding:12px 16px;border-radius:10px;font-weight:500}
+  .mobile-menu a:not(.btn):hover,.mobile-menu a[aria-current="page"]{color:var(--accent-text)}
+  .mobile-menu .btn{justify-content:center;margin-top:8px}
+  .meta{grid-template-columns:minmax(0,1fr)}
+  
+  
+  
+  .foot .wrap{padding-top:48px;padding-bottom:56px}
+}
+@media (max-width:430px){:root{--pad:24px;--float-out:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== 修改稿新增元件（數值照全站設計規範） ===== */
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats b{font-size:32px;line-height:40px;font-weight:700;color:var(--accent-text)}
+.stats span{font-size:14px;line-height:20px;color:var(--sub)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards2,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+.pull{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:28px 32px;display:flex;flex-direction:column;gap:8px}
+.pull blockquote{font-size:24px;line-height:36px;font-weight:700}
+.pull figcaption{font-size:14px;line-height:20px;color:var(--sub)}
+.chip{background:rgba(7,26,49,.05);color:var(--sub);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 32px;align-items:center}
+.vrow+.vrow{border-top:1px solid var(--line)}
+.vrow>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:16px;line-height:26px}
+.vrow p{font-size:16px;line-height:26px}
+.box.hl{border-color:var(--accent-text)}
+
+.steps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;font-size:16px;line-height:26px}
+.steps dt{font-weight:700;white-space:nowrap}
+
+@media (max-width:699px){
+  .cards3,.cards2,.pair{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 24px}
+  .pull{padding:24px}
+  .pull blockquote{font-size:20px;line-height:30px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:4px}
+  .steps dd{margin-bottom:8px}
+  
+}
+
+/* ===== 文字＋分隔線（需要內部分隔線的內容不加外框；線條統一 #D8DCE0） ===== */
+.flow{background:none;border:none;border-radius:0;overflow:visible;border-top:1px solid var(--line)}
+.flow h4{padding:16px 0 4px}
+.flow-head{padding:12px 0 0}
+.row{padding:16px 0;border-bottom:1px solid var(--line)}
+.row+.row{border-top:none}
+.flow:has(>h4){border-top:none}
+.flow h4+.row{border-top:1px solid var(--line)}
+.vrow{padding:16px 0;border-bottom:1px solid var(--line)}
+.vrow+.vrow{border-top:none}
+.cards3>.box,.cards2>.box{background:none;border:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0;gap:8px}
+.cards3,.cards2{gap:24px 32px}
+.sep{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.sep h4{font-size:16px;line-height:24px;font-weight:700}
+.sep p{font-size:16px;line-height:26px}
+.lined{display:flex;flex-direction:column;gap:8px}
+.lined h4{font-size:16px;line-height:24px;font-weight:700}
+.lined .steps{gap:0 24px;border-bottom:1px solid var(--line)}
+.lined .steps>dt,.lined .steps>dd{border-top:1px solid var(--line);padding:12px 0}
+.pull{background:none;border:none;border-radius:0;padding:0}
+@media (max-width:699px){
+  .row,.vrow{padding:14px 0}
+  .flow h4{padding:16px 0 4px}
+  .lined .steps>dd{border-top:none;padding-top:0}
+  .cards3,.cards2{gap:24px}
+}
+
+/* ===== 2026.12.05 Figma 案例頁新排版 ===== */
+:root{--teal:#319D9F}
+.top{padding-top:32px}
+.hero-img{border-radius:var(--r-l)}
+.info{margin-top:32px;gap:32px;padding-bottom:60px}
+.info>div:first-child{display:flex;flex-direction:column;gap:8px}
+.brand{font-size:16px;line-height:24px;font-weight:700;color:var(--teal)}
+.info h1{font-size:32px;line-height:36px;margin-top:0}
+.meta{gap:80px;padding-top:0;border-top:none}
+.meta dt{font-size:16px;line-height:24px}
+.meta dd{font-size:16px;line-height:24px;margin-top:4px}
+/* 目錄：膠囊按鈕，捲動時黏在懸浮導覽列下方 */
+.toc-bar{position:sticky;top:96px;z-index:40;background:#fff;padding:12px 0}
+.toc{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1.5px solid var(--line);border-left:1.5px solid var(--line);border-radius:30px;font-size:14px;line-height:22px;color:var(--sub);font-weight:400;background:#fff;transition:color .2s,border-color .2s}
+.toc a:hover,.toc a.on{color:var(--teal);border-color:var(--teal);font-weight:500}
+html{scroll-padding-top:170px}
+/* 章節：滿版灰線分隔 */
+.chapter{display:block;border-top:1px solid var(--line);margin-top:10px}
+.case>.toc-bar+.chapter{margin-top:60px}
+.chapter>.wrap{display:flex;flex-direction:column;gap:32px;padding-top:42px;padding-bottom:82px}
+.chapter h2{font-size:24px;line-height:24px;font-weight:700;color:var(--teal);padding:0;border:none}
+.eyebrow{font-size:16px;line-height:24px;font-weight:700;color:var(--teal)}
+.unit{gap:16px}
+.unit h3{font-size:32px;line-height:36px}
+.unit>p,.box p,.box li,.sep p,.vrow p,.vrow>div,.row,.steps,.pdl{font-size:16px;line-height:24px}
+.label{font-size:16px;line-height:24px;margin-top:16px}
+.stats{gap:16px 40px}
+.stats b{font-size:32px;line-height:36px;color:var(--teal)}
+.stats span{font-size:16px;line-height:24px}
+/* 並列欄：上方 2px 青綠線 */
+.cards3,.cards2{gap:24px 40px}
+.cards3>.box,.cards2>.box{border-top:2px solid var(--teal);padding:10px 0 0;gap:4px;margin-top:10px}
+.sep{border-top:2px solid var(--teal);padding-top:10px;gap:4px;margin-top:10px}
+.steps3>div{display:flex;flex-direction:column;gap:8px}
+
+.steps3 p{font-size:16px;line-height:24px}
+@media (max-width:899px){
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+}
+@media (max-width:699px){
+  .meta{grid-template-columns:minmax(0,1fr);gap:16px}
+  .toc{gap:8px}
+  .chapter>.wrap{padding-top:34px;padding-bottom:56px}
+}
+@media (max-width:559px){
+  .toc-bar{top:88px}
+}
+
+/* 並列欄：改成標題上方的青綠短色條（24×3），取代滿版 2px 青綠線 */
+.cards3>.box,.cards2>.box,.sep{border-top:none;padding-top:0;margin-top:0}
+/* 標題左側直線：3×16 青綠直條，掛在內容左緣外 12（標題與內文切齊） */
+.cards3>.box>h4,.cards2>.box>h4,.sep>h4{position:relative;padding-left:0}
+.cards3>.box>h4::before,.cards2>.box>h4::before,.sep>h4::before{content:"";position:absolute;left:-12px;top:4px;width:3px;height:16px;background:var(--teal);border-radius:2px}
+
+/* ===== 2026.12.06 Figma 調整 ===== */
+.chapter h2{font-size:24px;line-height:28px;color:var(--ink)}
+/* 並列欄：2px 青綠直條在標題左側，標題與內文一起內縮 10 */
+.cards3>.box,.cards2>.box,.sep{padding-left:10px}
+.cards3>.box>h4::before,.cards2>.box>h4::before,.sep>h4::before{left:0;width:2px;height:16px;top:4px;border-radius:1px}
+.cards3>.box>h4,.cards2>.box>h4,.sep>h4{position:static}
+.cards3>.box,.cards2>.box,.sep{position:relative}
+.sep{gap:10px}
+/* 進行方式與目的：淺青綠卡片 */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps3>div{background:var(--chip-bg);border-radius:var(--r-l);padding:16px 24px;display:flex;flex-direction:column;gap:4px}
+.steps3 h5{font-size:16px;line-height:24px;font-weight:700}
+/* 引言：大字＋出處同一行 */
+.pull{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:8px}
+.pull blockquote{font-size:32px;line-height:36px}
+.pull figcaption{font-size:16px;line-height:24px;color:var(--ink)}
+/* 人物卡 */
+.personas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:16px}
+.pcard{border:1.5px solid var(--line);border-radius:var(--r-l);padding:32px;display:flex;flex-direction:column;gap:24px}
+.pcard .pname{gap:8px 16px}
+.pcard .pname strong{font-size:24px;line-height:28px}
+.pcard .pname .tag{margin-left:-8px}
+.pcard .pname .tag:first-of-type{margin-left:0}
+.pcard .pdl{margin:0;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px;line-height:24px}
+.pnote{margin-top:auto;text-align:right;font-size:14px;line-height:20px;font-weight:500;color:var(--sub)}
+@media (max-width:899px){
+  .personas{grid-template-columns:minmax(0,1fr)}
+  .steps3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:699px){
+  .pull blockquote{font-size:24px;line-height:32px}
+  .pcard{padding:24px}
+}
+
+#background .unit{gap:32px}
+#background .unit>h3{margin-bottom:-8px}
+.eyebrow+.cards3{margin-top:-16px}
+.cards2+.sep{margin-top:16px}
+.personas{margin-top:16px}
+
+/* ===== 2026.12.06 下方內容套用同一套規格 ===== */
+/* 線框方框：統一 1.5px 線、圓角 32、內距 32（同人物卡） */
+.box{border-width:1.5px;border-radius:var(--r-l);padding:32px}
+
+/* 圖片佔位：圓角 32（同主視覺） */
+
+/* 有標題的欄位對照（發現一、發現二）：同並列欄，標題左側青綠直條、內縮 10 */
+.lined:has(>h4){position:relative;padding-left:10px}
+.lined>h4{position:relative}
+.lined>h4::before{content:"";position:absolute;left:-10px;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+@media (max-width:699px){
+  .box{padding:24px}
+  
+}
+
+/* ===== 2026.12.06 Figma 全頁規格（下半部） ===== */
+.cards3,.cards2{gap:24px 48px}
+.cards4{display:flex;flex-wrap:wrap;gap:24px 48px}
+.cards4>.box{background:none;border:none;border-radius:0;padding:0 0 0 10px;gap:4px;position:relative}
+.cards4>.box>h4::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.steps3>div{padding:24px}
+/* 假設驗證：每列左側直條，標題＋標籤一欄、說明一欄，不加分隔線 */
+.unit>.flow:has(.vrow){border:none;display:flex;flex-direction:column;gap:16px}
+.vrow{position:relative;grid-template-columns:340px minmax(0,1fr);gap:8px 40px;padding:0 0 0 10px;border:none}
+.vrow::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.vrow>div{gap:10px}
+/* 洞察：線框；設計提問：淺青綠底 */
+.pair .box{padding:24px;gap:4px}
+.pair .box.hl{background:var(--chip-bg);border-color:transparent}
+/* 文字待補：純文字 */
+
+/* 修正清單：外框 1.5px、圓角 32、內距 24；列不加線，左側直條；頁面群組之間 1px 線 */
+.flowbox{border:1.5px solid var(--line);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:16px}
+.flowbox>.flow{border:none;display:flex;flex-direction:column;gap:16px}
+.flowbox>.flow+.flow{border-top:1px solid var(--line);padding-top:16px}
+.flowbox .flow h4{padding:0;font-size:16px;line-height:24px}
+.flowbox .flow-head{display:grid;grid-template-columns:400px 24px minmax(0,1fr);column-gap:8px;padding:0}
+.flowbox .flow-head span{justify-self:start}
+.flowbox .flow-head span:first-child,.flowbox .flow-head span:last-child{background:var(--chip-bg);color:var(--chip-ink);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.flowbox .flow-head span:last-child{margin-left:0}
+.flowbox .row{position:relative;grid-template-columns:400px 24px minmax(0,1fr);column-gap:8px;padding:0 0 0 10px;border:none}
+.flowbox .row::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.flowbox .row svg{margin-left:30px}
+.flowbox .flow-head{padding-left:10px}
+.flowbox .flow-head span:last-child{grid-column:3}
+.flowbox .flow h4+.row{border-top:none}
+/* 案例、發現：欄位列左側直條，不加分隔線 */
+.lined .steps{border:none;row-gap:16px;column-gap:24px}  /* 2026.12.07：列表標題與說明欄距 40→24 */
+.lined .steps>dt,.lined .steps>dd{border:none;padding:0}
+/* 2026.12.07：案例列表各列說的是同一件事，標題不加青綠直條 */
+.lined .steps>dt{padding-left:0}
+
+@media (max-width:899px){
+  .vrow{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .unit>.flow:has(.vrow){gap:24px}
+  .flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row svg{margin-left:0}
+}
+@media (max-width:699px){
+  .flowbox{padding:20px}
+  .flowbox .row{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .flowbox .flow-head{display:none}
+  .lined .steps{row-gap:4px}
+  .lined .steps>dd{margin-bottom:12px;padding-left:10px}
+}
+
+/* 專案摘要：主標下方、四欄上方 */
+.summary{display:flex;flex-direction:column;gap:8px}
+.summary>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:16px;line-height:24px}
+.summary dt{font-weight:700;color:var(--teal)}
+
+/* 修正清單欄位（2026.12.07）：左右兩欄等寬，左欄＋間距 40、箭頭 24、間距 8＋右欄 */
+.flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);column-gap:0}
+.flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:40px}
+.flowbox .row svg{margin-left:0;width:24px;height:24px;display:block;color:var(--teal)}
+.flowbox .row .to,.flowbox .flow-head>span:last-child{margin-left:8px}
+@media (max-width:899px){
+  .flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:16px}
+}
+@media (max-width:699px){
+  .flowbox .row{grid-template-columns:minmax(0,1fr)}
+  .flowbox .row>span:first-child{margin-right:0}
+  .flowbox .row .to{margin-left:0}
+}
+
+/* 2026.12.06 Figma：頁首分隔線、洞察三卡、修正清單連結 */
+.summary{padding-bottom:32px;border-bottom:1px solid var(--line)}
+.pair:has(>.box.hl){grid-template-columns:repeat(3,minmax(0,1fr))}
+.flowbox .to a{text-decoration:underline}
+.box s.was{color:var(--sub)}
+.iaimg{overflow:visible}
+.iaimg img,.iaimg>svg{display:block;width:100%;height:auto}
+
+/* ===== 間距規則（2026.12.06 統一） =====
+   章節：線上 48、下 80｜章節標題 → 第一段 40｜段落之間 64
+   段落內：小標 → 下一項 12｜大標 → 內文 16｜其餘區塊之間 24
+   區塊內：標題 → 說明 4｜標題 → 卡片組或清單 16 */
+.chapter{margin-top:0}
+.chapter>.wrap{gap:64px;padding-top:48px;padding-bottom:80px}
+.chapter>.wrap>h2{margin-bottom:-24px}
+.unit,#background .unit{gap:24px}
+.unit>.eyebrow{margin-bottom:-12px}
+.unit>h3,#background .unit>h3{margin-bottom:8px}
+.unit>.flow+.pair{margin-top:16px}
+.foot{border-top:1px solid var(--line)}
+.pair .box{padding:32px}
+@media (max-width:699px){.pair .box{padding:24px}}
+.unit>.label{margin-top:0;margin-bottom:-12px}
+.eyebrow+.cards3,.cards2+.sep,.personas{margin-top:0}
+.cards3>.box,.cards2>.box,.cards4>.box,.sep{gap:4px}
+.sep:has(>.steps3),.sep:has(>.steps),.lined{gap:16px}
+@media (max-width:699px){
+  .chapter>.wrap{gap:48px;padding-top:32px;padding-bottom:56px}
+  .chapter>.wrap>h2{margin-bottom:-16px}
+}
+
+/* 洞察／新方向／設計提問：900 以上三欄；560–899 洞察與新方向左右、設計提問在下排；559 以下三排 */
+@media (max-width:899px){.pair:has(>.box.hl){grid-template-columns:repeat(2,minmax(0,1fr))}.pair:has(>.box.hl)>.box.hl{grid-column:1/-1}}
+@media (max-width:559px){.pair:has(>.box.hl){grid-template-columns:minmax(0,1fr)}}
+
+/* 修正清單（測試發現 → 調整）：560–699 維持左右排；559 以下上下排，箭頭向右放在修正文字前 */
+.flowbox .row::before{display:none}
+.flowbox .row,.flowbox .flow-head{padding-left:0}
+@media (min-width:560px) and (max-width:699px){
+  .flowbox{padding:24px}
+  .flowbox .row,.flowbox .flow-head{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:12px}
+  .flowbox .row .to,.flowbox .flow-head>span:last-child{margin-left:8px}
+  .flowbox .row{align-items:start}
+  .flowbox .row svg{transform:none;margin-top:1px}
+}
+@media (max-width:559px){
+  .flowbox>.flow{gap:24px}
+  .flowbox .row{grid-template-columns:20px minmax(0,1fr);column-gap:4px;row-gap:4px}
+  .flowbox .row>span:first-child{grid-column:1/-1}
+  .flowbox .row svg{transform:none;width:20px;height:20px;align-self:start;margin-top:3px}
+  .flowbox .row .to{grid-column:2;margin-left:0}
+}
+
+/* IA 圖：點圖放大（樣式同平面設計頁的放大檢視） */
+.iaimg img,.iaimg>svg{cursor:zoom-in}
+.ialb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);overflow:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.ialb.open{opacity:1;visibility:visible}
+.ialb-inner{min-height:100%;display:flex;align-items:center;justify-content:center;padding:72px 24px 32px;box-sizing:border-box;width:max-content;min-width:100%}
+.ialb img,.ialb-inner>svg{display:block;width:min(1122px,calc(100vw - 48px));min-width:900px;height:auto;background:#fff;border-radius:var(--r-m)}
+@media (min-width:949px){.ialb img,.ialb-inner>svg{min-width:0}}
+.ialb-close{position:fixed;top:12px;right:16px;width:48px;height:48px;display:grid;place-items:center;background:none;border:none;color:#fff;cursor:pointer;border-radius:var(--r-m);transition:color .2s;z-index:1}
+.ialb-close:hover,.ialb-close:focus-visible{color:var(--chip-bg)}
+.ialb-close svg{width:28px;height:28px}
+body.ialock{overflow:hidden}
+
+/* 視覺規範與元件（都走走 App 規範） */
+
+/* 操作影片：捲到畫面中自動播放（靜音、循環） */
+.demo{margin:0;display:flex;flex-direction:column;gap:8px}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-l);background:#F4F3F1}
+.demo figcaption{font-size:14px;line-height:22px;color:var(--sub)}
+
+/* 最終介面：三段直式操作影片＋延伸功能 */
+.fsteps{display:flex;flex-direction:column;gap:48px}
+.fstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}  /* 2026.12.07：文字欄縮短、影片欄加寬，影片不再貼右 */
+.fstep.rev .step-ph{order:-1}  /* 2026.12.07：第 2 段影片在左、文字在右；第 1、3 段文字在左、影片在右 */
+.step-tx{display:flex;flex-direction:column;gap:8px}
+.unit .fstep .step-tx h3,.fstep .step-tx h3{font-size:20px;line-height:28px;font-weight:700}
+.step-ph{background:transparent;border-radius:var(--r-l);padding:24px 30px;display:flex;justify-content:center} /* 2026.12.07：操作影片改白底，影片框不加底色，只留影片內的手機外框 */
+.step-ph video{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:520/1000}
+.ext{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ext h4{font-size:16px;line-height:24px;font-weight:700}
+
+@media (max-width:699px){
+  .fstep{grid-template-columns:minmax(0,1fr);gap:24px}
+  .fstep.rev .step-ph{order:0}
+  .step-ph{padding:16px 0}
+  .step-ph video{width:66.667vw;max-width:none}  /* 2026.12.07：手機版影片寬佔螢幕 2/3 */
+  
+  
+  
+}
+
+/* Mockup 過場圖：研究結束、進入設計前的視覺停頓 */
+.interlude{margin:0;border-radius:var(--r-l);overflow:hidden;background:#FFE058}
+.interlude img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+
+/* 手機版導覽列與目錄膠囊（2026.12.06）：懸浮導覽列降為 64，膠囊不再被壓住 */
+@media (max-width:559px){
+  .nav.scrolled .nav-inner{height:64px}
+  .toc-bar{top:80px;padding:12px 0}
+  .top{padding-top:16px}  /* 2026.12.07：導覽列到主視覺 32 → 16 */
+}
+/* 手機版人物卡：標籤統一放在名字下方同一排 */
+@media (max-width:559px){
+  .pcard .pname{gap:8px}
+  .pcard .pname strong{flex-basis:100%}
+  .pcard .pname .tag,.pcard .pname .tag:first-of-type{margin-left:0}
+}
+/* 案例截圖（2026.12.07）：手機畫面放在 #F3F3F0 底框，說明在下方 */
+
+/* 案例：左文字、右兩張小截圖（2026.12.07） */
+.case-split{display:grid;grid-template-columns:minmax(0,620fr) minmax(0,452fr);gap:48px;align-items:start}
+.mini-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mini-shots figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.mini-box{background:#FFFFFF;border:1.5px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.mini-box img{display:block;width:100%;height:auto}
+.mini-shots figcaption{font-size:14px;line-height:22px;color:var(--sub)}
+/* 標註圖：手機畫面＋左右灰字標註（2026.12.07，發現 1 學生頁） */
+
+.anno-fig{margin:8px auto 24px;width:100%;max-width:824px}  /* 手機畫面與影片螢幕同寬 206 */
+
+.mini-shots figcaption{text-align:center}
+@media (max-width:1199px){
+  .case-split{grid-template-columns:minmax(0,1fr) 218px}
+  .mini-shots{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:799px){
+  .case-split{grid-template-columns:minmax(0,1fr);gap:32px}
+  .mini-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+
+.cards2>.box.span-all{grid-column:1/-1}  /* 2026.12.07：視覺規範兩段合併成一段，佔滿整列 */
+/* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
+   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #319D9F 粗｜標籤、註解 14/20 */
+.info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
+.chapter h2{font-size:20px;line-height:28px}
+.brand{font-size:14px;line-height:20px}
+.eyebrow{font-size:16px;line-height:26px}
+.unit>p,.box p,.box li,.sep p,.vrow p,.vrow>div,.row,.steps,.pdl,.pcard .pdl,.summary>div,.steps3 p,.meta dt,.meta dd,.stats span{font-size:16px;line-height:26px}
+.pull figcaption{font-size:14px;line-height:20px;font-weight:500;color:var(--sub)}  /* 2026.12.07：引言出處 14/20、500，顏色同「資料來源｜訪談」 */
+.box h4,.sep h4,.lined h4,.steps3 h5,.flow h4,.label{font-size:16px;line-height:24px}
+.pcard .pname strong{font-size:20px;line-height:28px}
+@media (max-width:559px){
+  .info h1,.unit h3,.pull blockquote,.stats b{font-size:24px;line-height:32px}
+}
+/* 最終介面步驟標題：區塊標題 20/28 */
+.unit .fstep .step-tx h3{font-size:16px;line-height:26px;font-weight:700}  /* 2026.12.07：最終介面標題改內文大小粗體，數字與標題上下兩行 */
+.step-no{display:block}
+</style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="left">
+      <a class="logo" href="index.html">Ellie<span>.</span></a>
+      <div class="links">
+        <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
+      </div>
+    </div>
+    <a class="btn" href="#">履歷 PDF
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
+    </a>
+    <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
+    <a class="btn" href="#">履歷 PDF ↓</a>
+  </div>
+</nav>
+
+<!-- ===== 主視覺＋頁首資訊 ===== -->
+<header class="wrap top">
+  <div class="hero-img"><img src="images/expense-cover.jpg" width="1920" height="1080" alt="MC Payline 請款系統手機介面：經費總覽、費用申請列表、登入頁與送出成功頁"></div>
+  <div class="info">
+    <div>
+      <p class="brand">MC 企業內部請款系統（已去識別化）｜App</p>
+      <h1>為行銷團隊整合請款與預算控管的內部工具</h1>
+    </div>
+    <dl class="summary">
+      <div><dt>問題</dt><dd>請款系統沒有費用總覽，主管檢查預算時只能一筆一筆整理數字</dd></div>
+      <div><dt>解法</dt><dd>把預算併進請款流程，送單前就能看到剩餘額度；製作手機版，外出也能請款</dd></div>
+    </dl>
+    <dl class="meta">
+      <div><dt>我的角色</dt><dd>Redesign、流程規劃、UI 設計（互動原型由 Claude 協助）</dd></div>
+      <div><dt>使用平台</dt><dd>手機 App（依 iOS 規範設計）</dd></div>
+      <div><dt>專案狀態</dt><dd>概念專案，Figma 高保真原型完成後未進入使用者測試；公司與部門名稱已更改，數據為示意</dd></div>
+      <div><dt>使用工具</dt><dd>Figma · Claude</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="case">
+  <div class="toc-bar"><div class="wrap toc">
+    <a href="#background">專案背景</a>
+    <a href="#users">瞭解使用者</a>
+    <a href="#problem">定義問題</a>
+    <a href="#design">設計規劃</a>
+    <a href="#outcome">成果與反思</a>
+  </div></div>
+
+      <!-- 1. 專案背景 -->
+      <section class="chapter" id="background"><div class="wrap">
+        <h2>專案背景</h2>
+        <div class="unit">
+          <h3>要控管預算，系統卻沒有總覽</h3>
+          <p>我是行銷部成員，也是公司請款系統的使用者。公司要求主管控管部門預算，部門成員一同留意預算，但請款系統只能送單，沒有費用總覽，主管只能一筆一筆把數字抓出來整理，提醒部門成員，也向上司報告。</p>
+          <p>後來我做了一份雲端共用的 Excel：送單的人各自填入花費，其他數字會自動帶入計算，主管不用再逐筆整理。但只要有人漏填，主管還是得再核對一次。主管曾回饋：「你做的 Excel 費用紀錄，比公司的請款系統好用」，這讓我開始思考：系統能加上費用總覽嗎？</p>
+          <div class="stats">
+            <div><b>6 個</b><span>原系統盤點出的使用問題</span></div>
+            <div><b>3 位</b><span>日常討論的行銷部成員（含我與 1 位主管）</span></div>
+          </div>
+          <p class="eyebrow">研究前的初步假設</p>
+          <div class="cards3">
+            <div class="box"><h4>需要一眼看到預算</h4><p>系統沒有費用總覽，主管檢查預算、同事送單前確認額度，都得自己整理數字</p></div>
+            <div class="box"><h4>自動計算能減輕負擔</h4><p>逐筆整理數字很花時間，如果數字能自動帶入，就能省下這段時間</p></div>
+            <div class="box"><h4>外出時需要用手機請款</h4><p>我只在電腦上用過網頁版請款系統，外出時沒有電腦就無法請款，推測手機版會有幫助（待驗證）</p></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 2. 瞭解使用者 -->
+      <section class="chapter" id="users"><div class="wrap">
+        <h2>瞭解使用者</h2>
+        <div class="unit">
+          <p class="eyebrow">研究方法</p>
+          <p>這個專案沒有做正式訪談，資料來自原系統盤點、我自己的使用經驗，以及平時和同事的討論。</p>
+          <div class="cards2">
+            <div class="box span-all"><h4>對象</h4><p>行銷部 3 位（含我與 1 位主管），非正式討論，沒有固定次數</p></div>
+          </div>
+          <div class="sep"><h4>資料來源與目的</h4>
+            <div class="steps3">
+              <div><h5>原系統盤點</h5><p>逐頁截圖原系統，標出 6 個使用問題，作為改版的起點</p></div>
+              <div><h5>親身經驗</h5><p>回顧自己用 Excel 追蹤花費、送單的過程，找出最花時間的步驟</p></div>
+              <div><h5>同事討論</h5><p>從平時的抱怨與討論中，了解主管檢查預算時的困擾</p></div>
+            </div>
+          </div>
+          <p class="label">原系統盤點的 6 個問題</p>
+          <div class="iaimg"><svg viewBox="0 0 1120 590" width="1120" height="590" role="img" aria-label="原系統費用申請列表（重繪，資料為示意）：標題旁看不到已預計總花費、本月總花費、剩餘額度（盤點 02、04、05）；金額欄只有單筆金額" style="display:block;width:100%;height:auto;max-width:none"><g transform="translate(30 0)">
+            <defs><clipPath id="audc1"><rect x="1" y="1" width="798" height="518.1" rx="16"/></clipPath></defs>
+            <image href="images/expense-audit-list.jpg" x="0" y="0" width="800" height="520.1" preserveAspectRatio="none" clip-path="url(#audc1)"/>
+            <rect x="0.75" y="0.75" width="798.5" height="518.6" rx="16" fill="none" stroke="#D8DCE0" stroke-width="1.5"/>
+            <g fill="none" stroke="#557273">
+              <rect x="157.0" y="57.7" width="554.3" height="37.0" rx="6" stroke-width="1.5"/>
+              <path d="M711.3 94.7V102.5H826" stroke-width="1"/>
+              <rect x="290.1" y="154.7" width="43.39999999999998" height="345.1" rx="6" stroke-width="1.5"/>
+              <path d="M311.8 499.8V560H319.8" stroke-width="1"/>
+            </g>
+            <g font-size="14" fill="#557273" dominant-baseline="central">
+              <text x="836" y="102.5">看不到已預計總花費、本月總花費、</text>
+              <text x="836" y="124.5">剩餘額度（盤點 02、04、05）</text>
+              <text x="325.8" y="560">只有單筆金額</text>
+            </g>
+            <text x="836" y="508" font-size="14" fill="#557273" dominant-baseline="central">原系統畫面重繪，資料為示意</text>
+          </g></svg></div>
+          <dl class="steps">
+            <dt>01</dt><dd>登入頁面不美觀</dd>
+            <dt>02</dt><dd>缺少已預計的總花費</dd>
+            <dt>04</dt><dd>缺少月份總花費</dd>
+            <dt>05</dt><dd>缺少月份剩餘花費</dd>
+            <dt>06</dt><dd>表單有部門用不到的欄位（數量、採購日期）</dd>
+            <dt>07</dt><dd>可增添使用說明</dd>
+          </dl>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">使用者角色</p>
+          <figure class="pull">
+            <blockquote>「你做的 Excel 費用紀錄，比公司的請款系統好用。」</blockquote>
+            <figcaption>—— 行銷部主管</figcaption>
+          </figure>
+          <div class="personas">
+            <div class="pcard">
+              <div class="pname"><strong>何晏晴</strong><span class="tag">行銷部主管</span><span class="tag">預算控管</span><span class="tag">請款批閱</span></div>
+              <dl class="pdl">
+                <dt>背景</dt><dd>控管行銷部多檔活動的花費與預算，需要和會計討論超支與拆帳</dd>
+                <dt>目前</dt><dd>用雲端共用的 Excel 看預算總覽，原系統只能審核請款</dd>
+                <dt>痛點</dt><dd>系統沒有費用總覽；Excel 有人漏填時，還得逐筆核對</dd>
+              </dl>
+              <p class="pnote">來自日常討論與主管回饋</p>
+            </div>
+            <div class="pcard">
+              <div class="pname"><strong>陳品妍</strong><span class="tag">行銷部專員</span><span class="tag">經常請款</span><span class="tag">偶爾外出</span></div>
+              <dl class="pdl">
+                <dt>背景</dt><dd>每月執行多檔行銷活動，每一筆花費都要走請款流程</dd>
+                <dt>目前</dt><dd>送單後還要另外到 Excel 填一次花費</dd>
+                <dt>痛點</dt><dd>送單前不知道預算還剩多少，只能問主管或翻 Excel；外出時沒有電腦，就得等回公司才能請款</dd>
+              </dl>
+              <p class="pnote">來自我自己的使用經驗</p>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 3. 定義問題 -->
+      <section class="chapter" id="problem"><div class="wrap">
+        <h2>定義問題</h2>
+        <div class="unit">
+          <p class="eyebrow">假設驗證、關鍵洞察與設計提問</p>
+          <h3>送出請款，就該等於記下花費</h3>
+          <div class="flow">
+            <div class="vrow"><div><b>假設 1. 需要一眼看到預算</b><span class="tag">成立</span></div><p>主管直接回饋，有總覽的 Excel 比原系統好用</p></div>
+            <div class="vrow"><div><b>假設 2. 自動計算能減輕負擔</b><span class="tag">方向成立</span></div><p>自動計算有幫助，但同一筆資料要填兩次，漏填時主管仍要核對</p></div>
+            <div class="vrow"><div><b>假設 3. 外出時需要用手機請款</b><span class="chip">待驗證</span></div><p>還沒有實際在外出時試用過</p></div>
+          </div>
+          <div class="pair">
+            <div class="box"><h4>洞察</h4><p>Excel 解決了「看不到總覽」，卻帶來「同一筆資料填兩次」。只要要填兩次，就一定有人會漏，主管就得再核對一遍。所以總覽不能靠另一份文件維護，要直接從請款單產生：送出請款的同時，花費就自動計入預算</p></div>
+            <div class="box"><h4>設計提問</h4><p>我們如何讓每一筆請款送出時就自動計入預算，讓同事不用另外填 Excel，主管也不用再逐筆核對？</p></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">成功指標（待驗證）</p>
+          <p>如果正式導入，預計追蹤以下指標：</p>
+          <div class="cards4">
+            <div class="box"><h4>主管核對時間</h4><p>主管每月核對預算花的時間</p></div>
+            <div class="box"><h4>漏填筆數</h4><p>漏填或需要修正的花費筆數（目標是 0）</p></div>
+            <div class="box"><h4>退回與超支筆數</h4><p>因預算不足而被退回或超支的筆數</p></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 4. 設計規劃 -->
+      <section class="chapter" id="design"><div class="wrap">
+        <h2>設計規劃</h2>
+        <figure class="interlude"><img src="images/expense-banner.jpg" width="2240" height="1260" alt="MC Payline 請款系統的手機畫面集合：從登入、費用申請、經費總覽到新增四步驟與送出，共十個介面" loading="lazy"></figure>
+
+        <div class="unit">
+          <p class="eyebrow">User Flow｜請款與審核流程</p>
+          <p>送單前先確認預算，接近上限或超支時，金額會變成橘色或紅色提醒，由使用者自己決定調整金額、改期或知會主管。送出後依序經過主管、會計審核，任一關退回就修改後重新送出。</p>
+          <div class="iaimg"><svg viewBox="0 0 1122 600" width="1122" height="600" role="img" aria-labelledby="expFlowTitle">
+<title id="expFlowTitle">請款與審核流程：送單前看預算、四步請款、四關審核</title>
+<rect x="0.75" y="0.75" width="1120.5" height="598.5" rx="32" fill="#fff" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="1066" y="52" font-size="13" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">虛線框＝系統外操作</text>
+<text x="916" y="52" font-size="13" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">綠框＝判斷條件</text>
+<text x="796" y="52" font-size="13" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">青綠底＝系統內操作</text>
+<text x="56" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">1. 送單前先看預算</text>
+<rect x="56" y="138.0" width="200" height="64" rx="8" fill="#319D9F"/>
+<text x="156.0" y="159.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">先看預算</text>
+<text x="156.0" y="181.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">本月／年度剩餘額度</text>
+<path d="M256 170H280" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="280.75" y="138.75" width="138.5" height="62.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<text x="350.0" y="170.0" font-size="16" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">預算夠嗎？</text>
+<path d="M420 170H444M444 140V200M444 140H468M444 200H468" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="468.75" y="116.75" width="94.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<text x="516.0" y="140.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">足夠</text>
+<path d="M564 140H584" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="584" y="116.0" width="160" height="48" rx="8" fill="#319D9F"/>
+<text x="664.0" y="140.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點「新增」</text>
+<rect x="468.75" y="176.75" width="148.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<text x="543.0" y="200.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">接近上限／超支</text>
+<path d="M618 200H638" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="638" y="176.0" width="200" height="48" rx="8" fill="#319D9F"/>
+<text x="738.0" y="200.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">金額變橘／紅色提醒</text>
+<path d="M838 200H858" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="858.5" y="176.5" width="207" height="47" rx="7.5" fill="#fff" stroke="#B4BBC2" stroke-dasharray="4 4"/>
+<text x="962.0" y="200.0" font-size="15" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">調整金額／改期／知會主管</text>
+<text x="56" y="272" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">2. 請款 4 步</text>
+<rect x="56" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<text x="145.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">1/4 基本資料</text>
+<path d="M234 332H264" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="264" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<text x="353.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">2/4 項目資料</text>
+<path d="M442 332H472" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="472" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<text x="561.0" y="321.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">3/4 請款費用</text>
+<text x="561.0" y="343.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">稅額自動計算 5%</text>
+<path d="M650 332H680" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="680" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<text x="769.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">4/4 確認</text>
+<path d="M858 332H888" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="888" y="300.0" width="178" height="64" rx="8" fill="#319D9F"/>
+<text x="977.0" y="332.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">送出成功</text>
+<text x="56" y="434" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">3. 審核 4 關</text>
+<rect x="56" y="478.0" width="140" height="64" rx="8" fill="#319D9F"/>
+<text x="126.0" y="510.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">報價</text>
+<path d="M196 510H216" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="216" y="478.0" width="140" height="64" rx="8" fill="#319D9F"/>
+<text x="286.0" y="510.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">主管審核</text>
+<path d="M356 510H376" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="376" y="478.0" width="140" height="64" rx="8" fill="#319D9F"/>
+<text x="446.0" y="510.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">會計審核</text>
+<path d="M516 510H556M556 480V540M556 480H576M556 540H576" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="576.75" y="456.75" width="94.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<text x="624.0" y="480.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">通過</text>
+<path d="M672 480H692" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="692" y="456.0" width="140" height="48" rx="8" fill="#319D9F"/>
+<text x="762.0" y="480.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">轉請款</text>
+<path d="M832 480H852" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="852" y="456.0" width="214" height="48" rx="8" fill="#319D9F"/>
+<text x="959.0" y="480.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">移到請款列表</text>
+<rect x="576.75" y="516.75" width="118.5" height="46.5" rx="7.5" fill="#fff" stroke="#319D9F" stroke-width="1.5"/>
+<text x="636.0" y="540.0" font-size="15" font-weight="500" fill="#1C7F82" text-anchor="middle" dominant-baseline="central">任一關退回</text>
+<path d="M696 540H716" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="716" y="516.0" width="116" height="48" rx="8" fill="#319D9F"/>
+<text x="774.0" y="540.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">修改</text>
+<path d="M832 540H852" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="852" y="516.0" width="214" height="48" rx="8" fill="#319D9F"/>
+<text x="959.0" y="540.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">重新送出審核</text>
+</svg></div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">IA 資訊架構：功能優先順序</p>
+          <p>依照「送單前要先看到預算」的洞察，第一階段只做請款和預算兩條主線，其他功能之後再擴充。排序依據是使用頻率，以及資料之間的依賴關係（經費總覽的數字來自費用申請）。</p>
+          <div class="iaimg"><svg viewBox="0 0 1122 370" width="1122" height="370" role="img" aria-labelledby="expIaTitle">
+<title id="expIaTitle">資訊架構：請款系統的四個分頁與功能優先順序</title>
+<rect x="0.75" y="0.75" width="1120.5" height="368.5" rx="32" fill="#fff" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="58" y="46" font-size="16" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">登入 → 底部導覽四個分頁</text>
+<text x="1066" y="44" font-size="14" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">灰框＝延伸功能（尚未設計）</text>
+<text x="842" y="44" font-size="14" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">青綠底＝核心流程（第一階段）</text>
+<path d="M56.75 106V310" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<path d="M56.75 106H76.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="76.75" y="80.0" width="128" height="52" rx="8" fill="#319D9F"/>
+<text x="140.75" y="106.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">費用申請</text>
+<path d="M204.75 106H224.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="224.75" y="86.0" width="168" height="40" rx="8" fill="#319D9F"/>
+<text x="308.75" y="106.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">我的／部門申請單</text>
+<path d="M392.75 106H412.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="412.75" y="86.0" width="169" height="40" rx="8" fill="#319D9F"/>
+<text x="497.25" y="106.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">新增申請（4 步）</text>
+<path d="M581.75 106H601.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="601.75" y="86.0" width="152" height="40" rx="8" fill="#319D9F"/>
+<text x="677.75" y="106.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">送出後查看進度</text>
+<path d="M56.75 174H76.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="76.75" y="148.0" width="128" height="52" rx="8" fill="#319D9F"/>
+<text x="140.75" y="174.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">經費總覽</text>
+<path d="M204.75 174H224.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="224.75" y="154.0" width="104" height="40" rx="8" fill="#319D9F"/>
+<text x="276.75" y="174.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">本月總覽</text>
+<rect x="348.75" y="154.0" width="104" height="40" rx="8" fill="#319D9F"/>
+<text x="400.75" y="174.0" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">年度總覽</text>
+<path d="M56.75 242H76.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="77.25" y="216.5" width="127" height="51" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="140.75" y="242.0" font-size="20" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">請款列表</text>
+<path d="M204.75 242H224.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="225.25" y="222.5" width="167" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="308.75" y="242.0" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">我的／部門請款單</text>
+<path d="M56.75 310H76.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="77.25" y="284.5" width="127" height="51" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="140.75" y="310.0" font-size="20" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">更多選項</text>
+<path d="M204.75 310H224.75" stroke="#D8DCE0" stroke-width="1" fill="none"/>
+<rect x="225.25" y="290.5" width="231" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="340.75" y="310.0" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">依部門切換導航列（構想）</text>
+</svg></div>
+          <div class="cards2">
+            <div class="box"><h4>核心流程（第一階段）</h4><p>費用申請：新增請款，以及我的／部門申請單，每天都會用到。<br>經費總覽：本月與年度預算，直接回應設計提問。</p></div>
+            <div class="box"><h4>延伸功能（尚未設計畫面）</h4><p>請款列表：結構和費用申請相似，之後可以沿用同一套元件。<br>更多選項｜依部門切換導航列（構想）：選擇所屬部門後，導航列自動換成該部門最常用的分頁，也可以再手動調整。這個構想來自盤點 06：不同部門用到的欄位和功能不同（各部門常用分頁待驗證）。</p></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">原系統問題的對應</p>
+          <p>新設計的每個改動，都對應原系統盤點出的問題。</p>
+          <div class="flowbox">
+          <div class="flow">
+            <h4>費用申請列表</h4>
+            <div class="row"><span>只在電腦網頁版使用過，畫面是寬表格，不適合手機</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">設計成手機版卡片列表</span></div>
+            <div class="row"><span>要另外篩選才找得到自己的單</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新增「我的／部門申請單」分頁</span></div>
+            <div class="row"><span>看不出審核進行到哪一步</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">卡片加上進度條，顏色代表狀態</span></div>
+            <div class="row"><span>表單有部門用不到的欄位（數量、採購日期）</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新版拿掉，填單更快（其他部門是否需要，待確認）</span></div>
+          </div>
+          <div class="flow">
+            <h4>預算</h4>
+            <div class="row"><span>系統看不到已花費與剩餘預算</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新增「經費總覽」，分本月與年度</span></div>
+            <div class="row"><span>稅額要自己算</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">輸入金額後自動換算 5% 稅額與含稅金額</span></div>
+          </div>
+          <div class="flow">
+            <h4>登入與填單</h4>
+            <div class="row"><span>登入頁面不美觀</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">重新設計登入頁</span></div>
+            <div class="row"><span>缺少使用說明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">「另選審核部門」旁加上說明圖示</span></div>
+          </div></div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">視覺規範與元件</p>
+          <div class="cards2">
+            <div class="box"><h4>主色青綠 #28B493</h4><p>為了去識別化，用青綠取代原公司的品牌色</p></div>
+            <div class="box"><h4>綠、橘、紅三色</h4><p>代表預算狀況：充足（小於 70%）、危險（70–100%）、超支（大於 100%），不用細看數字就能先看出狀況</p></div>
+            <div class="box"><h4>黃色與淺綠</h4><p>只用在圖表分類，不代表任何狀態，避免和預算警示混淆</p></div>
+            <div class="box"><h4>字型</h4><p>SF Pro（英文與數字）＋蘋方（中文）；大標題 32、區段標題 20、內文 16／14</p></div>
+          </div>
+          <div class="iaimg"><svg viewBox="0 0 1122 700" width="1122" height="700" role="img" aria-label="圖片待放：視覺規範與元件圖" style="display:block;width:100%;height:auto;max-width:none"><rect x="0.75" y="0.75" width="1120.5" height="698.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="561.0" y="350.0" font-size="28" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜視覺規範與元件圖</text><text x="561.0" y="387.0" font-size="18" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">元件狀態改名（預設／按下／停用）後再放</text></svg></div>
+        </div>
+      </div></section>
+
+      <!-- 5. 成果與反思 -->
+      <section class="chapter" id="outcome"><div class="wrap">
+        <h2>成果與反思</h2>
+        <div class="unit">
+          <p class="eyebrow">最終介面</p>
+<div class="fsteps">
+            <div class="fstep">
+              <div class="step-tx"><h3><span class="step-no">1.</span>送單前就看得到預算</h3><p>匯總卡和「我的／部門」分頁，打開就看到自己的單與剩餘額度，回應盤點 02、05「看不到總花費和剩餘」。</p></div>
+              <div class="step-ph"><svg viewBox="0 0 520 1000" width="520" height="1000" role="img" aria-label="圖片待放：操作影片 1" style="display:block;width:100%;height:auto;max-width:320px"><rect x="0.75" y="0.75" width="518.5" height="998.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="260.0" y="500.0" font-size="22" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜操作影片 1</text><text x="260.0" y="530.0" font-size="16" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">費用申請頁</text></svg></div>
+            </div>
+            <div class="fstep rev">
+              <div class="step-tx"><h3><span class="step-no">2.</span>四步驟請款，同樣的資料不用重打</h3><p>分四步填寫，申請部門與申請人自動帶入上次填的內容，稅額與含稅金額也自動計算。回應洞察「資料只進來一次」：能自動帶入的，就不讓使用者再填一次。</p></div>
+              <div class="step-ph"><svg viewBox="0 0 520 1000" width="520" height="1000" role="img" aria-label="圖片待放：操作影片 2" style="display:block;width:100%;height:auto;max-width:320px"><rect x="0.75" y="0.75" width="518.5" height="998.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="260.0" y="500.0" font-size="22" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜操作影片 2</text><text x="260.0" y="530.0" font-size="16" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">新增 1/4～4/4</text></svg></div>
+            </div>
+            <div class="fstep">
+              <div class="step-tx"><h3><span class="step-no">3.</span>用顏色看預算健康度</h3><p>經費總覽的金額跟著使用比例變色，綠、橘、紅對應充足、接近上限、超支，回應假設 1「需要一眼看到預算」。</p></div>
+              <div class="step-ph"><svg viewBox="0 0 520 1000" width="520" height="1000" role="img" aria-label="圖片待放：操作影片 3" style="display:block;width:100%;height:auto;max-width:320px"><rect x="0.75" y="0.75" width="518.5" height="998.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="260.0" y="500.0" font-size="22" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜操作影片 3</text><text x="260.0" y="530.0" font-size="16" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">經費總覽</text></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">反思與下一步</p>
+          <div class="sep"><h4>1. 學到什麼</h4><p>Excel 讓我發現，資料要填兩次才是漏填的根源，所以解法是讓資料只進來一次。這也是我第一次設計手機 App：我只用過電腦網頁版的請款系統，正好讓我練習把一張大表格拆成適合手機的卡片和步驟，也開始照 iOS 規範設計元件。</p></div>
+          <div class="sep"><h4>2. 下次會怎麼做</h4><p>這是我的第一個 UI/UX 作品，設計完成後就停在原型，沒有驗證。下次會嘗試討論與實際操作測試部分。</p></div>
+          <div class="sep"><h4>3. 目前解決了什麼、還沒證明什麼</h4>
+            <dl class="steps">
+              <dt>已完成</dt><dd>把預算總覽併進請款流程，完成手機版高保真原型</dd>
+              <dt>還沒證明</dt><dd>新設計能不能真的減少主管核對的時間與漏填筆數；手機版是否真的讓外出請款更順手</dd>
+              <dt>下一步</dt><dd>如果繼續這個專案，會找主管與 2–3 位同事完成「查預算 → 新增 → 送出」，記錄完成時間與卡住的地方</dd>
+            </dl>
+          </div>
+        </div>
+      </div></section>
+
+</div>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>許雅淨 Ellie</h2>
+    <div class="foot-cols">
+      <div class="fgroup">
+        <p>UI/UX 設計師｜產品設計與平面設計背景</p>
+        <p>工具｜Figma / Photoshop / Illustrator</p>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-works">
+        <h4>更多作品</h4>
+        <a href="https://www.behance.net/a194dac2" target="_blank" rel="noopener">Behance</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-resume">
+        <h4>線上履歷</h4>
+        <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
+        <a href="#">104</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-contact">
+        <h4>聯繫我</h4>
+        <a class="mail" href="mailto:if113013@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          if113013@gmail.com
+        </a>
+      </div>
+      <div class="sp"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const nav = document.querySelector('.nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+
+  // 目錄：捲到哪一章就標示哪一章
+  const links = [...document.querySelectorAll('.toc a')];
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', on);
+        if (on) { const t = a.parentElement; t.scrollTo({ left: a.offsetLeft - t.offsetLeft - 24, behavior: 'smooth' }); }
+      });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.chapter').forEach(s => spy.observe(s));
+}
+</script>
+<div class="ialb" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+  <button class="ialb-close" type="button" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="ialb-inner"></div>
+</div>
+<script>
+(function(){
+  var lb=document.querySelector('.ialb');if(!lb)return;
+  var inner=lb.querySelector('.ialb-inner'),btn=lb.querySelector('.ialb-close'),last=null;
+  function open(src){last=document.activeElement;var im=src.cloneNode(true);im.removeAttribute('tabindex');im.removeAttribute('aria-label');im.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});inner.innerHTML='';inner.appendChild(im);lb.classList.add('open');document.body.classList.add('ialock');lb.scrollTo(0,0);btn.focus();}
+  function close(){lb.classList.remove('open');document.body.classList.remove('ialock');if(last)last.focus();}
+  document.querySelectorAll('.iaimg>img,.iaimg>svg').forEach(function(src){
+    src.setAttribute('tabindex','0');
+    src.addEventListener('click',function(){open(src);});
+    src.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(src);}});
+  });
+  btn.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===inner)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
+</script>
+<script>
+(function(){
+  var vs=document.querySelectorAll('.demo video,.fstep video');if(!vs.length)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true;});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else{v.pause();}});},{threshold:.4});vs.forEach(function(v){io.observe(v);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>故宮 × 米薩維奇 多寶格造型茶包禮盒｜許雅淨 Ellie</title>
+<meta name="claude:search" content="作品集的視覺作品頁，介紹故宮與米薩維奇陶藝工作室聯名的多寶格造型茶包禮盒包裝設計，開頭說明客戶提出的概念與設計者負責的部分，依序是成品照、外盒展開圖、茶包與茶標設計稿，白底配青綠色重點。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000; --sub:#557273; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0;
+  --pad:80px; --float-out:24px;
+  /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
+  --r-s:8px; --r-m:24px; --r-l:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul,ol{padding-left:1.4em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+
+/* ===== 導覽列（同首頁） ===== */
+.nav{position:sticky;top:0;z-index:50;background:#fff;transition:background .3s,padding .3s,margin .3s}
+/* 往下捲動後：導覽列變成懸浮卡片（Figma 導覽列區：白底、圓角 8、陰影、內距左右 24、高 80） */
+.nav.scrolled{background:transparent;padding-top:16px;margin-bottom:-32px}
+.nav-inner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;height:64px;transition:height .3s,margin .3s}
+.nav-inner::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5);opacity:0;transition:opacity .3s}
+.nav.scrolled .nav-inner{height:80px}
+.nav.scrolled .nav-inner::before{opacity:1}
+.nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
+.left{display:flex;align-items:center}
+.logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
+.logo span{color:var(--accent)}
+.links{display:flex}
+.links a{font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;border-radius:10px;transition:color .2s}
+.links a:hover,.links a:active,.links a:focus-visible,.links a[aria-current="page"]{color:var(--accent-text)}
+.btn{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 24px;background:#000;color:#fff;border-radius:var(--r-s);font-size:16px;line-height:24px;font-weight:500;transition:transform .2s,background .2s}
+.btn:hover,.btn:active,.btn:focus-visible{background:var(--accent);transform:translateY(-2px)}
+.btn svg{width:24px;height:24px}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+.mobile-menu{display:none}
+
+/* ===== 主視覺＋專案資訊 ===== */
+.top{padding-top:32px}
+/* 主視覺：框固定 16:9、圓角 24、不加細線；圖片 fill（object-fit:cover）填滿，超出部分裁切 */
+.hero-img{aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:#E4E6E9}
+.hero-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.info{margin-top:40px;display:flex;flex-direction:column;gap:24px;padding-bottom:64px}
+.brand{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
+.info h1{font-size:32px;line-height:40px;font-weight:700;margin-top:8px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid var(--line)}
+.meta dt{font-size:14px;line-height:20px;font-weight:700}
+.meta dd{font-size:14px;line-height:22px;margin-top:4px}
+
+/* ===== 目錄＋內文 ===== */
+
+.toc{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.toc p{font-size:14px;line-height:20px;font-weight:700;margin-bottom:8px}
+.toc a{font-size:14px;line-height:20px;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--sub);transition:color .2s,border-color .2s}
+.toc a:hover,.toc a.on{color:var(--accent-text);border-color:var(--accent-text)}
+.toc a.on{font-weight:700}
+
+.chapter{display:flex;flex-direction:column;gap:48px}
+.chapter>h2{font-size:20px;line-height:28px;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.unit{display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
+.unit h3{font-size:24px;line-height:36px;font-weight:700}
+.unit>p,.box p,.box li{font-size:16px;line-height:26px}
+.label{font-size:14px;line-height:20px;font-weight:700;margin-top:8px}
+
+/* 方框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:28px 32px;display:flex;flex-direction:column;gap:12px}
+.box h4{font-size:16px;line-height:24px;font-weight:700}
+
+/* 問題 → 調整 */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.flow h4{font-size:16px;line-height:24px;font-weight:700;padding:20px 32px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:16px;align-items:center;padding:16px 32px;font-size:16px;line-height:26px}
+.row+.row{border-top:1px solid var(--line)}
+.row svg{width:20px;height:20px;color:var(--accent-text)}
+.row .to{font-weight:700}
+.flow-head{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:16px;padding:16px 32px 0;font-size:14px;line-height:20px;color:var(--sub)}
+
+/* 人物誌 */
+
+.pname{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pname strong{font-size:24px;line-height:36px}
+.tag{background:var(--chip-bg);color:var(--chip-ink);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.pdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin-top:20px;font-size:16px;line-height:26px}
+.pdl dt{font-weight:700}
+
+/* 資訊架構 */
+
+/* 設計規範 */
+
+/* 關鍵洞察 */
+
+/* ===== 頁尾（同首頁） ===== */
+.foot .wrap{display:flex;flex-direction:column;gap:16px;padding-top:64px;padding-bottom:80px}
+.foot h2{font-size:20px;line-height:28px;font-weight:700}
+.foot-cols{display:flex;align-items:flex-start}
+.foot-cols .sp{flex:1;min-width:24px}
+.fgroup{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px}
+.fgroup h4{font-size:14px;line-height:22px;font-weight:700}
+.fgroup a{align-self:flex-start;transition:color .2s}
+.fgroup a:hover,.fgroup a:active,.fgroup a:focus-visible{color:var(--accent-text)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail svg{width:20px;height:20px;flex-shrink:0}
+
+/* ===== 響應式 ===== */
+@media (max-width:1099px){
+  :root{--pad:60px}
+  
+  
+  
+  
+  
+}
+@media (max-width:899px){
+  
+  .toc{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
+  .toc p{display:none}
+  .toc a{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  
+  
+}
+@media (max-width:699px){
+  :root{--pad:40px}
+  .row,.flow-head{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 24px}
+  .flow-head{display:none}
+  .row svg{transform:rotate(90deg)}
+  .flow h4{padding:20px 24px 0}
+  .box{padding:24px}
+  
+  
+  
+  
+  
+  .foot-cols{flex-direction:column;gap:24px}
+  .foot-cols .sp{display:none}
+  .g-works{order:1}.g-contact{order:2}.g-resume{order:3}
+}
+@media (max-width:559px){
+  .info h1{font-size:24px;line-height:36px}
+  .unit h3{font-size:20px;line-height:30px}
+  .links,.nav .btn{display:none}
+  .menu-btn{display:flex}
+  .mobile-menu.open{display:flex;flex-direction:column;padding:0 var(--pad) 16px}
+  .mobile-menu a{padding:12px 16px;border-radius:10px;font-weight:500}
+  .mobile-menu a:not(.btn):hover,.mobile-menu a[aria-current="page"]{color:var(--accent-text)}
+  .mobile-menu .btn{justify-content:center;margin-top:8px}
+  .meta{grid-template-columns:minmax(0,1fr)}
+  
+  
+  
+  .foot .wrap{padding-top:48px;padding-bottom:56px}
+}
+@media (max-width:430px){:root{--pad:24px;--float-out:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== 修改稿新增元件（數值照全站設計規範） ===== */
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats b{font-size:32px;line-height:40px;font-weight:700;color:var(--accent-text)}
+.stats span{font-size:14px;line-height:20px;color:var(--sub)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards2,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+.pull{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:28px 32px;display:flex;flex-direction:column;gap:8px}
+.pull blockquote{font-size:24px;line-height:36px;font-weight:700}
+.pull figcaption{font-size:14px;line-height:20px;color:var(--sub)}
+.chip{background:rgba(7,26,49,.05);color:var(--sub);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 32px;align-items:center}
+.vrow+.vrow{border-top:1px solid var(--line)}
+.vrow>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:16px;line-height:26px}
+.vrow p{font-size:16px;line-height:26px}
+.box.hl{border-color:var(--accent-text)}
+
+.steps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;font-size:16px;line-height:26px}
+.steps dt{font-weight:700;white-space:nowrap}
+
+@media (max-width:699px){
+  .cards3,.cards2,.pair{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 24px}
+  .pull{padding:24px}
+  .pull blockquote{font-size:20px;line-height:30px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:4px}
+  .steps dd{margin-bottom:8px}
+  
+}
+
+/* ===== 文字＋分隔線（需要內部分隔線的內容不加外框；線條統一 #D8DCE0） ===== */
+.flow{background:none;border:none;border-radius:0;overflow:visible;border-top:1px solid var(--line)}
+.flow h4{padding:16px 0 4px}
+.flow-head{padding:12px 0 0}
+.row{padding:16px 0;border-bottom:1px solid var(--line)}
+.row+.row{border-top:none}
+.flow:has(>h4){border-top:none}
+.flow h4+.row{border-top:1px solid var(--line)}
+.vrow{padding:16px 0;border-bottom:1px solid var(--line)}
+.vrow+.vrow{border-top:none}
+.cards3>.box,.cards2>.box{background:none;border:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0;gap:8px}
+.cards3,.cards2{gap:24px 32px}
+.sep{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.sep h4{font-size:16px;line-height:24px;font-weight:700}
+.sep p{font-size:16px;line-height:26px}
+.lined{display:flex;flex-direction:column;gap:8px}
+.lined h4{font-size:16px;line-height:24px;font-weight:700}
+.lined .steps{gap:0 24px;border-bottom:1px solid var(--line)}
+.lined .steps>dt,.lined .steps>dd{border-top:1px solid var(--line);padding:12px 0}
+.pull{background:none;border:none;border-radius:0;padding:0}
+@media (max-width:699px){
+  .row,.vrow{padding:14px 0}
+  .flow h4{padding:16px 0 4px}
+  .lined .steps>dd{border-top:none;padding-top:0}
+  .cards3,.cards2{gap:24px}
+}
+
+/* ===== 2026.12.05 Figma 案例頁新排版 ===== */
+:root{--teal:#319D9F}
+.top{padding-top:32px}
+.hero-img{border-radius:var(--r-l)}
+.info{margin-top:32px;gap:32px;padding-bottom:60px}
+.info>div:first-child{display:flex;flex-direction:column;gap:8px}
+.brand{font-size:16px;line-height:24px;font-weight:700;color:var(--teal)}
+.info h1{font-size:32px;line-height:36px;margin-top:0}
+.meta{gap:80px;padding-top:0;border-top:none}
+.meta dt{font-size:16px;line-height:24px}
+.meta dd{font-size:16px;line-height:24px;margin-top:4px}
+/* 目錄：膠囊按鈕，捲動時黏在懸浮導覽列下方 */
+.toc-bar{position:sticky;top:96px;z-index:40;background:#fff;padding:12px 0}
+.toc{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1.5px solid var(--line);border-left:1.5px solid var(--line);border-radius:30px;font-size:14px;line-height:22px;color:var(--sub);font-weight:400;background:#fff;transition:color .2s,border-color .2s}
+.toc a:hover,.toc a.on{color:var(--teal);border-color:var(--teal);font-weight:500}
+html{scroll-padding-top:170px}
+/* 章節：滿版灰線分隔 */
+.chapter{display:block;border-top:1px solid var(--line);margin-top:10px}
+.case>.toc-bar+.chapter{margin-top:60px}
+.chapter>.wrap{display:flex;flex-direction:column;gap:32px;padding-top:42px;padding-bottom:82px}
+.chapter h2{font-size:24px;line-height:24px;font-weight:700;color:var(--teal);padding:0;border:none}
+.eyebrow{font-size:16px;line-height:24px;font-weight:700;color:var(--teal)}
+.unit{gap:16px}
+.unit h3{font-size:32px;line-height:36px}
+.unit>p,.box p,.box li,.sep p,.vrow p,.vrow>div,.row,.steps,.pdl{font-size:16px;line-height:24px}
+.label{font-size:16px;line-height:24px;margin-top:16px}
+.stats{gap:16px 40px}
+.stats b{font-size:32px;line-height:36px;color:var(--teal)}
+.stats span{font-size:16px;line-height:24px}
+/* 並列欄：上方 2px 青綠線 */
+.cards3,.cards2{gap:24px 40px}
+.cards3>.box,.cards2>.box{border-top:2px solid var(--teal);padding:10px 0 0;gap:4px;margin-top:10px}
+.sep{border-top:2px solid var(--teal);padding-top:10px;gap:4px;margin-top:10px}
+.steps3>div{display:flex;flex-direction:column;gap:8px}
+
+.steps3 p{font-size:16px;line-height:24px}
+@media (max-width:899px){
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+}
+@media (max-width:699px){
+  .meta{grid-template-columns:minmax(0,1fr);gap:16px}
+  .toc{gap:8px}
+  .chapter>.wrap{padding-top:34px;padding-bottom:56px}
+}
+@media (max-width:559px){
+  .toc-bar{top:88px}
+}
+
+/* 並列欄：改成標題上方的青綠短色條（24×3），取代滿版 2px 青綠線 */
+.cards3>.box,.cards2>.box,.sep{border-top:none;padding-top:0;margin-top:0}
+/* 標題左側直線：3×16 青綠直條，掛在內容左緣外 12（標題與內文切齊） */
+.cards3>.box>h4,.cards2>.box>h4,.sep>h4{position:relative;padding-left:0}
+.cards3>.box>h4::before,.cards2>.box>h4::before,.sep>h4::before{content:"";position:absolute;left:-12px;top:4px;width:3px;height:16px;background:var(--teal);border-radius:2px}
+
+/* ===== 2026.12.06 Figma 調整 ===== */
+.chapter h2{font-size:24px;line-height:28px;color:var(--ink)}
+/* 並列欄：2px 青綠直條在標題左側，標題與內文一起內縮 10 */
+.cards3>.box,.cards2>.box,.sep{padding-left:10px}
+.cards3>.box>h4::before,.cards2>.box>h4::before,.sep>h4::before{left:0;width:2px;height:16px;top:4px;border-radius:1px}
+.cards3>.box>h4,.cards2>.box>h4,.sep>h4{position:static}
+.cards3>.box,.cards2>.box,.sep{position:relative}
+.sep{gap:10px}
+/* 進行方式與目的：淺青綠卡片 */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps3>div{background:var(--chip-bg);border-radius:var(--r-l);padding:16px 24px;display:flex;flex-direction:column;gap:4px}
+.steps3 h5{font-size:16px;line-height:24px;font-weight:700}
+/* 引言：大字＋出處同一行 */
+.pull{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:8px}
+.pull blockquote{font-size:32px;line-height:36px}
+.pull figcaption{font-size:16px;line-height:24px;color:var(--ink)}
+/* 人物卡 */
+.personas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:16px}
+.pcard{border:1.5px solid var(--line);border-radius:var(--r-l);padding:32px;display:flex;flex-direction:column;gap:24px}
+.pcard .pname{gap:8px 16px}
+.pcard .pname strong{font-size:24px;line-height:28px}
+.pcard .pname .tag{margin-left:-8px}
+.pcard .pname .tag:first-of-type{margin-left:0}
+.pcard .pdl{margin:0;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px;line-height:24px}
+.pnote{margin-top:auto;text-align:right;font-size:14px;line-height:20px;font-weight:500;color:var(--sub)}
+@media (max-width:899px){
+  .personas{grid-template-columns:minmax(0,1fr)}
+  .steps3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:699px){
+  .pull blockquote{font-size:24px;line-height:32px}
+  .pcard{padding:24px}
+}
+
+#background .unit{gap:32px}
+#background .unit>h3{margin-bottom:-8px}
+.eyebrow+.cards3{margin-top:-16px}
+.cards2+.sep{margin-top:16px}
+.personas{margin-top:16px}
+
+/* ===== 2026.12.06 下方內容套用同一套規格 ===== */
+/* 線框方框：統一 1.5px 線、圓角 32、內距 32（同人物卡） */
+.box{border-width:1.5px;border-radius:var(--r-l);padding:32px}
+
+/* 圖片佔位：圓角 32（同主視覺） */
+
+/* 有標題的欄位對照（發現一、發現二）：同並列欄，標題左側青綠直條、內縮 10 */
+.lined:has(>h4){position:relative;padding-left:10px}
+.lined>h4{position:relative}
+.lined>h4::before{content:"";position:absolute;left:-10px;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+@media (max-width:699px){
+  .box{padding:24px}
+  
+}
+
+/* ===== 2026.12.06 Figma 全頁規格（下半部） ===== */
+.cards3,.cards2{gap:24px 48px}
+.cards4{display:flex;flex-wrap:wrap;gap:24px 48px}
+.cards4>.box{background:none;border:none;border-radius:0;padding:0 0 0 10px;gap:4px;position:relative}
+.cards4>.box>h4::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.steps3>div{padding:24px}
+/* 假設驗證：每列左側直條，標題＋標籤一欄、說明一欄，不加分隔線 */
+.unit>.flow:has(.vrow){border:none;display:flex;flex-direction:column;gap:16px}
+.vrow{position:relative;grid-template-columns:340px minmax(0,1fr);gap:8px 40px;padding:0 0 0 10px;border:none}
+.vrow::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.vrow>div{gap:10px}
+/* 洞察：線框；設計提問：淺青綠底 */
+.pair .box{padding:24px;gap:4px}
+.pair .box.hl{background:var(--chip-bg);border-color:transparent}
+/* 文字待補：純文字 */
+
+/* 修正清單：外框 1.5px、圓角 32、內距 24；列不加線，左側直條；頁面群組之間 1px 線 */
+.flowbox{border:1.5px solid var(--line);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:16px}
+.flowbox>.flow{border:none;display:flex;flex-direction:column;gap:16px}
+.flowbox>.flow+.flow{border-top:1px solid var(--line);padding-top:16px}
+.flowbox .flow h4{padding:0;font-size:16px;line-height:24px}
+.flowbox .flow-head{display:grid;grid-template-columns:400px 24px minmax(0,1fr);column-gap:8px;padding:0}
+.flowbox .flow-head span{justify-self:start}
+.flowbox .flow-head span:first-child,.flowbox .flow-head span:last-child{background:var(--chip-bg);color:var(--chip-ink);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.flowbox .flow-head span:last-child{margin-left:0}
+.flowbox .row{position:relative;grid-template-columns:400px 24px minmax(0,1fr);column-gap:8px;padding:0 0 0 10px;border:none}
+.flowbox .row::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.flowbox .row svg{margin-left:30px}
+.flowbox .flow-head{padding-left:10px}
+.flowbox .flow-head span:last-child{grid-column:3}
+.flowbox .flow h4+.row{border-top:none}
+/* 案例、發現：欄位列左側直條，不加分隔線 */
+.lined .steps{border:none;row-gap:16px;column-gap:24px}  /* 2026.12.07：列表標題與說明欄距 40→24 */
+.lined .steps>dt,.lined .steps>dd{border:none;padding:0}
+/* 2026.12.07：案例列表各列說的是同一件事，標題不加青綠直條 */
+.lined .steps>dt{padding-left:0}
+
+@media (max-width:899px){
+  .vrow{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .unit>.flow:has(.vrow){gap:24px}
+  .flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row svg{margin-left:0}
+}
+@media (max-width:699px){
+  .flowbox{padding:20px}
+  .flowbox .row{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .flowbox .flow-head{display:none}
+  .lined .steps{row-gap:4px}
+  .lined .steps>dd{margin-bottom:12px;padding-left:10px}
+}
+
+/* 專案摘要：主標下方、四欄上方 */
+.summary{display:flex;flex-direction:column;gap:8px}
+.summary>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:16px;line-height:24px}
+.summary dt{font-weight:700;color:var(--teal)}
+
+/* 修正清單欄位（2026.12.07）：左右兩欄等寬，左欄＋間距 40、箭頭 24、間距 8＋右欄 */
+.flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);column-gap:0}
+.flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:40px}
+.flowbox .row svg{margin-left:0;width:24px;height:24px;display:block;color:var(--teal)}
+.flowbox .row .to,.flowbox .flow-head>span:last-child{margin-left:8px}
+@media (max-width:899px){
+  .flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:16px}
+}
+@media (max-width:699px){
+  .flowbox .row{grid-template-columns:minmax(0,1fr)}
+  .flowbox .row>span:first-child{margin-right:0}
+  .flowbox .row .to{margin-left:0}
+}
+
+/* 2026.12.06 Figma：頁首分隔線、洞察三卡、修正清單連結 */
+.summary{padding-bottom:32px;border-bottom:1px solid var(--line)}
+.pair:has(>.box.hl){grid-template-columns:repeat(3,minmax(0,1fr))}
+.flowbox .to a{text-decoration:underline}
+.box s.was{color:var(--sub)}
+.iaimg{overflow:visible}
+.iaimg img,.iaimg>svg{display:block;width:100%;height:auto}
+
+/* ===== 間距規則（2026.12.06 統一） =====
+   章節：線上 48、下 80｜章節標題 → 第一段 40｜段落之間 64
+   段落內：小標 → 下一項 12｜大標 → 內文 16｜其餘區塊之間 24
+   區塊內：標題 → 說明 4｜標題 → 卡片組或清單 16 */
+.chapter{margin-top:0}
+.chapter>.wrap{gap:64px;padding-top:48px;padding-bottom:80px}
+.chapter>.wrap>h2{margin-bottom:-24px}
+.unit,#background .unit{gap:24px}
+.unit>.eyebrow{margin-bottom:-12px}
+.unit>h3,#background .unit>h3{margin-bottom:8px}
+.unit>.flow+.pair{margin-top:16px}
+.foot{border-top:1px solid var(--line)}
+.pair .box{padding:32px}
+@media (max-width:699px){.pair .box{padding:24px}}
+.unit>.label{margin-top:0;margin-bottom:-12px}
+.eyebrow+.cards3,.cards2+.sep,.personas{margin-top:0}
+.cards3>.box,.cards2>.box,.cards4>.box,.sep{gap:4px}
+.sep:has(>.steps3),.sep:has(>.steps),.lined{gap:16px}
+@media (max-width:699px){
+  .chapter>.wrap{gap:48px;padding-top:32px;padding-bottom:56px}
+  .chapter>.wrap>h2{margin-bottom:-16px}
+}
+
+/* 洞察／新方向／設計提問：900 以上三欄；560–899 洞察與新方向左右、設計提問在下排；559 以下三排 */
+@media (max-width:899px){.pair:has(>.box.hl){grid-template-columns:repeat(2,minmax(0,1fr))}.pair:has(>.box.hl)>.box.hl{grid-column:1/-1}}
+@media (max-width:559px){.pair:has(>.box.hl){grid-template-columns:minmax(0,1fr)}}
+
+/* 修正清單（測試發現 → 調整）：560–699 維持左右排；559 以下上下排，箭頭向右放在修正文字前 */
+.flowbox .row::before{display:none}
+.flowbox .row,.flowbox .flow-head{padding-left:0}
+@media (min-width:560px) and (max-width:699px){
+  .flowbox{padding:24px}
+  .flowbox .row,.flowbox .flow-head{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:12px}
+  .flowbox .row .to,.flowbox .flow-head>span:last-child{margin-left:8px}
+  .flowbox .row{align-items:start}
+  .flowbox .row svg{transform:none;margin-top:1px}
+}
+@media (max-width:559px){
+  .flowbox>.flow{gap:24px}
+  .flowbox .row{grid-template-columns:20px minmax(0,1fr);column-gap:4px;row-gap:4px}
+  .flowbox .row>span:first-child{grid-column:1/-1}
+  .flowbox .row svg{transform:none;width:20px;height:20px;align-self:start;margin-top:3px}
+  .flowbox .row .to{grid-column:2;margin-left:0}
+}
+
+/* IA 圖：點圖放大（樣式同平面設計頁的放大檢視） */
+.iaimg img,.iaimg>svg{cursor:zoom-in}
+.ialb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);overflow:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.ialb.open{opacity:1;visibility:visible}
+.ialb-inner{min-height:100%;display:flex;align-items:center;justify-content:center;padding:72px 24px 32px;box-sizing:border-box;width:max-content;min-width:100%}
+.ialb img,.ialb-inner>svg{display:block;width:min(1122px,calc(100vw - 48px));min-width:900px;height:auto;background:#fff;border-radius:var(--r-m)}
+@media (min-width:949px){.ialb img,.ialb-inner>svg{min-width:0}}
+.ialb-close{position:fixed;top:12px;right:16px;width:48px;height:48px;display:grid;place-items:center;background:none;border:none;color:#fff;cursor:pointer;border-radius:var(--r-m);transition:color .2s;z-index:1}
+.ialb-close:hover,.ialb-close:focus-visible{color:var(--chip-bg)}
+.ialb-close svg{width:28px;height:28px}
+body.ialock{overflow:hidden}
+
+/* 視覺規範與元件（都走走 App 規範） */
+
+/* 操作影片：捲到畫面中自動播放（靜音、循環） */
+.demo{margin:0;display:flex;flex-direction:column;gap:8px}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-l);background:#F4F3F1}
+.demo figcaption{font-size:14px;line-height:22px;color:var(--sub)}
+
+/* 最終介面：三段直式操作影片＋延伸功能 */
+.fsteps{display:flex;flex-direction:column;gap:48px}
+.fstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}  /* 2026.12.07：文字欄縮短、影片欄加寬，影片不再貼右 */
+.fstep.rev .step-ph{order:-1}  /* 2026.12.07：第 2 段影片在左、文字在右；第 1、3 段文字在左、影片在右 */
+.step-tx{display:flex;flex-direction:column;gap:8px}
+.unit .fstep .step-tx h3,.fstep .step-tx h3{font-size:20px;line-height:28px;font-weight:700}
+.step-ph{background:transparent;border-radius:var(--r-l);padding:24px 30px;display:flex;justify-content:center} /* 2026.12.07：操作影片改白底，影片框不加底色，只留影片內的手機外框 */
+.step-ph video{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:520/1000}
+.ext{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ext h4{font-size:16px;line-height:24px;font-weight:700}
+
+@media (max-width:699px){
+  .fstep{grid-template-columns:minmax(0,1fr);gap:24px}
+  .fstep.rev .step-ph{order:0}
+  .step-ph{padding:16px 0}
+  .step-ph video{width:66.667vw;max-width:none}  /* 2026.12.07：手機版影片寬佔螢幕 2/3 */
+  
+  
+  
+}
+
+/* Mockup 過場圖：研究結束、進入設計前的視覺停頓 */
+.interlude{margin:0;border-radius:var(--r-l);overflow:hidden;background:#FFE058}
+.interlude img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+
+/* 手機版導覽列與目錄膠囊（2026.12.06）：懸浮導覽列降為 64，膠囊不再被壓住 */
+@media (max-width:559px){
+  .nav.scrolled .nav-inner{height:64px}
+  .toc-bar{top:80px;padding:12px 0}
+  .top{padding-top:16px}  /* 2026.12.07：導覽列到主視覺 32 → 16 */
+}
+/* 手機版人物卡：標籤統一放在名字下方同一排 */
+@media (max-width:559px){
+  .pcard .pname{gap:8px}
+  .pcard .pname strong{flex-basis:100%}
+  .pcard .pname .tag,.pcard .pname .tag:first-of-type{margin-left:0}
+}
+/* 案例截圖（2026.12.07）：手機畫面放在 #F3F3F0 底框，說明在下方 */
+
+/* 案例：左文字、右兩張小截圖（2026.12.07） */
+.case-split{display:grid;grid-template-columns:minmax(0,620fr) minmax(0,452fr);gap:48px;align-items:start}
+.mini-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mini-shots figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.mini-box{background:#FFFFFF;border:1.5px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.mini-box img{display:block;width:100%;height:auto}
+.mini-shots figcaption{font-size:14px;line-height:22px;color:var(--sub)}
+/* 標註圖：手機畫面＋左右灰字標註（2026.12.07，發現 1 學生頁） */
+
+.anno-fig{margin:8px auto 24px;width:100%;max-width:824px}  /* 手機畫面與影片螢幕同寬 206 */
+
+.mini-shots figcaption{text-align:center}
+@media (max-width:1199px){
+  .case-split{grid-template-columns:minmax(0,1fr) 218px}
+  .mini-shots{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:799px){
+  .case-split{grid-template-columns:minmax(0,1fr);gap:32px}
+  .mini-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+
+.cards2>.box.span-all{grid-column:1/-1}  /* 2026.12.07：視覺規範兩段合併成一段，佔滿整列 */
+/* 視覺作品頁（2026.12.08 新增，故宮茶盒）：沒有主視覺與目錄膠囊，頁首資訊後直接接作品單元 */
+.vwork .top{padding-top:32px;padding-bottom:40px}
+.vwork .info{margin-top:0;padding-bottom:0}
+.vwork .lead{display:flex;flex-direction:column;gap:16px}
+.vwork .lead p{font-size:16px;line-height:26px}  /* 兩段說明：概念／我負責的部分，段距 16 */
+.vwork .info-sep{border:none;border-top:1px solid var(--line);margin:0}
+.vwork .meta{display:flex;flex-wrap:wrap;gap:16px 80px}  /* 只有兩欄，依內容寬排列，欄距 80，避免「我的角色」被擠成兩行 */
+.vsec>.wrap{display:flex;flex-direction:column;gap:32px;padding-top:42px;padding-bottom:82px}
+.vhead{display:flex;flex-direction:column;gap:16px}
+.vhead p{font-size:16px;line-height:26px}
+.vhead p.credit{font-size:14px;line-height:22px;color:var(--sub)}
+.ph-img{background:#E4E6E9;border:1.5px dashed #B4BBC2;border-radius:var(--r-l);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:14px;line-height:22px;color:var(--sub)}
+.vimg{margin:0;border-radius:var(--r-l);overflow:hidden}
+.vimg img{display:block;width:100%;height:auto}
+/* 2026.12.08 Mio 指定：本頁圖片一律直角（不導角） */
+.vwork .vimg,.vwork .ph-img,.vwork .iaimg,.vwork .iaimg img,.ialb img{border-radius:0}  /* 點開放大時也是直角 */
+.photo-set{display:flex;flex-direction:column;gap:16px}  /* 成品：大圖＋8 款成品組圖（組圖是一張圖，縮放時排版不變，點開看整張） */
+.vimg img{aspect-ratio:auto}
+
+@media (max-width:699px){.vsec>.wrap{padding-top:24px;padding-bottom:40px}.vwork .top{padding-bottom:16px}}  /* 窄螢幕段落間距：段落之間 64、頁首到第一段 40 */
+@media (max-width:559px){.vwork .top{padding-top:16px}.vwork .meta{flex-direction:column}.vsec>.wrap{gap:24px}}
+
+/* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
+   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #319D9F 粗｜標籤、註解 14/20 */
+.info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
+.chapter h2{font-size:20px;line-height:28px}
+.brand{font-size:14px;line-height:20px}
+.eyebrow{font-size:16px;line-height:26px}
+.unit>p,.box p,.box li,.sep p,.vrow p,.vrow>div,.row,.steps,.pdl,.pcard .pdl,.summary>div,.steps3 p,.meta dt,.meta dd,.stats span{font-size:16px;line-height:26px}
+.pull figcaption{font-size:14px;line-height:20px;font-weight:500;color:var(--sub)}  /* 2026.12.07：引言出處 14/20、500，顏色同「資料來源｜訪談」 */
+.box h4,.sep h4,.lined h4,.steps3 h5,.flow h4,.label{font-size:16px;line-height:24px}
+.pcard .pname strong{font-size:20px;line-height:28px}
+@media (max-width:559px){
+  .info h1,.unit h3,.pull blockquote,.stats b{font-size:24px;line-height:32px}
+}
+/* 最終介面步驟標題：區塊標題 20/28 */
+.unit .fstep .step-tx h3{font-size:16px;line-height:26px;font-weight:700}  /* 2026.12.07：最終介面標題改內文大小粗體，數字與標題上下兩行 */
+.step-no{display:block}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="left">
+      <a class="logo" href="index.html">Ellie<span>.</span></a>
+      <div class="links">
+        <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
+      </div>
+    </div>
+    <a class="btn" href="#">履歷 PDF
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
+    </a>
+    <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="index.html#about">關於我</a>
+    <a class="btn" href="#">履歷 PDF ↓</a>
+  </div>
+</nav>
+
+<div class="vwork">
+<!-- ===== 頁首資訊（視覺作品頁：不放主視覺、不放目錄膠囊） ===== -->
+<header class="wrap top">
+  <div class="info">
+    <div>
+      <p class="brand">米薩維奇陶藝工作室｜包裝設計</p>
+      <h1>故宮 × 米薩維奇｜多寶格造型茶包禮盒</h1>
+    </div>
+    <div class="lead">
+      <p>米薩維奇陶藝工作室提出以故宮「多寶格」為茶盒概念，用文物當茶包封面，如同裝滿寶物的茶盒。</p>
+      <p>我負責將這概念做成整套視覺：多寶格造型的外盒，以及 8 款以文物配色與剪影設計的茶包與茶標，分別是「清 翠玉白菜」、「清 肉形石」、「清 乾隆八年 霽青描金游魚轉心瓶」、「北宋 汝窯 青瓷蓮花式溫碗」、「西周晚期 毛公鼎」、「西周晚期 宗周鐘」、「戰國中期 玉龍形佩」及「戰國中期 嵌孔雀石綠松石犧尊」。</p>
+    </div>
+    <hr class="info-sep">
+    <dl class="meta">
+      <div><dt>我的角色</dt><dd>平面設計、插畫繪製、檔案交付</dd></div>
+      <div><dt>使用工具</dt><dd>Illustrator · Procreate</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- 1. 外盒與茶包（成品照） -->
+<section class="vsec" id="product"><div class="wrap">
+  <div class="vhead">
+    <p class="eyebrow">成品</p>
+    <p class="credit">圖片來源｜故宮精品網路商城（2026）</p>
+  </div>
+  <div class="photo-set">
+    <div class="iaimg vimg"><img src="images/palace-tea-cover.jpg" width="2240" height="1260" alt="多寶格造型茶包禮盒外盒實拍：橘色盒身配白色與金色紋樣"></div>
+    <div class="iaimg vimg"><img src="images/palace-tea-photos.jpg" width="2240" height="1104" alt="8 款茶包成品照：每款有正反面外袋與文物造型茶包，排成 4 欄 2 排" loading="lazy"></div>
+  </div>
+</div></section>
+
+<!-- 2. 外盒 -->
+<section class="vsec" id="box"><div class="wrap">
+  <div class="vhead">
+    <p class="eyebrow">外盒</p>
+  </div>
+  <div class="iaimg vimg"><img src="images/palace-tea-dieline.jpg" width="2240" height="1228" alt="外盒展開圖：盒蓋圓形紋樣、側面多寶格把手與文物圖示、說明文字" loading="lazy"></div>
+</div></section>
+
+<!-- 3. 茶包與茶標 -->
+<section class="vsec" id="tea"><div class="wrap">
+  <div class="vhead">
+    <p class="eyebrow">茶包與茶標</p>
+    <p>茶包配色以各文物顏色為基底，正面是故宮剪影與茶品名、反面為文物剪影。</p>
+  </div>
+  <div class="iaimg vimg"><img src="images/palace-tea-prints.jpg" width="2240" height="1536" alt="8 款茶包印刷稿與 8 張茶標：正面為故宮屋簷剪影與茶品名稱，反面為文物剪影；茶標有文物照片與中英文名稱" loading="lazy"></div>
+</div></section>
+</div>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>許雅淨 Ellie</h2>
+    <div class="foot-cols">
+      <div class="fgroup">
+        <p>UI/UX 設計師｜產品設計與平面設計背景</p>
+        <p>工具｜Figma / Photoshop / Illustrator</p>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-works">
+        <h4>更多作品</h4>
+        <a href="https://www.behance.net/a194dac2" target="_blank" rel="noopener">Behance</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-resume">
+        <h4>線上履歷</h4>
+        <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
+        <a href="#">104</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-contact">
+        <h4>聯繫我</h4>
+        <a class="mail" href="mailto:if113013@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          if113013@gmail.com
+        </a>
+      </div>
+      <div class="sp"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const nav = document.querySelector('.nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+
+  // 目錄：捲到哪一章就標示哪一章
+  const links = [...document.querySelectorAll('.toc a')];
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', on);
+        if (on) { const t = a.parentElement; t.scrollTo({ left: a.offsetLeft - t.offsetLeft - 24, behavior: 'smooth' }); }
+      });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.chapter').forEach(s => spy.observe(s));
+}
+</script>
+<div class="ialb" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+  <button class="ialb-close" type="button" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="ialb-inner"></div>
+</div>
+<script>
+(function(){
+  var lb=document.querySelector('.ialb');if(!lb)return;
+  var inner=lb.querySelector('.ialb-inner'),btn=lb.querySelector('.ialb-close'),last=null;
+  function open(src){last=document.activeElement;var im=src.cloneNode(true);im.removeAttribute('tabindex');im.removeAttribute('aria-label');im.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});inner.innerHTML='';inner.appendChild(im);lb.classList.add('open');document.body.classList.add('ialock');lb.scrollTo(0,0);btn.focus();}
+  function close(){lb.classList.remove('open');document.body.classList.remove('ialock');if(last)last.focus();}
+  document.querySelectorAll('.iaimg>img,.iaimg>svg').forEach(function(src){
+    src.setAttribute('tabindex','0');
+    src.addEventListener('click',function(){open(src);});
+    src.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(src);}});
+  });
+  btn.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===inner)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
+</script>
+<script>
+(function(){
+  var vs=document.querySelectorAll('.demo video,.fstep video');if(!vs.length)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true;});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else{v.pause();}});},{threshold:.4});vs.forEach(function(v){io.observe(v);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>都走走請假系統｜許雅淨 Ellie</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000; --sub:#557273; --accent:#319D9F; --accent-text:#1C7F82; --chip-bg:#E4F6F7; --chip-ink:#17686B;
+  --section:#FAFAFA; --card:#FFFFFF; --ph:#E4E6E9; --ph-ink:#557273; --line:#D8DCE0;
+  --pad:80px; --float-out:24px;
+  /* 圓角三個等級：小（按鈕）、中（卡片、圖片框、懸浮元件）、大（首頁大卡片） */
+  --r-s:8px; --r-m:24px; --r-l:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul,ol{padding-left:1.4em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+
+/* ===== 導覽列（同首頁） ===== */
+.nav{position:sticky;top:0;z-index:50;background:#fff;transition:background .3s,padding .3s,margin .3s}
+/* 往下捲動後：導覽列變成懸浮卡片（Figma 導覽列區：白底、圓角 8、陰影、內距左右 24、高 80） */
+.nav.scrolled{background:transparent;padding-top:16px;margin-bottom:-32px}
+.nav-inner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;height:64px;transition:height .3s,margin .3s}
+.nav-inner::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5);opacity:0;transition:opacity .3s}
+.nav.scrolled .nav-inner{height:80px}
+.nav.scrolled .nav-inner::before{opacity:1}
+.nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
+.left{display:flex;align-items:center}
+.logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
+.logo span{color:var(--accent)}
+.links{display:flex}
+.links a{font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;border-radius:10px;transition:color .2s}
+.links a:hover,.links a:active,.links a:focus-visible,.links a[aria-current="page"]{color:var(--accent-text)}
+.btn{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 24px;background:#000;color:#fff;border-radius:var(--r-s);font-size:16px;line-height:24px;font-weight:500;transition:transform .2s,background .2s}
+.btn:hover,.btn:active,.btn:focus-visible{background:var(--accent);transform:translateY(-2px)}
+.btn svg{width:24px;height:24px}
+.menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+.mobile-menu{display:none}
+
+/* ===== 主視覺＋專案資訊 ===== */
+.top{padding-top:32px}
+/* 主視覺：框固定 16:9、圓角 24、不加細線；圖片 fill（object-fit:cover）填滿，超出部分裁切 */
+.hero-img{aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:#E4E6E9}
+.hero-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.info{margin-top:40px;display:flex;flex-direction:column;gap:24px;padding-bottom:64px}
+.brand{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
+.info h1{font-size:32px;line-height:40px;font-weight:700;margin-top:8px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid var(--line)}
+.meta dt{font-size:14px;line-height:20px;font-weight:700}
+.meta dd{font-size:14px;line-height:22px;margin-top:4px}
+
+/* ===== 目錄＋內文 ===== */
+
+.toc{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.toc p{font-size:14px;line-height:20px;font-weight:700;margin-bottom:8px}
+.toc a{font-size:14px;line-height:20px;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--sub);transition:color .2s,border-color .2s}
+.toc a:hover,.toc a.on{color:var(--accent-text);border-color:var(--accent-text)}
+.toc a.on{font-weight:700}
+
+.chapter{display:flex;flex-direction:column;gap:48px}
+.chapter>h2{font-size:20px;line-height:28px;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.unit{display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
+.unit h3{font-size:24px;line-height:36px;font-weight:700}
+.unit>p,.box p,.box li{font-size:16px;line-height:26px}
+.label{font-size:14px;line-height:20px;font-weight:700;margin-top:8px}
+
+/* 方框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:28px 32px;display:flex;flex-direction:column;gap:12px}
+.box h4{font-size:16px;line-height:24px;font-weight:700}
+
+/* 問題 → 調整 */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.flow h4{font-size:16px;line-height:24px;font-weight:700;padding:20px 32px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:16px;align-items:center;padding:16px 32px;font-size:16px;line-height:26px}
+.row+.row{border-top:1px solid var(--line)}
+.row svg{width:20px;height:20px;color:var(--accent-text)}
+.row .to{font-weight:700}
+.flow-head{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:16px;padding:16px 32px 0;font-size:14px;line-height:20px;color:var(--sub)}
+
+/* 人物誌 */
+
+.pname{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pname strong{font-size:24px;line-height:36px}
+.tag{background:var(--chip-bg);color:var(--chip-ink);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.pdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin-top:20px;font-size:16px;line-height:26px}
+.pdl dt{font-weight:700}
+
+/* 資訊架構 */
+
+/* 設計規範 */
+
+/* 關鍵洞察 */
+
+/* ===== 頁尾（同首頁） ===== */
+.foot .wrap{display:flex;flex-direction:column;gap:16px;padding-top:64px;padding-bottom:80px}
+.foot h2{font-size:20px;line-height:28px;font-weight:700}
+.foot-cols{display:flex;align-items:flex-start}
+.foot-cols .sp{flex:1;min-width:24px}
+.fgroup{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px}
+.fgroup h4{font-size:14px;line-height:22px;font-weight:700}
+.fgroup a{align-self:flex-start;transition:color .2s}
+.fgroup a:hover,.fgroup a:active,.fgroup a:focus-visible{color:var(--accent-text)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail svg{width:20px;height:20px;flex-shrink:0}
+
+/* ===== 響應式 ===== */
+@media (max-width:1099px){
+  :root{--pad:60px}
+  
+  
+  
+  
+  
+}
+@media (max-width:899px){
+  
+  .toc{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
+  .toc p{display:none}
+  .toc a{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  
+  
+}
+@media (max-width:699px){
+  :root{--pad:40px}
+  .row,.flow-head{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 24px}
+  .flow-head{display:none}
+  .row svg{transform:rotate(90deg)}
+  .flow h4{padding:20px 24px 0}
+  .box{padding:24px}
+  
+  
+  
+  
+  
+  .foot-cols{flex-direction:column;gap:24px}
+  .foot-cols .sp{display:none}
+  .g-works{order:1}.g-contact{order:2}.g-resume{order:3}
+}
+@media (max-width:559px){
+  .info h1{font-size:24px;line-height:36px}
+  .unit h3{font-size:20px;line-height:30px}
+  .links,.nav .btn{display:none}
+  .menu-btn{display:flex}
+  .mobile-menu.open{display:flex;flex-direction:column;padding:0 var(--pad) 16px}
+  .mobile-menu a{padding:12px 16px;border-radius:10px;font-weight:500}
+  .mobile-menu a:not(.btn):hover,.mobile-menu a[aria-current="page"]{color:var(--accent-text)}
+  .mobile-menu .btn{justify-content:center;margin-top:8px}
+  .meta{grid-template-columns:minmax(0,1fr)}
+  
+  
+  
+  .foot .wrap{padding-top:48px;padding-bottom:56px}
+}
+@media (max-width:430px){:root{--pad:24px;--float-out:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== 修改稿新增元件（數值照全站設計規範） ===== */
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats b{font-size:32px;line-height:40px;font-weight:700;color:var(--accent-text)}
+.stats span{font-size:14px;line-height:20px;color:var(--sub)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards2,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+.pull{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:28px 32px;display:flex;flex-direction:column;gap:8px}
+.pull blockquote{font-size:24px;line-height:36px;font-weight:700}
+.pull figcaption{font-size:14px;line-height:20px;color:var(--sub)}
+.chip{background:rgba(7,26,49,.05);color:var(--sub);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 32px;align-items:center}
+.vrow+.vrow{border-top:1px solid var(--line)}
+.vrow>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:16px;line-height:26px}
+.vrow p{font-size:16px;line-height:26px}
+.box.hl{border-color:var(--accent-text)}
+
+.steps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;font-size:16px;line-height:26px}
+.steps dt{font-weight:700;white-space:nowrap}
+
+@media (max-width:699px){
+  .cards3,.cards2,.pair{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 24px}
+  .pull{padding:24px}
+  .pull blockquote{font-size:20px;line-height:30px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:4px}
+  .steps dd{margin-bottom:8px}
+  
+}
+
+/* ===== 文字＋分隔線（需要內部分隔線的內容不加外框；線條統一 #D8DCE0） ===== */
+.flow{background:none;border:none;border-radius:0;overflow:visible;border-top:1px solid var(--line)}
+.flow h4{padding:16px 0 4px}
+.flow-head{padding:12px 0 0}
+.row{padding:16px 0;border-bottom:1px solid var(--line)}
+.row+.row{border-top:none}
+.flow:has(>h4){border-top:none}
+.flow h4+.row{border-top:1px solid var(--line)}
+.vrow{padding:16px 0;border-bottom:1px solid var(--line)}
+.vrow+.vrow{border-top:none}
+.cards3>.box,.cards2>.box{background:none;border:none;border-radius:0;border-top:1px solid var(--line);padding:16px 0 0;gap:8px}
+.cards3,.cards2{gap:24px 32px}
+.sep{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.sep h4{font-size:16px;line-height:24px;font-weight:700}
+.sep p{font-size:16px;line-height:26px}
+.lined{display:flex;flex-direction:column;gap:8px}
+.lined h4{font-size:16px;line-height:24px;font-weight:700}
+.lined .steps{gap:0 24px;border-bottom:1px solid var(--line)}
+.lined .steps>dt,.lined .steps>dd{border-top:1px solid var(--line);padding:12px 0}
+.pull{background:none;border:none;border-radius:0;padding:0}
+@media (max-width:699px){
+  .row,.vrow{padding:14px 0}
+  .flow h4{padding:16px 0 4px}
+  .lined .steps>dd{border-top:none;padding-top:0}
+  .cards3,.cards2{gap:24px}
+}
+
+/* ===== 2026.12.05 Figma 案例頁新排版 ===== */
+:root{--teal:#319D9F}
+.top{padding-top:32px}
+.hero-img{border-radius:var(--r-l)}
+.info{margin-top:32px;gap:32px;padding-bottom:60px}
+.info>div:first-child{display:flex;flex-direction:column;gap:8px}
+.brand{font-size:16px;line-height:24px;font-weight:700;color:var(--teal)}
+.info h1{font-size:32px;line-height:36px;margin-top:0}
+.meta{gap:80px;padding-top:0;border-top:none}
+.meta dt{font-size:16px;line-height:24px}
+.meta dd{font-size:16px;line-height:24px;margin-top:4px}
+/* 目錄：膠囊按鈕，捲動時黏在懸浮導覽列下方 */
+.toc-bar{position:sticky;top:96px;z-index:40;background:#fff;padding:12px 0}
+.toc{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1.5px solid var(--line);border-left:1.5px solid var(--line);border-radius:30px;font-size:14px;line-height:22px;color:var(--sub);font-weight:400;background:#fff;transition:color .2s,border-color .2s}
+.toc a:hover,.toc a.on{color:var(--teal);border-color:var(--teal);font-weight:500}
+html{scroll-padding-top:170px}
+/* 章節：滿版灰線分隔 */
+.chapter{display:block;border-top:1px solid var(--line);margin-top:10px}
+.case>.toc-bar+.chapter{margin-top:60px}
+.chapter>.wrap{display:flex;flex-direction:column;gap:32px;padding-top:42px;padding-bottom:82px}
+.chapter h2{font-size:24px;line-height:24px;font-weight:700;color:var(--teal);padding:0;border:none}
+.eyebrow{font-size:16px;line-height:24px;font-weight:700;color:var(--teal)}
+.unit{gap:16px}
+.unit h3{font-size:32px;line-height:36px}
+.unit>p,.box p,.box li,.sep p,.vrow p,.vrow>div,.row,.steps,.pdl{font-size:16px;line-height:24px}
+.label{font-size:16px;line-height:24px;margin-top:16px}
+.stats{gap:16px 40px}
+.stats b{font-size:32px;line-height:36px;color:var(--teal)}
+.stats span{font-size:16px;line-height:24px}
+/* 並列欄：上方 2px 青綠線 */
+.cards3,.cards2{gap:24px 40px}
+.cards3>.box,.cards2>.box{border-top:2px solid var(--teal);padding:10px 0 0;gap:4px;margin-top:10px}
+.sep{border-top:2px solid var(--teal);padding-top:10px;gap:4px;margin-top:10px}
+.steps3>div{display:flex;flex-direction:column;gap:8px}
+
+.steps3 p{font-size:16px;line-height:24px}
+@media (max-width:899px){
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+}
+@media (max-width:699px){
+  .meta{grid-template-columns:minmax(0,1fr);gap:16px}
+  .toc{gap:8px}
+  .chapter>.wrap{padding-top:34px;padding-bottom:56px}
+}
+@media (max-width:559px){
+  .toc-bar{top:88px}
+}
+
+/* 並列欄：改成標題上方的青綠短色條（24×3），取代滿版 2px 青綠線 */
+.cards3>.box,.cards2>.box,.sep{border-top:none;padding-top:0;margin-top:0}
+/* 標題左側直線：3×16 青綠直條，掛在內容左緣外 12（標題與內文切齊） */
+.cards3>.box>h4,.cards2>.box>h4,.sep>h4{position:relative;padding-left:0}
+.cards3>.box>h4::before,.cards2>.box>h4::before,.sep>h4::before{content:"";position:absolute;left:-12px;top:4px;width:3px;height:16px;background:var(--teal);border-radius:2px}
+
+/* ===== 2026.12.06 Figma 調整 ===== */
+.chapter h2{font-size:24px;line-height:28px;color:var(--ink)}
+/* 並列欄：2px 青綠直條在標題左側，標題與內文一起內縮 10 */
+.cards3>.box,.cards2>.box,.sep{padding-left:10px}
+.cards3>.box>h4::before,.cards2>.box>h4::before,.sep>h4::before{left:0;width:2px;height:16px;top:4px;border-radius:1px}
+.cards3>.box>h4,.cards2>.box>h4,.sep>h4{position:static}
+.cards3>.box,.cards2>.box,.sep{position:relative}
+.sep{gap:10px}
+/* 進行方式與目的：淺青綠卡片 */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps3>div{background:var(--chip-bg);border-radius:var(--r-l);padding:16px 24px;display:flex;flex-direction:column;gap:4px}
+.steps3 h5{font-size:16px;line-height:24px;font-weight:700}
+/* 引言：大字＋出處同一行 */
+.pull{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:8px}
+.pull blockquote{font-size:32px;line-height:36px}
+.pull figcaption{font-size:16px;line-height:24px;color:var(--ink)}
+/* 人物卡 */
+.personas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:16px}
+.pcard{border:1.5px solid var(--line);border-radius:var(--r-l);padding:32px;display:flex;flex-direction:column;gap:24px}
+.pcard .pname{gap:8px 16px}
+.pcard .pname strong{font-size:24px;line-height:28px}
+.pcard .pname .tag{margin-left:-8px}
+.pcard .pname .tag:first-of-type{margin-left:0}
+.pcard .pdl{margin:0;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px;line-height:24px}
+.pnote{margin-top:auto;text-align:right;font-size:14px;line-height:20px;font-weight:500;color:var(--sub)}
+@media (max-width:899px){
+  .personas{grid-template-columns:minmax(0,1fr)}
+  .steps3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:699px){
+  .pull blockquote{font-size:24px;line-height:32px}
+  .pcard{padding:24px}
+}
+
+#background .unit{gap:32px}
+#background .unit>h3{margin-bottom:-8px}
+.eyebrow+.cards3{margin-top:-16px}
+.cards2+.sep{margin-top:16px}
+.personas{margin-top:16px}
+
+/* ===== 2026.12.06 下方內容套用同一套規格 ===== */
+/* 線框方框：統一 1.5px 線、圓角 32、內距 32（同人物卡） */
+.box{border-width:1.5px;border-radius:var(--r-l);padding:32px}
+
+/* 圖片佔位：圓角 32（同主視覺） */
+
+/* 有標題的欄位對照（發現一、發現二）：同並列欄，標題左側青綠直條、內縮 10 */
+.lined:has(>h4){position:relative;padding-left:10px}
+.lined>h4{position:relative}
+.lined>h4::before{content:"";position:absolute;left:-10px;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+@media (max-width:699px){
+  .box{padding:24px}
+  
+}
+
+/* ===== 2026.12.06 Figma 全頁規格（下半部） ===== */
+.cards3,.cards2{gap:24px 48px}
+.cards4{display:flex;flex-wrap:wrap;gap:24px 48px}
+.cards4>.box{background:none;border:none;border-radius:0;padding:0 0 0 10px;gap:4px;position:relative}
+.cards4>.box>h4::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.steps3>div{padding:24px}
+/* 假設驗證：每列左側直條，標題＋標籤一欄、說明一欄，不加分隔線 */
+.unit>.flow:has(.vrow){border:none;display:flex;flex-direction:column;gap:16px}
+.vrow{position:relative;grid-template-columns:340px minmax(0,1fr);gap:8px 40px;padding:0 0 0 10px;border:none}
+.vrow::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.vrow>div{gap:10px}
+/* 洞察：線框；設計提問：淺青綠底 */
+.pair .box{padding:24px;gap:4px}
+.pair .box.hl{background:var(--chip-bg);border-color:transparent}
+/* 文字待補：純文字 */
+
+/* 修正清單：外框 1.5px、圓角 32、內距 24；列不加線，左側直條；頁面群組之間 1px 線 */
+.flowbox{border:1.5px solid var(--line);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:16px}
+.flowbox>.flow{border:none;display:flex;flex-direction:column;gap:16px}
+.flowbox>.flow+.flow{border-top:1px solid var(--line);padding-top:16px}
+.flowbox .flow h4{padding:0;font-size:16px;line-height:24px}
+.flowbox .flow-head{display:grid;grid-template-columns:400px 24px minmax(0,1fr);column-gap:8px;padding:0}
+.flowbox .flow-head span{justify-self:start}
+.flowbox .flow-head span:first-child,.flowbox .flow-head span:last-child{background:var(--chip-bg);color:var(--chip-ink);font-size:14px;line-height:20px;font-weight:500;padding:2px 8px;border-radius:var(--r-s)}
+.flowbox .flow-head span:last-child{margin-left:0}
+.flowbox .row{position:relative;grid-template-columns:400px 24px minmax(0,1fr);column-gap:8px;padding:0 0 0 10px;border:none}
+.flowbox .row::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.flowbox .row svg{margin-left:30px}
+.flowbox .flow-head{padding-left:10px}
+.flowbox .flow-head span:last-child{grid-column:3}
+.flowbox .flow h4+.row{border-top:none}
+/* 案例、發現：欄位列左側直條，不加分隔線 */
+.lined .steps{border:none;row-gap:16px;column-gap:24px}  /* 2026.12.07：列表標題與說明欄距 40→24 */
+.lined .steps>dt,.lined .steps>dd{border:none;padding:0}
+/* 2026.12.07：案例列表各列說的是同一件事，標題不加青綠直條 */
+.lined .steps>dt{padding-left:0}
+
+@media (max-width:899px){
+  .vrow{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .unit>.flow:has(.vrow){gap:24px}
+  .flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row svg{margin-left:0}
+}
+@media (max-width:699px){
+  .flowbox{padding:20px}
+  .flowbox .row{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .flowbox .flow-head{display:none}
+  .lined .steps{row-gap:4px}
+  .lined .steps>dd{margin-bottom:12px;padding-left:10px}
+}
+
+/* 專案摘要：主標下方、四欄上方 */
+.summary{display:flex;flex-direction:column;gap:8px}
+.summary>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:16px;line-height:24px}
+.summary dt{font-weight:700;color:var(--teal)}
+
+/* 修正清單欄位（2026.12.07）：左右兩欄等寬，左欄＋間距 40、箭頭 24、間距 8＋右欄 */
+.flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);column-gap:0}
+.flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:40px}
+.flowbox .row svg{margin-left:0;width:24px;height:24px;display:block;color:var(--teal)}
+.flowbox .row .to,.flowbox .flow-head>span:last-child{margin-left:8px}
+@media (max-width:899px){
+  .flowbox .row,.flowbox .flow-head{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:16px}
+}
+@media (max-width:699px){
+  .flowbox .row{grid-template-columns:minmax(0,1fr)}
+  .flowbox .row>span:first-child{margin-right:0}
+  .flowbox .row .to{margin-left:0}
+}
+
+/* 2026.12.06 Figma：頁首分隔線、洞察三卡、修正清單連結 */
+.summary{padding-bottom:32px;border-bottom:1px solid var(--line)}
+.pair:has(>.box.hl){grid-template-columns:repeat(3,minmax(0,1fr))}
+.flowbox .to a{text-decoration:underline}
+.box s.was{color:var(--sub)}
+.iaimg{overflow:visible}
+.iaimg img,.iaimg>svg{display:block;width:100%;height:auto}
+
+/* ===== 間距規則（2026.12.06 統一） =====
+   章節：線上 48、下 80｜章節標題 → 第一段 40｜段落之間 64
+   段落內：小標 → 下一項 12｜大標 → 內文 16｜其餘區塊之間 24
+   區塊內：標題 → 說明 4｜標題 → 卡片組或清單 16 */
+.chapter{margin-top:0}
+.chapter>.wrap{gap:64px;padding-top:48px;padding-bottom:80px}
+.chapter>.wrap>h2{margin-bottom:-24px}
+.unit,#background .unit{gap:24px}
+.unit>.eyebrow{margin-bottom:-12px}
+.unit>h3,#background .unit>h3{margin-bottom:8px}
+.unit>.flow+.pair{margin-top:16px}
+.foot{border-top:1px solid var(--line)}
+.pair .box{padding:32px}
+@media (max-width:699px){.pair .box{padding:24px}}
+.unit>.label{margin-top:0;margin-bottom:-12px}
+.eyebrow+.cards3,.cards2+.sep,.personas{margin-top:0}
+.cards3>.box,.cards2>.box,.cards4>.box,.sep{gap:4px}
+.sep:has(>.steps3),.sep:has(>.steps),.lined{gap:16px}
+@media (max-width:699px){
+  .chapter>.wrap{gap:48px;padding-top:32px;padding-bottom:56px}
+  .chapter>.wrap>h2{margin-bottom:-16px}
+}
+
+/* 洞察／新方向／設計提問：900 以上三欄；560–899 洞察與新方向左右、設計提問在下排；559 以下三排 */
+@media (max-width:899px){.pair:has(>.box.hl){grid-template-columns:repeat(2,minmax(0,1fr))}.pair:has(>.box.hl)>.box.hl{grid-column:1/-1}}
+@media (max-width:559px){.pair:has(>.box.hl){grid-template-columns:minmax(0,1fr)}}
+
+/* 修正清單（測試發現 → 調整）：560–699 維持左右排；559 以下上下排，箭頭向右放在修正文字前 */
+.flowbox .row::before{display:none}
+.flowbox .row,.flowbox .flow-head{padding-left:0}
+@media (min-width:560px) and (max-width:699px){
+  .flowbox{padding:24px}
+  .flowbox .row,.flowbox .flow-head{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .flowbox .row>span:first-child,.flowbox .flow-head>span:first-child{margin-right:12px}
+  .flowbox .row .to,.flowbox .flow-head>span:last-child{margin-left:8px}
+  .flowbox .row{align-items:start}
+  .flowbox .row svg{transform:none;margin-top:1px}
+}
+@media (max-width:559px){
+  .flowbox>.flow{gap:24px}
+  .flowbox .row{grid-template-columns:20px minmax(0,1fr);column-gap:4px;row-gap:4px}
+  .flowbox .row>span:first-child{grid-column:1/-1}
+  .flowbox .row svg{transform:none;width:20px;height:20px;align-self:start;margin-top:3px}
+  .flowbox .row .to{grid-column:2;margin-left:0}
+}
+
+/* IA 圖：點圖放大（樣式同平面設計頁的放大檢視） */
+.iaimg img,.iaimg>svg{cursor:zoom-in}
+.ialb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);overflow:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.ialb.open{opacity:1;visibility:visible}
+.ialb-inner{min-height:100%;display:flex;align-items:center;justify-content:center;padding:72px 24px 32px;box-sizing:border-box;width:max-content;min-width:100%}
+.ialb img,.ialb-inner>svg{display:block;width:min(1122px,calc(100vw - 48px));min-width:900px;height:auto;background:#fff;border-radius:var(--r-m)}
+@media (min-width:949px){.ialb img,.ialb-inner>svg{min-width:0}}
+.ialb-close{position:fixed;top:12px;right:16px;width:48px;height:48px;display:grid;place-items:center;background:none;border:none;color:#fff;cursor:pointer;border-radius:var(--r-m);transition:color .2s;z-index:1}
+.ialb-close:hover,.ialb-close:focus-visible{color:var(--chip-bg)}
+.ialb-close svg{width:28px;height:28px}
+body.ialock{overflow:hidden}
+
+/* 視覺規範與元件（都走走 App 規範） */
+
+/* 操作影片：捲到畫面中自動播放（靜音、循環） */
+.demo{margin:0;display:flex;flex-direction:column;gap:8px}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-l);background:#F4F3F1}
+.demo figcaption{font-size:14px;line-height:22px;color:var(--sub)}
+
+/* 最終介面：三段直式操作影片＋延伸功能 */
+.fsteps{display:flex;flex-direction:column;gap:48px}
+.fstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}  /* 2026.12.07：文字欄縮短、影片欄加寬，影片不再貼右 */
+.fstep.rev .step-ph{order:-1}  /* 2026.12.07：第 2 段影片在左、文字在右；第 1、3 段文字在左、影片在右 */
+.step-tx{display:flex;flex-direction:column;gap:8px}
+.unit .fstep .step-tx h3,.fstep .step-tx h3{font-size:20px;line-height:28px;font-weight:700}
+.step-ph{background:transparent;border-radius:var(--r-l);padding:24px 30px;display:flex;justify-content:center} /* 2026.12.07：操作影片改白底，影片框不加底色，只留影片內的手機外框 */
+.step-ph video{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:520/1000}
+.ext{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ext h4{font-size:16px;line-height:24px;font-weight:700}
+
+@media (max-width:699px){
+  .fstep{grid-template-columns:minmax(0,1fr);gap:24px}
+  .fstep.rev .step-ph{order:0}
+  .step-ph{padding:16px 0}
+  .step-ph video{width:66.667vw;max-width:none}  /* 2026.12.07：手機版影片寬佔螢幕 2/3 */
+  
+  
+  
+}
+
+/* Mockup 過場圖：研究結束、進入設計前的視覺停頓 */
+.interlude{margin:0;border-radius:var(--r-l);overflow:hidden;background:#FFE058}
+.interlude img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+
+/* 手機版導覽列與目錄膠囊（2026.12.06）：懸浮導覽列降為 64，膠囊不再被壓住 */
+@media (max-width:559px){
+  .nav.scrolled .nav-inner{height:64px}
+  .toc-bar{top:80px;padding:12px 0}
+  .top{padding-top:16px}  /* 2026.12.07：導覽列到主視覺 32 → 16 */
+}
+/* 手機版人物卡：標籤統一放在名字下方同一排 */
+@media (max-width:559px){
+  .pcard .pname{gap:8px}
+  .pcard .pname strong{flex-basis:100%}
+  .pcard .pname .tag,.pcard .pname .tag:first-of-type{margin-left:0}
+}
+/* 案例截圖（2026.12.07）：手機畫面放在 #F3F3F0 底框，說明在下方 */
+
+/* 案例：左文字、右兩張小截圖（2026.12.07） */
+.case-split{display:grid;grid-template-columns:minmax(0,620fr) minmax(0,452fr);gap:48px;align-items:start}
+.mini-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mini-shots figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.mini-box{background:#FFFFFF;border:1.5px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.mini-box img{display:block;width:100%;height:auto}
+.mini-shots figcaption{font-size:14px;line-height:22px;color:var(--sub)}
+/* 標註圖：手機畫面＋左右灰字標註（2026.12.07，發現 1 學生頁） */
+
+.anno-fig{margin:8px auto 24px;width:100%;max-width:824px}  /* 手機畫面與影片螢幕同寬 206 */
+
+.mini-shots figcaption{text-align:center}
+@media (max-width:1199px){
+  .case-split{grid-template-columns:minmax(0,1fr) 218px}
+  .mini-shots{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:799px){
+  .case-split{grid-template-columns:minmax(0,1fr);gap:32px}
+  .mini-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+
+.cards2>.box.span-all{grid-column:1/-1}  /* 2026.12.07：視覺規範兩段合併成一段，佔滿整列 */
+/* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
+   數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #319D9F 粗｜標籤、註解 14/20 */
+.info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
+.chapter h2{font-size:20px;line-height:28px}
+.brand{font-size:14px;line-height:20px}
+.eyebrow{font-size:16px;line-height:26px}
+.unit>p,.box p,.box li,.sep p,.vrow p,.vrow>div,.row,.steps,.pdl,.pcard .pdl,.summary>div,.steps3 p,.meta dt,.meta dd,.stats span{font-size:16px;line-height:26px}
+.pull figcaption{font-size:14px;line-height:20px;font-weight:500;color:var(--sub)}  /* 2026.12.07：引言出處 14/20、500，顏色同「資料來源｜訪談」 */
+.box h4,.sep h4,.lined h4,.steps3 h5,.flow h4,.label{font-size:16px;line-height:24px}
+.pcard .pname strong{font-size:20px;line-height:28px}
+@media (max-width:559px){
+  .info h1,.unit h3,.pull blockquote,.stats b{font-size:24px;line-height:32px}
+}
+/* 最終介面步驟標題：區塊標題 20/28 */
+.unit .fstep .step-tx h3{font-size:16px;line-height:26px;font-weight:700}  /* 2026.12.07：最終介面標題改內文大小粗體，數字與標題上下兩行 */
+.step-no{display:block}
+</style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="left">
+      <a class="logo" href="index.html">Ellie<span>.</span></a>
+      <div class="links">
+        <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
+      </div>
+    </div>
+    <a class="btn" href="#">履歷 PDF
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg>
+    </a>
+    <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <a href="index.html#uiux" aria-current="page">UI/UX</a><a href="visual.html">視覺設計</a><a href="index.html#about">關於我</a>
+    <a class="btn" href="#">履歷 PDF ↓</a>
+  </div>
+</nav>
+
+<!-- ===== 主視覺＋頁首資訊 ===== -->
+<header class="wrap top">
+  <div class="hero-img"><img src="images/douzozo-cover.jpg" width="1920" height="1080" alt="都走走請假系統介面：家長端請假與補課頁、老師端點名單頁，以及請假通知與課程卡等元件"></div>
+  <div class="info">
+    <div>
+      <p class="brand">都走走藝術工作室｜Web App</p>
+      <h1>協助畫室老師管理請假與出勤的線上系統</h1>
+    </div>
+    <dl class="summary">
+      <div><dt>問題</dt><dd>老師每天逐一回覆請假訊息，與重複抄寫點名單</dd></div>
+      <div><dt>解法</dt><dd>嵌入 LINE 的請假工具，線上請假加老師補登，匯整成同一份點名單</dd></div>
+    </dl>
+    <dl class="meta">
+      <div><dt>我的角色</dt><dd>需求訪談、流程設計、UI 設計、測試迭代、網站部署（程式與部署由 Claude 協助）</dd></div>
+      <div><dt>使用平台</dt><dd>LINE 內開啟的網頁工具</dd></div>
+      <div><dt>專案狀態</dt><dd>已部署上線，與老師進行 3 次訪談（2 次原型回饋、1 次實際操作），尚未正式導入</dd></div>
+      <div><dt>使用工具</dt><dd>Figma · Claude · Netlify · Supabase</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="case">
+  <div class="toc-bar"><div class="wrap toc">
+    <a href="#background">專案背景</a>
+    <a href="#users">瞭解使用者</a>
+    <a href="#problem">定義問題</a>
+    <a href="#design">設計規劃</a>
+    <a href="#iteration">測試與迭代</a>
+    <a href="#outcome">成果與反思</a>
+  </div></div>
+
+
+      <!-- 1. 專案背景 -->
+      <section class="chapter" id="background"><div class="wrap">
+        <h2>專案背景</h2>
+        <div class="unit">
+                    <h3>回覆工作訊息除了花費時間，也消耗情緒、體力與生活</h3>
+          <p>我觀察到身邊幾位當畫室老師的朋友，常在下班後或與朋友聚會時，持續在 LINE 回覆家長的請假訊息。回覆工作訊息除了花費時間，也消耗情緒、體力與生活交際。基於這些觀察，我提出三個初步假設，並邀請經營畫室的小西老師進行訪談驗證，希望能幫朋友找回一些自己的時間。</p>
+          
+          <div class="stats">
+            <div><b>10+</b><span>堂數／週</span></div>
+            <div><b>150+</b><span>位學生</span></div>
+          </div>
+          <p class="eyebrow">研究前的初步假設</p>
+          <div class="cards3">
+            <div class="box"><h4>請假訊息多</h4><p>如果家長請假後不需要老師回訊息，老師也能即時掌握出缺席，回覆負擔便會下降</p></div>
+            <div class="box"><h4>同一件事做 3 次</h4><p>記在手機 → 抄到點名單 → 月底整理出席紀錄做課堂費用彙整。如果請假紀錄能直接帶入點名單與每月出席紀錄，就能省去重複記錄與查閱</p></div>
+            <div class="box"><h4>家長願意改用線上請假</h4><p>如果步驟少，且沿用家長熟悉的 LINE 官方帳號，家長就會願意從傳訊息、口頭請假，改成線上請假</p></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 2. 了解使用者 -->
+      <section class="chapter" id="users"><div class="wrap">
+        <h2>瞭解使用者</h2>
+        <div class="unit">
+          <p class="eyebrow">研究方法</p>
+          <p>依照初步假設繪製原型，再與小西老師進行三次訪談。</p>
+          <div class="cards2">
+            <div class="box span-all"><h4>訪談對象與次數</h4><p>畫室負責人兼老師 1 位，共進行 3 次訪談</p></div>
+          </div>
+          <div class="sep"><h4>進行方式與目的</h4>
+            <div class="steps3">
+              <div><h5>訪談 1. 原型訪談</h5><p>了解老師的期待、畫室的營運方式，以及家長的請假習慣</p></div>
+              <div><h5>訪談 2. 規則釐清</h5><p>釐清一位家長可能有多個孩子、課程類型、混齡上課、上課時段每月可調整等規則，並開始討論實名登入的必要性</p></div>
+              <div><h5>訪談 3. 實際操作</h5><p>老師操作上線版本後提出修改需求，決定加回登入，並將資料結構調整為「一位學生可以有多筆報名」</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">使用者角色</p>
+          <figure class="pull">
+            <blockquote>「回應家長訊息消耗我的精力，讓我減少與朋友的訊息互動。」</blockquote>
+            <figcaption>—— 小西老師，畫室負責人</figcaption>
+          </figure>
+          <div class="personas">
+            <div class="pcard">
+              <div class="pname"><strong>小西老師</strong><span class="tag">畫室負責人兼老師</span><span class="tag">主要使用者</span></div>
+              <dl class="pdl">
+                <dt>規模</dt><dd>一週課堂數 10 以上，學生超過 150 位，混齡上課，一堂 8–23 位學生</dd>
+                <dt>目前</dt><dd>透過 LINE、電話、現場收請假，用手機或紙本點名單記錄</dd>
+                <dt>痛點</dt><dd>每一則請假都要先記下來，再轉告該堂課的老師；下班後還要回覆訊息；不在教室時只能靠記憶或先用手機記一下</dd>
+              </dl>
+              <p class="pnote">來自訪談</p>
+            </div>
+            <div class="pcard">
+              <div class="pname"><strong>各式各樣的家長</strong><span class="tag">請假發起者</span></div>
+              <dl class="pdl">
+                <dt>類型</dt><dd>不擅長操作手機的長輩<br>習慣電話或當面口頭請假<br>當天或課後才通知請假<br>有 1 個以上的孩子，會個別或一起請假</dd>
+              </dl>
+              <p class="pnote">未直接訪談，以下為老師轉述，有待驗證</p>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 3. 定義問題 -->
+      <section class="chapter" id="problem"><div class="wrap">
+        <h2>定義問題</h2>
+        <div class="unit">
+          <p class="eyebrow">假設驗證、關鍵洞察與設計提問</p>
+          <h3>人的習慣，不會因為多了一個 App 而改變</h3>
+          <div class="flow">
+            <div class="vrow"><div><b>假設 1. 不必回訊息</b><span class="chip">待驗證</span></div><p>老師確認回覆請假訊息是主要負擔；家長線上送出後，系統直接通知老師並帶入點名單，負擔是否真的下降，要等正式使用後才知道</p></div>
+            <div class="vrow"><div><b>假設 2. 帶入點名單與每月出席紀錄</b><span class="tag">方向成立</span></div><p>老師確認花時間在重複紀錄與查閱，請假直接匯入點名單與出席紀錄</p></div>
+            <div class="vrow"><div><b>假設 3. 家長願意改用線上請假</b><span class="chip">待驗證</span></div><p>傳訊息、打電話、當面說的家長，都有機會改用線上請假；真的改不了的家長，再由老師補登，兩者匯整成同一份點名單</p></div>
+          </div>
+          <div class="pair">
+            <div class="box"><h4>洞察</h4><p>老師在意的不是每一筆請假都進系統，而是不必為每一筆請假回覆訊息；家長的習慣不一定能改變，口頭、電話、訊息與線上請假會同時存在</p></div>
+            <div class="box"><h4>新方向</h4><p><s class="was">所有請假線上化</s><br>以當天點名為準，線上請假自動帶入，其他方式由老師點名時補記，降低老師的溝通與記錄負擔</p></div>
+            <div class="box hl"><h4>設計提問</h4><p>我們如何讓老師以上課點名作為最後的出席紀錄，不論家長用哪種方式請假、甚至事前沒說，當天點名後誰有來、誰缺席都會記錄在同一份名單，並直接用於月底的課堂費用彙整？</p></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">成功指標（待驗證）</p>
+          <p>正式導入後，預計追蹤以下指標：</p>
+          <div class="cards4">
+            <div class="box"><h4>老師的總處理時間</h4><p>回覆請假訊息、上課點名與月底整理出席紀錄所花的時間</p></div>
+            <div class="box"><h4>需要回覆的訊息數</h4><p>每天需要回覆的請假、補課訊息</p></div>
+            <div class="box"><h4>紀錄錯誤次數</h4><p>月底彙整課堂費用時，發現漏記、記錯而需要修正的次數</p></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 4. 設計規劃 -->
+      <section class="chapter" id="design"><div class="wrap">
+        <h2>設計規劃</h2>
+        <figure class="interlude"><img src="images/douzozo-banner.jpg" width="2240" height="1260" alt="都走走請假系統的手機畫面集合：家長端與老師端共十多個介面" loading="lazy"></figure>
+
+        <div class="unit">
+          <p class="eyebrow">Cross-role Flow｜跨角色流程</p>
+          <p>家長、系統與老師在一次請假中如何銜接：線上請假自動帶入點名單；口頭、電話通知的補課由老師在點名單手動加入，請假的學生點名時不點選、記為缺席，最後都匯整到同一份出席紀錄。</p>
+          <div class="iaimg"><svg viewBox="0 0 1122 420" width="1122" height="420" role="img" aria-labelledby="flowTitle">
+<title id="flowTitle">跨角色流程：家長、系統與老師在一次請假中如何銜接</title>
+<rect x="0.75" y="0.75" width="1120.5" height="418.5" rx="32" fill="#fff" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="916" y="52" font-size="13" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">青綠底＝系統內操作</text>
+<text x="1066" y="52" font-size="13" font-weight="500" fill="#557273" text-anchor="end" dominant-baseline="central">虛線框＝系統外操作</text>
+<text x="168" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">1. 登入辨識</text>
+<text x="398" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">2. 送出與通知</text>
+<text x="628" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">3. 點名</text>
+<text x="858" y="100" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">4. 另外紀錄</text>
+<path d="M144 164.0H858" stroke="#D8DCE0" stroke-width="1"/>
+<rect x="56" y="132" width="88" height="64" rx="8" fill="#319D9F"/>
+<text x="100.0" y="164.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">家長</text>
+<rect x="168" y="132" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="271.0" y="164.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">LINE 官方帳號開啟</text>
+<rect x="398" y="132" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="501.0" y="153.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">填寫請假／補課資訊</text>
+<text x="501.0" y="175.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">後送出</text>
+<rect x="858.5" y="132.5" width="205" height="63" rx="7.5" fill="#fff" stroke="#B4BBC2" stroke-dasharray="4 4"/>
+<text x="961.0" y="164.0" font-size="15" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">課後請假直接聯繫老師</text>
+<path d="M144 252.0H858" stroke="#D8DCE0" stroke-width="1"/>
+<rect x="56" y="220" width="88" height="64" rx="8" fill="#319D9F"/>
+<text x="100.0" y="252.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">系統</text>
+<rect x="168" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="271.0" y="252.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">手機號碼辨識家長與孩子</text>
+<rect x="398" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="501.0" y="241.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">建立請假紀錄，</text>
+<text x="501.0" y="263.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">發信件至收信夾</text>
+<rect x="628" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="731.0" y="241.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">帶入當日點名單，</text>
+<text x="731.0" y="263.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">標為「假」</text>
+<rect x="858" y="220" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="961.0" y="252.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點名結果累計到出席紀錄</text>
+<path d="M144 340.0H858" stroke="#D8DCE0" stroke-width="1"/>
+<rect x="56" y="308" width="88" height="64" rx="8" fill="#319D9F"/>
+<text x="100.0" y="340.0" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">老師</text>
+<rect x="398" y="308" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="501.0" y="340.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">在信件查看，按下已查閱</text>
+<rect x="628" y="308" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="731.0" y="329.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點名時直接看到</text>
+<text x="731.0" y="351.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">誰請假、誰補課</text>
+<rect x="858" y="308" width="206" height="64" rx="8" fill="#319D9F"/>
+<text x="961.0" y="329.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">補課：手動加入點名單</text>
+<text x="961.0" y="351.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">請假：不點選，記為缺席</text>
+</svg></div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">IA 資訊架構：功能優先順序</p>
+          <div class="iaimg"><svg viewBox="0 0 1122 412" width="1122" height="412" role="img" aria-labelledby="iaTitle">
+<title id="iaTitle">資訊架構：家長端與老師端的功能優先順序</title>
+<rect x="0.75" y="0.75" width="1120.5" height="410.5" rx="32" fill="#fff" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="58" y="46" font-size="16" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">LINE 官方帳號開啟 → 手機號碼登入</text>
+<text x="838" y="44" font-size="14" font-weight="500" fill="#557273" text-anchor="start" dominant-baseline="central">青綠底＝核心流程</text>
+<text x="974" y="44" font-size="14" font-weight="500" fill="#557273" text-anchor="start" dominant-baseline="central">灰框＝延伸功能</text>
+<text x="57" y="94" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">家長端</text>
+<path d="M56.75 146.75V286.75" stroke="#D8DCE0"/>
+<path d="M56.75 146.75H76.75" stroke="#D8DCE0"/>
+<path d="M56.75 215.75H76.75" stroke="#D8DCE0"/>
+<path d="M56.75 285.75H76.75" stroke="#D8DCE0"/>
+<rect x="76.75" y="120.75" width="88" height="52" rx="8" fill="#319D9F"/>
+<text x="120.75" y="146.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">首頁</text>
+<path d="M164.75 146.75H184.75" stroke="#D8DCE0"/>
+<rect x="184.75" y="126.75" width="135" height="40" rx="8" fill="#319D9F"/>
+<text x="252.25" y="146.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">請假/補課流程</text>
+<path d="M319.75 146.75H339.75" stroke="#D8DCE0"/>
+<rect x="340.25" y="127.25" width="95" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="387.75" y="146.75" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">最新公告</text>
+<rect x="77.25" y="190.25" width="87" height="51" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="120.75" y="215.75" font-size="20" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">課程</text>
+<path d="M164.75 215.75H184.75" stroke="#D8DCE0"/>
+<rect x="185.25" y="196.25" width="175" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="272.75" y="215.75" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">常態班/主題課/營隊</text>
+<rect x="381.25" y="196.25" width="95" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="428.75" y="215.75" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">課程詳情</text>
+<rect x="77.25" y="260.25" width="87" height="51" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="120.75" y="285.75" font-size="20" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">資訊</text>
+<path d="M164.75 285.75H184.75" stroke="#D8DCE0"/>
+<rect x="185.25" y="266.25" width="95" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="232.75" y="285.75" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">畫室資訊</text>
+<rect x="301.25" y="266.25" width="95" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="348.75" y="285.75" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">常見問題</text>
+<text x="565" y="94" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">老師端</text>
+<path d="M564.75 146.75V351.75" stroke="#D8DCE0"/>
+<path d="M564.75 146.75H584.75" stroke="#D8DCE0"/>
+<path d="M564.75 214.75H584.75" stroke="#D8DCE0"/>
+<path d="M564.75 282.75H584.75" stroke="#D8DCE0"/>
+<path d="M564.75 351.75H584.75" stroke="#D8DCE0"/>
+<rect x="584.75" y="120.75" width="88" height="52" rx="8" fill="#319D9F"/>
+<text x="628.75" y="146.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">信件</text>
+<path d="M672.75 146.75H692.75" stroke="#D8DCE0"/>
+<rect x="692.75" y="126.75" width="135" height="40" rx="8" fill="#319D9F"/>
+<text x="760.25" y="146.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">請假/補課信件</text>
+<rect x="584.75" y="188.75" width="108" height="52" rx="8" fill="#319D9F"/>
+<text x="638.75" y="214.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">點名單</text>
+<path d="M692.75 214.75H712.75" stroke="#D8DCE0"/>
+<rect x="712.75" y="194.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<text x="760.75" y="214.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">當日點名</text>
+<rect x="828.75" y="194.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<text x="876.75" y="214.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">查詢紀錄</text>
+<rect x="944.75" y="194.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<text x="992.75" y="214.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">加入補課</text>
+<rect x="584.75" y="256.75" width="88" height="52" rx="8" fill="#319D9F"/>
+<text x="628.75" y="282.75" font-size="20" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">紀錄</text>
+<path d="M672.75 282.75H692.75" stroke="#D8DCE0"/>
+<rect x="692.75" y="262.75" width="135" height="40" rx="8" fill="#319D9F"/>
+<text x="760.25" y="282.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">總覽/每月出席</text>
+<rect x="847.75" y="262.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<text x="895.75" y="282.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">新增學生</text>
+<rect x="963.75" y="262.75" width="96" height="40" rx="8" fill="#319D9F"/>
+<text x="1011.75" y="282.75" font-size="16" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">學生頁</text>
+<rect x="585.25" y="326.25" width="188" height="51" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="679.25" y="351.75" font-size="20" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">管理家長端內容</text>
+<path d="M773.75 351.75H793.75" stroke="#D8DCE0"/>
+<rect x="794.25" y="332.25" width="143" height="39" rx="7.5" fill="#fff" stroke="#D8DCE0"/>
+<text x="865.75" y="351.75" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">首頁/課程/資訊</text>
+</svg></div>
+          <div class="cards2">
+            <div class="box"><h4>核心流程</h4><p>回應「以上課點名作為最後的出席紀錄，並用於月底彙整」的設計提問，也是使用頻率最高的流程；實測後發現的「新增學生」一併納入。</p></div>
+            <div class="box"><h4>延伸功能</h4><p>來自老師第 1 次訪談的其他期許，讓家長能自己查看課程、了解後再報名，但不影響請假流程。</p></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">視覺規範與元件</p>
+          <div class="cards2">
+            <div class="box span-all"><h4>黃色輔助</h4><p>畫室的品牌色為橘色 #E2774D，橘色的視覺重量偏重，大面積使用會有壓迫感，因此整體以黃色作為輔助色，平衡畫面</p></div>
+          </div>
+<div class="iaimg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 811" width="1122" height="811" role="img" aria-labelledby="vsTitle">
+<title id="vsTitle">都走走視覺規範與元件：色彩、字型與字級、按鈕的用途與狀態、選取卡片與 Chip、Icon</title>
+<rect x="0.75" y="0.75" width="1120.5" height="809.5" rx="32" fill="#F9F9F9" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="40" y="51.5" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">色彩</text>
+<rect x="40" y="79" width="241" height="100" rx="0" fill="#E2774D"/>
+<text x="56" y="100.5" font-size="13" font-weight="400" fill="#fff" text-anchor="start" dominant-baseline="central">品牌橘｜</text>
+<text x="56" y="119.5" font-size="13" font-weight="400" fill="#fff" text-anchor="start" dominant-baseline="central">重要按鈕、文字</text>
+<text x="56" y="138.5" font-size="13" font-weight="400" fill="#fff" text-anchor="start" dominant-baseline="central">#E2774D</text>
+<rect x="40" y="179" width="120.5" height="32" rx="0" fill="#C75F38"/>
+<text x="56" y="195" font-size="13" font-weight="400" fill="#fff" text-anchor="start" dominant-baseline="central">#C75F38</text>
+<rect x="160.5" y="179" width="120.5" height="32" rx="0" fill="#F29773"/>
+<text x="176.5" y="195" font-size="13" font-weight="400" fill="#fff" text-anchor="start" dominant-baseline="central">#F29773</text>
+<rect x="281" y="79" width="241" height="100" rx="0" fill="#FFE058"/>
+<text x="297" y="119.5" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">黃色｜輔助色</text>
+<text x="297" y="138.5" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">#FFE058</text>
+<rect x="281" y="179" width="241" height="32" rx="0" fill="#F6EDC1"/>
+<text x="297" y="195" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">#F6EDC1</text>
+<rect x="40.0" y="211" width="96.4" height="100" rx="0" fill="#000000"/>
+<text x="48.0" y="293.5" font-size="13" font-weight="400" fill="#fff" text-anchor="start" dominant-baseline="central">#000000</text>
+<rect x="136.4" y="211" width="96.4" height="100" rx="0" fill="#727272"/>
+<text x="144.4" y="293.5" font-size="13" font-weight="400" fill="#fff" text-anchor="start" dominant-baseline="central">#727272</text>
+<rect x="232.8" y="211" width="96.4" height="100" rx="0" fill="#E2E2E2"/>
+<text x="240.8" y="293.5" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">#E2E2E2</text>
+<rect x="329.2" y="211" width="96.4" height="100" rx="0" fill="#F2F2F2"/>
+<text x="337.2" y="255" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">淺灰｜</text>
+<text x="337.2" y="274" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">頁面底色</text>
+<text x="337.2" y="293.5" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">#F2F2F2</text>
+<rect x="425.6" y="211" width="96.4" height="100" rx="0" fill="#FFFFFF"/>
+<text x="433.6" y="293.5" font-size="13" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">#FFFFFF</text>
+<rect x="426.5" y="211.5" width="95" height="99" rx="0" fill="none" stroke="#E2E2E2" stroke-width="1"/>
+<text x="642" y="51.5" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">字型與字級</text>
+<text x="642" y="80" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">英數、中文 SF Pro｜Bold、Medium</text>
+<text x="642" y="136.5" font-size="32" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">頁面大標</text>
+<text x="790" y="136.5" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">Bold 32</text>
+<text x="642" y="184" font-size="24" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">卡片標題</text>
+<text x="790" y="184" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">Bold 24</text>
+<text x="642" y="221" font-size="17" font-weight="500" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">主要文字</text>
+<text x="790" y="221" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">Medium 17</text>
+<text x="642" y="251.5" font-size="15" font-weight="500" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">次要文字</text>
+<text x="790" y="251.5" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">Medium 15</text>
+<text x="642" y="280" font-size="12" font-weight="500" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">標籤與小字</text>
+<text x="790" y="280" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">Medium 12</text>
+<path d="M40 359H1082" stroke="#D8DCE0" stroke-width="1"/>
+<text x="40" y="418.5" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">按鈕：用途 × 狀態</text>
+<text x="40" y="447" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">L 高 50／字 17、M 高 44／字 15</text>
+<text x="40" y="473.5" font-size="13" font-weight="400" fill="#557273" text-anchor="start" dominant-baseline="central">順序｜預設、按下、停用</text>
+<text x="40" y="532.0" font-size="14" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">主要操作｜L</text>
+<g>
+<rect x="176.0" y="507.0" width="100" height="50" rx="25.0" fill="#E2774D"/>
+<text x="226" y="532.0" font-size="17" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g>
+<rect x="285.0" y="507.0" width="100" height="50" rx="25.0" fill="#C75F38"/>
+<text x="335" y="532.0" font-size="17" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g opacity="0.55">
+<rect x="394.0" y="507.0" width="100" height="50" rx="25.0" fill="#E2774D"/>
+<text x="444" y="532.0" font-size="17" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<text x="40" y="590.0" font-size="14" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">次要操作｜L</text>
+<g>
+<rect x="176.75" y="565.75" width="98.5" height="48.5" rx="24.25" fill="none" stroke="#E2774D" stroke-width="1.5"/>
+<text x="226" y="590.0" font-size="17" font-weight="500" fill="#E2774D" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g>
+<rect x="285.75" y="565.75" width="98.5" height="48.5" rx="24.25" fill="none" stroke="#C75F38" stroke-width="1.5"/>
+<text x="335" y="590.0" font-size="17" font-weight="500" fill="#C75F38" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g opacity="0.55">
+<rect x="394.75" y="565.75" width="98.5" height="48.5" rx="24.25" fill="none" stroke="#E2774D" stroke-width="1.5"/>
+<text x="444" y="590.0" font-size="17" font-weight="500" fill="#E2774D" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<text x="40" y="645.0" font-size="14" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">區塊內主要｜M</text>
+<g>
+<rect x="176.0" y="623.0" width="100" height="44" rx="22.0" fill="#000"/>
+<text x="226" y="645.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g>
+<rect x="285.0" y="623.0" width="100" height="44" rx="22.0" fill="#000"/>
+<text x="335" y="645.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g opacity="0.55">
+<rect x="394.0" y="623.0" width="100" height="44" rx="22.0" fill="#000"/>
+<text x="444" y="645.0" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<text x="40" y="697.0" font-size="14" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">區塊內次要｜M</text>
+<g>
+<rect x="176.5" y="675.5" width="99" height="43" rx="21.5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="226" y="697.0" font-size="15" font-weight="500" fill="#000" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g>
+<rect x="285.5" y="675.5" width="99" height="43" rx="21.5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="335" y="697.0" font-size="15" font-weight="500" fill="#000" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g opacity="0.55">
+<rect x="394.5" y="675.5" width="99" height="43" rx="21.5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="444" y="697.0" font-size="15" font-weight="500" fill="#000" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<text x="40" y="749.0" font-size="14" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">黃底上按鈕｜M</text>
+<g>
+<rect x="176.0" y="727.0" width="100" height="44" rx="22.0" fill="#fff"/>
+<text x="226" y="749.0" font-size="15" font-weight="500" fill="#000" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g>
+<rect x="285.0" y="727.0" width="100" height="44" rx="22.0" fill="#fff"/>
+<text x="335" y="749.0" font-size="15" font-weight="500" fill="#000" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<g opacity="0.55">
+<rect x="394.0" y="727.0" width="100" height="44" rx="22.0" fill="#fff"/>
+<text x="444" y="749.0" font-size="15" font-weight="500" fill="#000" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">按鈕</text>
+</g>
+<text x="574" y="418.5" font-size="16" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central">選取卡片與 Chip</text>
+<text x="574" y="446.5" font-size="13" font-weight="400" fill="#557273" text-anchor="start" dominant-baseline="central">順序｜已選、未選</text>
+<text x="574" y="505" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">選取卡片</text>
+<rect x="671.5" y="481.5" width="97" height="47" rx="12" fill="#F6EDC1" stroke="#FFE058" stroke-width="3"/>
+<text x="686" y="505" font-size="17" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">王小美</text>
+<rect x="779.5" y="480.5" width="99" height="49" rx="12" fill="#fff" stroke="#E2E2E2" stroke-width="1"/>
+<text x="796" y="505" font-size="17" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif" letter-spacing="0.76">王小美</text>
+<text x="574" y="564" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">表單選項</text>
+<rect x="678.0" y="546" width="78" height="36" rx="18" fill="#000"/>
+<text x="717" y="564" font-size="15" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central">下午班</text>
+<rect x="784.5" y="546.5" width="77" height="35" rx="17.5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="823" y="564" font-size="15" font-weight="500" fill="#000" text-anchor="middle" dominant-baseline="central">下午班</text>
+<text x="574" y="616" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">篩選(數字)</text>
+<rect x="678.0" y="598" width="78" height="36" rx="18" fill="#000"/>
+<text x="690.0" y="616" font-size="15" font-weight="500" fill="#fff" text-anchor="start" dominant-baseline="central">未讀</text>
+<rect x="731.0" y="608" width="16" height="16" rx="8" fill="#E2774D"/>
+<text x="739.0" y="616" font-size="12" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">4</text>
+<rect x="784.5" y="598.5" width="77" height="35" rx="17.5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="796.0" y="616" font-size="15" font-weight="500" fill="#000" text-anchor="start" dominant-baseline="central">未讀</text>
+<rect x="837.0" y="608" width="16" height="16" rx="8" fill="#E2774D"/>
+<text x="845.0" y="616" font-size="12" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">4</text>
+<text x="574" y="668" font-size="14" font-weight="400" fill="#000" text-anchor="start" dominant-baseline="central">下拉篩選</text>
+<rect x="678.0" y="650" width="78" height="36" rx="18" fill="#000"/>
+<text x="690.0" y="668" font-size="15" font-weight="500" fill="#fff" text-anchor="start" dominant-baseline="central">10月</text>
+<path d="M738.0 666.5L741.0 669.5L744.0 666.5" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="784.5" y="650.5" width="77" height="35" rx="17.5" fill="none" stroke="#000" stroke-width="1"/>
+<text x="796.0" y="668" font-size="15" font-weight="500" fill="#000" text-anchor="start" dominant-baseline="central">10月</text>
+<path d="M844.0 666.5L847.0 669.5L850.0 666.5" fill="none" stroke="#000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="959" y="423" font-size="18" font-weight="700" fill="#000" text-anchor="start" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang TC',sans-serif">Icon</text>
+<g fill="none" transform="translate(929.188 -246.812) scale(0.75)"><path d="M43.75 949.75L52.75 942.75L61.75 949.75V960.75C61.75 961.28 61.5393 961.789 61.1642 962.164C60.7891 962.539 60.2804 962.75 59.75 962.75H45.75C45.2196 962.75 44.7109 962.539 44.3358 962.164C43.9607 961.789 43.75 961.28 43.75 960.75V949.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M49.75 962.75V952.75H55.75V962.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(937.188 -246.812) scale(0.75)"><path d="M75.75 949.75L84.75 942.75L93.75 949.75V960.75C93.75 961.28 93.5393 961.789 93.1642 962.164C92.7891 962.539 92.2804 962.75 91.75 962.75H77.75C77.2196 962.75 76.7109 962.539 76.3358 962.164C75.9607 961.789 75.75 961.28 75.75 960.75V949.75Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M81.75 962.75V952.75H87.75V962.75" fill="#F9F9F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(945.188 -246.812) scale(0.75)"><path d="M126.75 952.75C126.75 958.273 122.273 962.75 116.75 962.75C111.227 962.75 106.75 958.273 106.75 952.75C106.75 947.227 111.227 942.75 116.75 942.75C122.273 942.75 126.75 947.227 126.75 952.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M116.75 956.75V952.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M116.75 948.75H116.76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(953.188 -246.812) scale(0.75)"><path d="M148.75 962.75C154.273 962.75 158.75 958.273 158.75 952.75C158.75 947.227 154.273 942.75 148.75 942.75C143.227 942.75 138.75 947.227 138.75 952.75C138.75 958.273 143.227 962.75 148.75 962.75Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M148.75 956.75V952.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#F9F9F9"/><path d="M148.75 948.75H148.76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#F9F9F9"/></g>
+<g fill="none" transform="translate(833.188 -214.812) scale(0.75)"><path d="M180.75 962.75C179.383 962.75 178.092 962.487 176.875 961.962C175.658 961.438 174.596 960.721 173.688 959.812C172.779 958.904 172.062 957.842 171.538 956.625C171.013 955.408 170.75 954.117 170.75 952.75C170.75 951.367 171.021 950.067 171.562 948.85C172.104 947.633 172.838 946.575 173.763 945.675C174.688 944.775 175.767 944.062 177 943.538C178.233 943.013 179.55 942.75 180.95 942.75C182.283 942.75 183.542 942.979 184.725 943.438C185.908 943.896 186.946 944.529 187.837 945.338C188.729 946.146 189.438 947.104 189.962 948.213C190.487 949.321 190.75 950.517 190.75 951.8C190.75 953.717 190.167 955.188 189 956.212C187.833 957.237 186.417 957.75 184.75 957.75H182.9C182.75 957.75 182.646 957.792 182.587 957.875C182.529 957.958 182.5 958.05 182.5 958.15C182.5 958.35 182.625 958.638 182.875 959.013C183.125 959.388 183.25 959.817 183.25 960.3C183.25 961.133 183.021 961.75 182.562 962.15C182.104 962.55 181.5 962.75 180.75 962.75ZM175.25 953.75C175.683 953.75 176.042 953.608 176.325 953.325C176.608 953.042 176.75 952.683 176.75 952.25C176.75 951.817 176.608 951.458 176.325 951.175C176.042 950.892 175.683 950.75 175.25 950.75C174.817 950.75 174.458 950.892 174.175 951.175C173.892 951.458 173.75 951.817 173.75 952.25C173.75 952.683 173.892 953.042 174.175 953.325C174.458 953.608 174.817 953.75 175.25 953.75ZM178.25 949.75C178.683 949.75 179.042 949.608 179.325 949.325C179.608 949.042 179.75 948.683 179.75 948.25C179.75 947.817 179.608 947.458 179.325 947.175C179.042 946.892 178.683 946.75 178.25 946.75C177.817 946.75 177.458 946.892 177.175 947.175C176.892 947.458 176.75 947.817 176.75 948.25C176.75 948.683 176.892 949.042 177.175 949.325C177.458 949.608 177.817 949.75 178.25 949.75ZM183.25 949.75C183.683 949.75 184.042 949.608 184.325 949.325C184.608 949.042 184.75 948.683 184.75 948.25C184.75 947.817 184.608 947.458 184.325 947.175C184.042 946.892 183.683 946.75 183.25 946.75C182.817 946.75 182.458 946.892 182.175 947.175C181.892 947.458 181.75 947.817 181.75 948.25C181.75 948.683 181.892 949.042 182.175 949.325C182.458 949.608 182.817 949.75 183.25 949.75ZM186.25 953.75C186.683 953.75 187.042 953.608 187.325 953.325C187.608 953.042 187.75 952.683 187.75 952.25C187.75 951.817 187.608 951.458 187.325 951.175C187.042 950.892 186.683 950.75 186.25 950.75C185.817 950.75 185.458 950.892 185.175 951.175C184.892 951.458 184.75 951.817 184.75 952.25C184.75 952.683 184.892 953.042 185.175 953.325C185.458 953.608 185.817 953.75 186.25 953.75ZM180.75 960.75C180.9 960.75 181.021 960.708 181.113 960.625C181.204 960.542 181.25 960.433 181.25 960.3C181.25 960.067 181.125 959.792 180.875 959.475C180.625 959.158 180.5 958.683 180.5 958.05C180.5 957.35 180.742 956.792 181.225 956.375C181.708 955.958 182.3 955.75 183 955.75H184.75C185.85 955.75 186.792 955.429 187.575 954.788C188.358 954.146 188.75 953.15 188.75 951.8C188.75 949.783 187.979 948.104 186.438 946.762C184.896 945.421 183.067 944.75 180.95 944.75C178.683 944.75 176.75 945.525 175.15 947.075C173.55 948.625 172.75 950.517 172.75 952.75C172.75 954.967 173.529 956.854 175.088 958.413C176.646 959.971 178.533 960.75 180.75 960.75Z" fill="black"/></g>
+<g fill="none" transform="translate(841.188 -214.812) scale(0.75)"><path d="M212.75 960.75C212.9 960.75 213.021 960.708 213.113 960.625C213.204 960.542 213.25 960.433 213.25 960.3C213.25 960.067 213.125 959.792 212.875 959.475C212.625 959.158 212.5 958.683 212.5 958.05C212.5 957.35 212.742 956.792 213.225 956.375C213.708 955.958 214.3 955.75 215 955.75H216.75C217.85 955.75 218.792 955.429 219.575 954.788C220.358 954.146 220.75 953.15 220.75 951.8C220.75 949.783 219.979 948.104 218.438 946.762C216.896 945.421 215.067 944.75 212.95 944.75C210.683 944.75 208.75 945.525 207.15 947.075C205.55 948.625 204.75 950.517 204.75 952.75C204.75 954.967 205.529 956.854 207.088 958.413C208.646 959.971 210.533 960.75 212.75 960.75ZM208.325 953.325C208.042 953.608 207.683 953.75 207.25 953.75C206.817 953.75 206.458 953.608 206.175 953.325C205.892 953.042 205.75 952.683 205.75 952.25C205.75 951.817 205.892 951.458 206.175 951.175C206.458 950.892 206.817 950.75 207.25 950.75C207.683 950.75 208.042 950.892 208.325 951.175C208.608 951.458 208.75 951.817 208.75 952.25C208.75 952.683 208.608 953.042 208.325 953.325ZM211.325 949.325C211.042 949.608 210.683 949.75 210.25 949.75C209.817 949.75 209.458 949.608 209.175 949.325C208.892 949.042 208.75 948.683 208.75 948.25C208.75 947.817 208.892 947.458 209.175 947.175C209.458 946.892 209.817 946.75 210.25 946.75C210.683 946.75 211.042 946.892 211.325 947.175C211.608 947.458 211.75 947.817 211.75 948.25C211.75 948.683 211.608 949.042 211.325 949.325ZM216.325 949.325C216.042 949.608 215.683 949.75 215.25 949.75C214.817 949.75 214.458 949.608 214.175 949.325C213.892 949.042 213.75 948.683 213.75 948.25C213.75 947.817 213.892 947.458 214.175 947.175C214.458 946.892 214.817 946.75 215.25 946.75C215.683 946.75 216.042 946.892 216.325 947.175C216.608 947.458 216.75 947.817 216.75 948.25C216.75 948.683 216.608 949.042 216.325 949.325ZM219.325 953.325C219.042 953.608 218.683 953.75 218.25 953.75C217.817 953.75 217.458 953.608 217.175 953.325C216.892 953.042 216.75 952.683 216.75 952.25C216.75 951.817 216.892 951.458 217.175 951.175C217.458 950.892 217.817 950.75 218.25 950.75C218.683 950.75 219.042 950.892 219.325 951.175C219.608 951.458 219.75 951.817 219.75 952.25C219.75 952.683 219.608 953.042 219.325 953.325Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/><path d="M212.75 962.75C211.383 962.75 210.092 962.487 208.875 961.962C207.658 961.438 206.596 960.721 205.688 959.812C204.779 958.904 204.062 957.842 203.538 956.625C203.013 955.408 202.75 954.117 202.75 952.75C202.75 951.367 203.021 950.067 203.562 948.85C204.104 947.633 204.838 946.575 205.763 945.675C206.688 944.775 207.767 944.062 209 943.538C210.233 943.013 211.55 942.75 212.95 942.75C214.283 942.75 215.542 942.979 216.725 943.438C217.908 943.896 218.946 944.529 219.837 945.338C220.729 946.146 221.438 947.104 221.962 948.213C222.487 949.321 222.75 950.517 222.75 951.8C222.75 953.717 222.167 955.188 221 956.212C219.833 957.237 218.417 957.75 216.75 957.75H214.9C214.75 957.75 214.646 957.792 214.587 957.875C214.529 957.958 214.5 958.05 214.5 958.15C214.5 958.35 214.625 958.638 214.875 959.013C215.125 959.388 215.25 959.817 215.25 960.3C215.25 961.133 215.021 961.75 214.562 962.15C214.104 962.55 213.5 962.75 212.75 962.75ZM212.75 960.75C212.9 960.75 213.021 960.708 213.113 960.625C213.204 960.542 213.25 960.433 213.25 960.3C213.25 960.067 213.125 959.792 212.875 959.475C212.625 959.158 212.5 958.683 212.5 958.05C212.5 957.35 212.742 956.792 213.225 956.375C213.708 955.958 214.3 955.75 215 955.75H216.75C217.85 955.75 218.792 955.429 219.575 954.788C220.358 954.146 220.75 953.15 220.75 951.8C220.75 949.783 219.979 948.104 218.438 946.762C216.896 945.421 215.067 944.75 212.95 944.75C210.683 944.75 208.75 945.525 207.15 947.075C205.55 948.625 204.75 950.517 204.75 952.75C204.75 954.967 205.529 956.854 207.088 958.413C208.646 959.971 210.533 960.75 212.75 960.75Z" fill="black"/></g>
+<g fill="none" transform="translate(993.188 -238.812) scale(0.75)"><path d="M56.75 993.75V991.75C56.75 990.689 56.3286 989.672 55.5784 988.922C54.8283 988.171 53.8109 987.75 52.75 987.75H45.75C44.6891 987.75 43.6717 988.171 42.9216 988.922C42.1714 989.672 41.75 990.689 41.75 991.75V993.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M53.25 979.75C53.25 981.959 51.4591 983.75 49.25 983.75C47.0409 983.75 45.25 981.959 45.25 979.75C45.25 977.541 47.0409 975.75 49.25 975.75C51.4591 975.75 53.25 977.541 53.25 979.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M57.75 983.75L59.75 985.75L63.75 981.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(1001.188 -238.812) scale(0.75)"><path d="M88.75 991.75V993.75H73.75V991.75C73.75 990.689 74.1714 989.672 74.9216 988.922C75.6717 988.171 76.6891 987.75 77.75 987.75H84.75C85.8109 987.75 86.8283 988.171 87.5784 988.922C88.3286 989.672 88.75 990.689 88.75 991.75Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M81.25 983.75C83.4591 983.75 85.25 981.959 85.25 979.75C85.25 977.541 83.4591 975.75 81.25 975.75C79.0409 975.75 77.25 977.541 77.25 979.75C77.25 981.959 79.0409 983.75 81.25 983.75Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M89.75 983.75L91.75 985.75L95.75 981.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(881.188 -206.812) scale(0.75)"><path d="M108.75 976.75H124.75C125.85 976.75 126.75 977.65 126.75 978.75V990.75C126.75 991.85 125.85 992.75 124.75 992.75H108.75C107.65 992.75 106.75 991.85 106.75 990.75V978.75C106.75 977.65 107.65 976.75 108.75 976.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M126.75 978.75L116.75 985.75L106.75 978.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(889.188 -206.812) scale(0.75)"><path d="M140.75 976.75H156.75C157.85 976.75 158.75 977.65 158.75 978.75V990.75C158.75 991.85 157.85 992.75 156.75 992.75H140.75C139.65 992.75 138.75 991.85 138.75 990.75V978.75C138.75 977.65 139.65 976.75 140.75 976.75Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M158.75 978.75L148.75 985.75L138.75 978.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#F9F9F9"/></g>
+<g fill="none" transform="translate(897.188 -206.812) scale(0.75)"><path d="M187.75 993.75H173.75C173.22 993.75 172.711 993.539 172.336 993.164C171.961 992.789 171.75 992.28 171.75 991.75V977.75C171.75 977.22 171.961 976.711 172.336 976.336C172.711 975.961 173.22 975.75 173.75 975.75H184.75L189.75 980.75V991.75C189.75 992.28 189.539 992.789 189.164 993.164C188.789 993.539 188.28 993.75 187.75 993.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M185.75 993.75V985.75H175.75V993.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M175.75 975.75V980.75H183.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(905.188 -206.812) scale(0.75)"><path d="M219.75 993.75H205.75C205.22 993.75 204.711 993.539 204.336 993.164C203.961 992.789 203.75 992.28 203.75 991.75V977.75C203.75 977.22 203.961 976.711 204.336 976.336C204.711 975.961 205.22 975.75 205.75 975.75H216.75L221.75 980.75V991.75C221.75 992.28 221.539 992.789 221.164 993.164C220.789 993.539 220.28 993.75 219.75 993.75Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M217.75 993.75V985.75H207.75V993.75" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" stroke="#F9F9F9"/><path d="M207.75 975.75V980.75H215.75" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" stroke="#F9F9F9"/></g>
+<g fill="none" transform="translate(929.188 -198.812) scale(0.75)"><path d="M51.75 1008.75H44.75C44.2196 1008.75 43.7109 1008.96 43.3358 1009.34C42.9607 1009.71 42.75 1010.22 42.75 1010.75V1024.75C42.75 1025.28 42.9607 1025.79 43.3358 1026.16C43.7109 1026.54 44.2196 1026.75 44.75 1026.75H58.75C59.2804 1026.75 59.7891 1026.54 60.1642 1026.16C60.5393 1025.79 60.75 1025.28 60.75 1024.75V1017.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M59.25 1007.25C59.6478 1006.85 60.1874 1006.63 60.75 1006.63C61.3126 1006.63 61.8522 1006.85 62.25 1007.25C62.6478 1007.65 62.8713 1008.19 62.8713 1008.75C62.8713 1009.31 62.6478 1009.85 62.25 1010.25L52.75 1019.75L48.75 1020.75L49.75 1016.75L59.25 1007.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(937.188 -198.812) scale(0.75)"><path d="M83.75 1008.75H76.75C76.2196 1008.75 75.7109 1008.96 75.3358 1009.34C74.9607 1009.71 74.75 1010.22 74.75 1010.75V1024.75C74.75 1025.28 74.9607 1025.79 75.3358 1026.16C75.7109 1026.54 76.2196 1026.75 76.75 1026.75H90.75C91.2804 1026.75 91.7891 1026.54 92.1642 1026.16C92.5393 1025.79 92.75 1025.28 92.75 1024.75V1017.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M91.25 1007.25C91.6478 1006.85 92.1874 1006.63 92.75 1006.63C93.3126 1006.63 93.8522 1006.85 94.25 1007.25C94.6478 1007.65 94.8713 1008.19 94.8713 1008.75C94.8713 1009.31 94.6478 1009.85 94.25 1010.25L84.75 1019.75L80.75 1020.75L81.75 1016.75L91.25 1007.25Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(921.188 -198.812) scale(0.75)"><path d="M148.75 1006.75L151.84 1013.01L158.75 1014.02L153.75 1018.89L154.93 1025.77L148.75 1022.52L142.57 1025.77L143.75 1018.89L138.75 1014.02L145.66 1013.01L148.75 1006.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(929.188 -198.812) scale(0.75)"><path d="M180.75 1006.75L183.84 1013.01L190.75 1014.02L185.75 1018.89L186.93 1025.77L180.75 1022.52L174.57 1025.77L175.75 1018.89L170.75 1014.02L177.66 1013.01L180.75 1006.75Z" fill="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(881.188 -166.812) scale(0.75)"><path d="M107.75 1013.75L116.75 1006.75L125.75 1013.75V1024.75C125.75 1025.28 125.539 1025.79 125.164 1026.16C124.789 1026.54 124.28 1026.75 123.75 1026.75H109.75C109.22 1026.75 108.711 1026.54 108.336 1026.16C107.961 1025.79 107.75 1025.28 107.75 1024.75V1013.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M113.75 1026.75V1016.75H119.75V1026.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(865.188 -190.812) scale(0.75)"><path d="M188.75 1057.75V1055.75C188.75 1054.69 188.329 1053.67 187.578 1052.92C186.828 1052.17 185.811 1051.75 184.75 1051.75H176.75C175.689 1051.75 174.672 1052.17 173.922 1052.92C173.171 1053.67 172.75 1054.69 172.75 1055.75V1057.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M184.75 1043.75C184.75 1045.96 182.959 1047.75 180.75 1047.75C178.541 1047.75 176.75 1045.96 176.75 1043.75C176.75 1041.54 178.541 1039.75 180.75 1039.75C182.959 1039.75 184.75 1041.54 184.75 1043.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(873.188 -190.812) scale(0.75)"><path d="M203.75 1048.42C203.75 1048.42 207.084 1041.75 212.917 1041.75C218.75 1041.75 222.083 1048.42 222.083 1048.42C222.083 1048.42 218.75 1055.08 212.917 1055.08C207.084 1055.08 203.75 1048.42 203.75 1048.42Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M215.417 1048.42C215.417 1049.8 214.297 1050.92 212.917 1050.92C211.536 1050.92 210.417 1049.8 210.417 1048.42C210.417 1047.04 211.536 1045.92 212.917 1045.92C214.297 1045.92 215.417 1047.04 215.417 1048.42Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(1025.188 -238.812) scale(0.75)"><path d="M58.75 1108.75C58.75 1107.16 58.1179 1105.63 56.9926 1104.51C55.8674 1103.38 54.3413 1102.75 52.75 1102.75C51.1587 1102.75 49.6326 1103.38 48.5074 1104.51C47.3821 1105.63 46.75 1107.16 46.75 1108.75C46.75 1115.75 43.75 1117.75 43.75 1117.75H61.75C61.75 1117.75 58.75 1115.75 58.75 1108.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M54.48 1121.75C54.3042 1122.05 54.0519 1122.3 53.7482 1122.48C53.4446 1122.65 53.1004 1122.75 52.75 1122.75C52.3996 1122.75 52.0554 1122.65 51.7518 1122.48C51.4482 1122.3 51.1958 1122.05 51.02 1121.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(857.188 -158.812) scale(0.75)"><path d="M148.75 1041.75V1055.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M141.75 1048.75H155.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(961.188 -158.812) scale(0.75)"><path d="M55.75 1054.75L49.75 1048.75L55.75 1042.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(969.188 -158.812) scale(0.75)"><path d="M81.75 1054.75L87.75 1048.75L81.75 1042.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(977.188 -158.812) scale(0.75)"><path d="M110.75 1045.75L116.75 1051.75L122.75 1045.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(809.188 -102.812) scale(0.75)"><path d="M203.75 1016.75H221.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M203.75 1010.75H221.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M203.75 1022.75H221.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(937.188 -174.812) scale(0.75)"><path d="M77.75 1104.75H91.75C92.8546 1104.75 93.75 1105.65 93.75 1106.75V1120.75C93.75 1121.85 92.8546 1122.75 91.75 1122.75H77.75C76.6454 1122.75 75.75 1121.85 75.75 1120.75V1106.75C75.75 1105.65 76.6454 1104.75 77.75 1104.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M88.75 1102.75V1106.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M80.75 1102.75V1106.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M75.75 1110.75H93.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(993.188 -150.812) scale(0.75)"><path d="M61.75 1078.75C61.75 1085.75 52.75 1091.75 52.75 1091.75C52.75 1091.75 43.75 1085.75 43.75 1078.75C43.75 1076.36 44.6982 1074.07 46.386 1072.39C48.0739 1070.7 50.3631 1069.75 52.75 1069.75C55.1369 1069.75 57.4261 1070.7 59.114 1072.39C60.8018 1074.07 61.75 1076.36 61.75 1078.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M55.75 1078.75C55.75 1080.41 54.4069 1081.75 52.75 1081.75C51.0931 1081.75 49.75 1080.41 49.75 1078.75C49.75 1077.09 51.0931 1075.75 52.75 1075.75C54.4069 1075.75 55.75 1077.09 55.75 1078.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(1001.188 -150.812) scale(0.75)"><path d="M91.75 1079.75C91.75 1084.17 88.1683 1087.75 83.75 1087.75C79.3317 1087.75 75.75 1084.17 75.75 1079.75C75.75 1075.33 79.3317 1071.75 83.75 1071.75C88.1683 1071.75 91.75 1075.33 91.75 1079.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M93.75 1089.75L89.4 1085.4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(881.188 -118.812) scale(0.75)"><path d="M126.75 1080.75C126.75 1086.27 122.273 1090.75 116.75 1090.75C111.227 1090.75 106.75 1086.27 106.75 1080.75C106.75 1075.23 111.227 1070.75 116.75 1070.75C122.273 1070.75 126.75 1075.23 126.75 1080.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M116.75 1074.75V1080.75L120.75 1082.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(889.188 -118.812) scale(0.75)"><path d="M158.75 1080.75C158.75 1086.27 154.273 1090.75 148.75 1090.75C143.227 1090.75 138.75 1086.27 138.75 1080.75C138.75 1075.23 143.227 1070.75 148.75 1070.75C154.273 1070.75 158.75 1075.23 158.75 1080.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M145.84 1077.75C146.075 1077.08 146.539 1076.52 147.15 1076.16C147.761 1075.8 148.479 1075.67 149.177 1075.79C149.875 1075.91 150.509 1076.27 150.965 1076.81C151.421 1077.36 151.671 1078.04 151.67 1078.75C151.67 1080.75 148.67 1081.75 148.67 1081.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M148.75 1085.75H148.76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(897.188 -118.812) scale(0.75)"><path d="M190.75 1079.83V1080.75C190.749 1082.91 190.051 1085 188.759 1086.73C187.468 1088.46 185.653 1089.72 183.585 1090.33C181.517 1090.95 179.307 1090.87 177.284 1090.12C175.262 1089.38 173.535 1088 172.361 1086.19C171.187 1084.38 170.63 1082.24 170.772 1080.09C170.914 1077.93 171.747 1075.89 173.148 1074.25C174.549 1072.61 176.443 1071.47 178.546 1070.99C180.65 1070.51 182.85 1070.73 184.82 1071.61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M190.75 1072.75L180.75 1082.76L177.75 1079.76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(905.188 -118.812) scale(0.75)"><path d="M222.75 1080.75C222.75 1086.27 218.273 1090.75 212.75 1090.75C207.227 1090.75 202.75 1086.27 202.75 1080.75C202.75 1075.23 207.227 1070.75 212.75 1070.75C218.273 1070.75 222.75 1075.23 222.75 1080.75Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M215.75 1077.75L209.75 1083.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M209.75 1077.75L215.75 1083.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+<g fill="none" transform="translate(881.188 -110.812) scale(0.75)"><path d="M126.75 1117.67V1120.67C126.751 1120.95 126.694 1121.22 126.582 1121.48C126.471 1121.73 126.307 1121.96 126.102 1122.15C125.897 1122.34 125.655 1122.48 125.391 1122.57C125.127 1122.66 124.847 1122.7 124.57 1122.67C121.493 1122.34 118.537 1121.28 115.94 1119.6C113.524 1118.06 111.475 1116.02 109.94 1113.6C108.25 1110.99 107.198 1108.02 106.87 1104.93C106.845 1104.65 106.878 1104.37 106.966 1104.11C107.055 1103.85 107.198 1103.61 107.385 1103.4C107.572 1103.2 107.8 1103.03 108.054 1102.92C108.308 1102.81 108.582 1102.75 108.86 1102.75H111.86C112.345 1102.75 112.816 1102.92 113.184 1103.23C113.552 1103.55 113.792 1103.99 113.86 1104.47C113.987 1105.43 114.221 1106.37 114.56 1107.28C114.694 1107.64 114.724 1108.03 114.644 1108.4C114.564 1108.77 114.379 1109.12 114.11 1109.39L112.84 1110.66C114.263 1113.16 116.336 1115.24 118.84 1116.66L120.11 1115.39C120.382 1115.12 120.725 1114.94 121.099 1114.86C121.473 1114.78 121.862 1114.81 122.22 1114.94C123.127 1115.28 124.07 1115.51 125.03 1115.64C125.516 1115.71 125.959 1115.95 126.276 1116.33C126.594 1116.7 126.762 1117.18 126.75 1117.67Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></g>
+</svg></div>
+        </div>
+      </div></section>
+
+      <!-- 5. 測試與迭代 -->
+      <section class="chapter" id="iteration"><div class="wrap">
+        <h2>測試與迭代</h2>
+        <div class="unit">
+          <p class="eyebrow">測試方式</p>
+          <p>前兩次訪談，請小西老師操作原型並給予建議；部署上線（Netlify、Supabase）後，我先自己扮演家長與老師兩種角色走完流程，再於第 3 次訪談請老師實際操作上線版本。以下是測試整理出的問題與調整。家長端目前尚未由真實家長測試。</p>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">修正清單</p>
+          <p class="label">家長端</p>
+          <div class="flowbox"><div class="flow">
+            <div class="flow-head"><span>測試發現</span><span></span><span>調整</span></div>
+            <div class="row"><span>請假／補課送出後無法取消</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新增取消按鈕，取消訊息同步通知老師端</span></div>
+            <div class="row"><span>請假與補課拆開後，家長可能在同一時段送出請假又送出補課</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">第二筆與第一筆時段重疊時，跳出提示並說明無法送出的原因</span></div>
+          </div></div>
+          <p class="label">老師端</p>
+          <div class="flowbox">
+          <div class="flow">
+            <h4>紀錄頁</h4>
+            <div class="row"><span>上完、沒續課的學生資料放哪裡</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">右上新增「歷史」，舊紀錄移入保存、不刪除，日後續課時仍查得到資料</span></div>
+            <div class="row"><span>學生多時，紀錄頁各班資訊混雜</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">紀錄頁分常態班／主題課／營隊，並可篩選</span></div>
+          </div>
+          <div class="flow">
+            <h4>學生頁</h4>
+            <div class="row"><span>學生只能對應一個班，無法同時報名多門課</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">改為多張課程卡，可同時報名常態班、主題課、營隊</span></div>
+            <div class="row"><span>主題課、營隊是固定日期的短期課，不續課也不補課，規則跟常態班不同</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">依課程類型套用不同規則，短期課不續課、上完自動結束</span></div>
+          </div></div>
+        </div>
+
+        <div class="unit" id="case">
+          <p class="eyebrow">案例</p>
+          <h3>請假與補課，從綁在一起到拆開</h3>
+          <div class="case-split">
+          <div class="lined">
+            <dl class="steps">
+              <dt>原本的設計</dt><dd>請假和補課放在同一個流程裡，家長可以同時送出請假和補課。</dd>
+              <dt>發現的問題</dt><dd>小西老師提到，大部分家長會先請假，後續才說要補課。若綁在一起，請假當下就要家長做選擇，反而多了用不到的步驟。</dd>
+              <dt>調整後</dt><dd>請假和補課拆成兩個獨立的動作，時段重疊時會跳出提示並說明原因。</dd>
+              <dt>為什麼這樣選</dt><dd>符合家長「先請假、之後再補」的實際習慣，請假時步驟更少，也避免重複紀錄。</dd>
+              <dt>改完後的觀察</dt><dd>待驗證。拆開後，家長請假完是否會回到系統申請補課，還是仍習慣私訊老師。</dd>
+            </dl>
+          </div>
+          <div class="mini-shots">
+            <figure><div class="mini-box"><img src="images/douzozo-leave-before.jpg" width="1040" height="737" alt="修改前的家長端請假頁：下方只有一個「請假／補課」按鈕" loading="lazy"></div><figcaption>修改前｜走同一個流程</figcaption></figure>
+            <figure><div class="mini-box"><img src="images/douzozo-leave-after.jpg" width="1040" height="737" alt="修改後的家長端請假頁：下方「補課」「請假」為兩個獨立按鈕" loading="lazy"></div><figcaption>修改後｜拆成兩個獨立按鈕</figcaption></figure>
+          </div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">測試迭代後的發現</p>
+          <p>實測與討論後，有兩項調整不是單純缺少功能，而是對畫室規則的理解需要修正。</p>
+          <div class="lined">
+            <h4>發現 1. 一位學生可以有多筆報名</h4>
+            <dl class="steps">
+              <dt>原本的假設</dt><dd>一位學生對應一個班級</dd>
+              <dt>實際情況</dt><dd>同一個孩子會同時報名常態班、營隊與主題課，各自規則不同（常態班要續課，短期課上完就結束）</dd>
+              <dt>調整</dt><dd>資料結構改為「學生 → 多筆報名 → 課程」，學生頁改為多張課程卡，請假時先選課程</dd>
+            </dl>
+          </div>
+          <div class="iaimg anno-fig"><svg viewBox="0 0 1160 715" width="1160" height="715" role="img" aria-labelledby="annoTitle">
+<title id="annoTitle">發現 1 的家長端與老師端畫面標註：家長請假時先選課程，日期與時段自動帶出該課程下次上課時間；老師端學生頁列出每週上課時間、課程新增按鈕與已報名的課程卡</title>
+<image href="images/douzozo-parent-select.jpg" x="135" y="38" width="290" height="629" preserveAspectRatio="xMidYMid slice"><title>家長端請假頁</title></image><rect x="135.75" y="38.75" width="288.5" height="627.5" rx="37" fill="none" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="53.5" y="277" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">選擇課程</text>
+<path d="M119.5 277H131.5" fill="none" stroke="#557273" stroke-width="1"/>
+<path d="M428 335.5H440V442.5H428" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="450" y="378" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">自動帶入該課程</text>
+<text x="450" y="400" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">下次上課時間</text>
+<rect x="251.0" y="683" width="58" height="24" rx="8" fill="#E4F6F7"/><text x="280" y="695" font-size="14" font-weight="500" fill="#17686B" text-anchor="middle" dominant-baseline="central">家長端</text>
+<image href="images/douzozo-student-cards.jpg" x="715" y="38" width="290" height="629" preserveAspectRatio="xMidYMid slice"><title>老師端學生頁</title></image><rect x="715.75" y="38.75" width="288.5" height="627.5" rx="37" fill="none" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="606" y="242" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">每週上課時間</text>
+<path d="M712 225.5H700V258.5H712" fill="none" stroke="#557273" stroke-width="1"/>
+<path d="M1008 380H1020" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="1030" y="380" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">依類型新增報名</text>
+<path d="M1008 451.5H1020V664.5H1008" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="1030" y="536" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">課程卡：</text>
+<text x="1036" y="558" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">1. 記錄出席</text>
+<text x="1036" y="580" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">2. 常態課可續課</text>
+<rect x="831.0" y="683" width="58" height="24" rx="8" fill="#E4F6F7"/><text x="860" y="695" font-size="14" font-weight="500" fill="#17686B" text-anchor="middle" dominant-baseline="central">老師端</text>
+</svg></div>
+          <div class="lined">
+            <h4>發現 2. 登入：拿掉又加回來</h4>
+            <dl class="steps">
+              <dt>原本的決定</dt><dd>為了讓家長用最少的步驟請假，第 1 次訪談後拿掉登入</dd>
+              <dt>發現的風險</dt><dd>沒有登入，任何人都能替任何學生請假</dd>
+              <dt>調整</dt><dd>用家長的手機號碼對應學生，登入一次就記住；多一個步驟，換來確認請假的人是誰</dd>
+            </dl>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 6. 成果與反思 -->
+      <section class="chapter" id="outcome"><div class="wrap">
+        <h2>成果與反思</h2>
+        <div class="unit">
+          <p class="eyebrow">最終介面</p>
+<div class="fsteps">
+            <div class="fstep">
+              <div class="step-tx"><h3><span class="step-no">1.</span>請假與補課拆開，家長最少步驟完成請假</h3><p>家長從 LINE 開啟、輸入手機號碼登入後，選擇學生、課程、日期與時段就能送出；請假紀錄留在首頁，需要時可以直接取消，補課則從另一個按鈕申請。</p></div>
+              <div class="step-ph"><video src="images/douzozo-step1.mp4" poster="images/douzozo-step1.jpg" muted loop playsinline preload="metadata" width="520" height="1000" aria-label="操作影片：家長輸入手機號碼登入，選擇學生、課程與時段後送出請假，請假紀錄留在首頁"></video></div>
+            </div>
+            <div class="fstep rev">
+              <div class="step-tx"><h3><span class="step-no">2.</span>請假自動帶入點名單，老師只處理一份名單</h3><p>家長送出請假後，系統建立信件通知老師，並把請假學生自動歸到點名單的「請假」區；老師上課時直接點名，沒有事先請假的學生不點選，就會記為缺席。</p></div>
+              <div class="step-ph"><video src="images/douzozo-step2.mp4" poster="images/douzozo-step2.jpg" muted loop playsinline preload="metadata" width="520" height="1000" aria-label="操作影片：老師收到請假信件，打開當天點名單，請假學生已自動歸在「請假學生」區"></video></div>
+            </div>
+            <div class="fstep">
+              <div class="step-tx"><h3><span class="step-no">3.</span>一位學生可以有多筆報名，出席紀錄一目了然</h3><p>出席紀錄可依月份、課程類型與滿堂篩選，也能直接搜尋學生；點進學生頁，每筆報名各有一張課程卡。</p></div>
+              <div class="step-ph"><video src="images/douzozo-step3.mp4" poster="images/douzozo-step3.jpg" muted loop playsinline preload="metadata" width="520" height="1000" aria-label="操作影片：在出席紀錄搜尋學生，打開學生頁查看多張課程卡"></video></div>
+            </div>
+          </div>
+          <div class="ext">
+            <h4>延伸功能｜老師管理，家長端同步更新</h4>
+            <p>老師可以在管理頁更新公告、課程與畫室資訊，按右上角的眼睛圖示就能預覽家長端看到的畫面，確認資訊正確、沒有過期。家長也多了一個地方能自己查看課程，了解後再報名，同時減少來訊詢問。</p>
+            <div class="iaimg anno-fig"><svg viewBox="0 0 1160 715" width="1160" height="715" role="img" aria-labelledby="extTitle">
+<title id="extTitle">延伸功能的家長端與老師端畫面標註：家長端課程介紹顯示老師上架的課程海報、課程分頁與篩選、可點開看詳情的課程；老師端管理頁的分頁對應家長端的首頁、課程、資訊，可預覽家長看到的畫面、新增課程海報，編輯上架時間與刪除不必換頁</title>
+<image href="images/douzozo-parent-info.png" x="135" y="38" width="290" height="629" preserveAspectRatio="xMidYMid slice"><title>家長端課程介紹頁</title></image><rect x="135.75" y="38.75" width="288.5" height="627.5" rx="37" fill="none" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="109.5" y="209.5" font-size="14" fill="#557273" text-anchor="end" dominant-baseline="central">老師上架的</text>
+<text x="109.5" y="231.5" font-size="14" fill="#557273" text-anchor="end" dominant-baseline="central">課程海報</text>
+<path d="M119.5 220.5H131.5" fill="none" stroke="#557273" stroke-width="1"/>
+<path d="M428 312H440V393H428" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="450" y="352.5" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">課程分頁與篩選</text>
+<path d="M428 456H440V603H428" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="450" y="529.5" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">可點開看詳情</text>
+<rect x="251.0" y="683" width="58" height="24" rx="8" fill="#E4F6F7"/><text x="280" y="695" font-size="14" font-weight="500" fill="#17686B" text-anchor="middle" dominant-baseline="central">家長端</text>
+<image href="images/douzozo-teacher-info.png" x="715" y="38" width="290" height="629" preserveAspectRatio="xMidYMid slice"><title>老師端管理頁</title></image><rect x="715.75" y="38.75" width="288.5" height="627.5" rx="37" fill="none" stroke="#D8DCE0" stroke-width="1.5"/>
+<text x="690" y="167.5" font-size="14" fill="#557273" text-anchor="end" dominant-baseline="central">分頁對應家長端</text>
+<text x="690" y="189.5" font-size="14" fill="#557273" text-anchor="end" dominant-baseline="central">首頁、課程、資訊</text>
+<path d="M712 162H700V195H712" fill="none" stroke="#557273" stroke-width="1"/>
+<path d="M1008 119.5H1020" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="1030" y="119.5" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">預覽家長看到的畫面</text>
+<path d="M1008 241.5H1020" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="1030" y="241.5" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">新增課程海報</text>
+<path d="M1008 467.5H1020" fill="none" stroke="#557273" stroke-width="1"/>
+<text x="1030" y="456.5" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">編輯上架時間、刪除</text>
+<text x="1030" y="478.5" font-size="14" fill="#557273" text-anchor="start" dominant-baseline="central">不必換頁</text>
+<rect x="831.0" y="683" width="58" height="24" rx="8" fill="#E4F6F7"/><text x="860" y="695" font-size="14" font-weight="500" fill="#17686B" text-anchor="middle" dominant-baseline="central">老師端</text>
+</svg></div>
+          </div>
+        </div>
+
+        <div class="unit">
+          <p class="eyebrow">反思與下一步</p>
+          <div class="sep"><h4>1. 學到什麼</h4><p>我學到先弄清楚使用者真正的負擔在哪裡，而不是追求一個能收齊所有請假的完美系統。一開始我想讓所有請假都線上化，訪談後才理解，老師真正需要的是減少重複的回覆與抄寫。</p></div>
+          
+          <div class="sep"><h4>2. 下次會怎麼做</h4><p>下次會在第一次訪談就確認課程類型與報名規則，並更早讓老師操作上線版本。這次大部分問題是我自己測試時發現的，之後要讓使用者更早參與測試，避免漏掉設計者以為很直覺的地方。</p></div>
+          <div class="sep"><h4>3. 目前解決了什麼、還沒證明什麼</h4>
+            <dl class="steps">
+              <dt>已完成</dt><dd>已上線，老師完成 1 次實際操作</dd>
+              <dt>還沒證明</dt><dd>家長端尚未由真實家長測試，系統也還沒正式使用，無法確認老師的負擔是否真的下降</dd>
+              <dt>下一步</dt><dd>請畫室其他老師一起依測試流程正式操作一次；邀請 2–3 位家長試用（包含長輩）；正式導入前後各記錄一週處理請假的時間，對照成功指標</dd>
+            </dl>
+          </div>
+        </div>
+      </div></section>
+
+</div>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>許雅淨 Ellie</h2>
+    <div class="foot-cols">
+      <div class="fgroup">
+        <p>UI/UX 設計師｜產品設計與平面設計背景</p>
+        <p>工具｜Figma / Photoshop / Illustrator</p>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-works">
+        <h4>更多作品</h4>
+        <a href="https://www.behance.net/a194dac2" target="_blank" rel="noopener">Behance</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-resume">
+        <h4>線上履歷</h4>
+        <a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a>
+        <a href="#">104</a>
+      </div>
+      <div class="sp"></div>
+      <div class="fgroup g-contact">
+        <h4>聯繫我</h4>
+        <a class="mail" href="mailto:if113013@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          if113013@gmail.com
+        </a>
+      </div>
+      <div class="sp"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const nav = document.querySelector('.nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+
+  // 目錄：捲到哪一章就標示哪一章
+  const links = [...document.querySelectorAll('.toc a')];
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', on);
+        if (on) { const t = a.parentElement; t.scrollTo({ left: a.offsetLeft - t.offsetLeft - 24, behavior: 'smooth' }); }
+      });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.chapter').forEach(s => spy.observe(s));
+}
+</script>
+<div class="ialb" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+  <button class="ialb-close" type="button" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="ialb-inner"></div>
+</div>
+<script>
+(function(){
+  var lb=document.querySelector('.ialb');if(!lb)return;
+  var inner=lb.querySelector('.ialb-inner'),btn=lb.querySelector('.ialb-close'),last=null;
+  function open(src){last=document.activeElement;var im=src.cloneNode(true);im.removeAttribute('tabindex');im.removeAttribute('aria-label');im.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});inner.innerHTML='';inner.appendChild(im);lb.classList.add('open');document.body.classList.add('ialock');lb.scrollTo(0,0);btn.focus();}
+  function close(){lb.classList.remove('open');document.body.classList.remove('ialock');if(last)last.focus();}
+  document.querySelectorAll('.iaimg>img,.iaimg>svg').forEach(function(src){
+    src.setAttribute('tabindex','0');
+    src.addEventListener('click',function(){open(src);});
+    src.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(src);}});
+  });
+  btn.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===inner)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
+</script>
+<script>
+(function(){
+  var vs=document.querySelectorAll('.demo video,.fstep video');if(!vs.length)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true;});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else{v.pause();}});},{threshold:.4});vs.forEach(function(v){io.observe(v);});
+})();
+</script>
+</body>
+</html>
