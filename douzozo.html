@@ -338,8 +338,8 @@ html{scroll-padding-top:170px}
 .steps3>div{padding:24px}
 /* 假設驗證：每列左側直條，標題＋標籤一欄、說明一欄，不加分隔線 */
 .unit>.flow:has(.vrow){border:none;display:flex;flex-direction:column;gap:16px}
-.vrow{position:relative;grid-template-columns:340px minmax(0,1fr);gap:8px 40px;padding:0 0 0 10px;border:none}
-.vrow::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.vrow{position:relative;grid-template-columns:340px minmax(0,1fr);gap:8px 40px;padding:0 0 0 10px;border:none;align-items:start}  /* 2026.12.11：標題對齊說明第一行 */
+.vrow::before{content:"";position:absolute;left:0;top:5px;width:2px;height:16px;background:var(--teal);border-radius:1px}
 .vrow>div{gap:10px}
 /* 洞察：線框；設計提問：淺青綠底 */
 .pair .box{padding:24px;gap:4px}
@@ -497,7 +497,7 @@ body.ialock{overflow:hidden}
 
 /* Mockup 過場圖：研究結束、進入設計前的視覺停頓 */
 .interlude{margin:0;border-radius:var(--r-l);overflow:hidden;background:#FFE058}
-.interlude img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.interlude img{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:zoom-in}
 
 /* 手機版導覽列與目錄膠囊（2026.12.06）：懸浮導覽列降為 64，膠囊不再被壓住 */
 @media (max-width:559px){
@@ -1230,7 +1230,7 @@ body.ialock{overflow:hidden}
   var inner=lb.querySelector('.ialb-inner'),btn=lb.querySelector('.ialb-close'),last=null;
   function open(src){last=document.activeElement;var im=src.cloneNode(true);im.removeAttribute('tabindex');im.removeAttribute('aria-label');im.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});inner.innerHTML='';inner.appendChild(im);lb.classList.add('open');document.body.classList.add('ialock');lb.scrollTo(0,0);btn.focus();}
   function close(){lb.classList.remove('open');document.body.classList.remove('ialock');if(last)last.focus();}
-  document.querySelectorAll('.iaimg>img,.iaimg>svg').forEach(function(src){
+  document.querySelectorAll('.iaimg>img,.iaimg>svg,.interlude>img').forEach(function(src){
     src.setAttribute('tabindex','0');
     src.addEventListener('click',function(){open(src);});
     src.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(src);}});

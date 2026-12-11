@@ -339,8 +339,8 @@ html{scroll-padding-top:170px}
 .steps3>div{padding:24px}
 /* 假設驗證：每列左側直條，標題＋標籤一欄、說明一欄，不加分隔線 */
 .unit>.flow:has(.vrow){border:none;display:flex;flex-direction:column;gap:16px}
-.vrow{position:relative;grid-template-columns:340px minmax(0,1fr);gap:8px 40px;padding:0 0 0 10px;border:none}
-.vrow::before{content:"";position:absolute;left:0;top:4px;width:2px;height:16px;background:var(--teal);border-radius:1px}
+.vrow{position:relative;grid-template-columns:340px minmax(0,1fr);gap:8px 40px;padding:0 0 0 10px;border:none;align-items:start}  /* 2026.12.11：標題對齊說明第一行 */
+.vrow::before{content:"";position:absolute;left:0;top:5px;width:2px;height:16px;background:var(--teal);border-radius:1px}
 .vrow>div{gap:10px}
 /* 洞察：線框；設計提問：淺青綠底 */
 .pair .box{padding:24px;gap:4px}
@@ -498,7 +498,7 @@ body.ialock{overflow:hidden}
 
 /* Mockup 過場圖：研究結束、進入設計前的視覺停頓 */
 .interlude{margin:0;border-radius:var(--r-l);overflow:hidden;background:#FFE058}
-.interlude img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.interlude img{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:zoom-in}
 
 /* 手機版導覽列與目錄膠囊（2026.12.06）：懸浮導覽列降為 64，膠囊不再被壓住 */
 @media (max-width:559px){
@@ -536,6 +536,12 @@ body.ialock{overflow:hidden}
 }
 
 .cards2>.box.span-all{grid-column:1/-1}  /* 2026.12.07：視覺規範兩段合併成一段，佔滿整列 */
+/* 2026.12.11 請款系統「原系統盤點」：左文字、右圖（799 以下上下排，圖在文字下方） */
+.auditrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:start}
+.auditrow .steps{grid-template-columns:auto minmax(0,1fr);gap:12px}
+.auditrow .steps dd{margin-bottom:0}  /* 所有寬度：數字與文字維持同一行 */
+@media (max-width:799px){.auditrow{grid-template-columns:minmax(0,1fr);gap:24px}}
+
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
    數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
@@ -587,10 +593,10 @@ body.ialock{overflow:hidden}
       <div><dt>解法</dt><dd>把預算併進請款流程，送單前就能看到剩餘額度；製作手機版，外出也能請款</dd></div>
     </dl>
     <dl class="meta">
-      <div><dt>我的角色</dt><dd>Redesign、流程規劃、UI 設計（互動原型由 Claude 協助）</dd></div>
-      <div><dt>使用平台</dt><dd>手機 App（依 iOS 規範設計）</dd></div>
-      <div><dt>專案狀態</dt><dd>概念專案，Figma 高保真原型完成後未進入使用者測試；公司與部門名稱已更改，數據為示意</dd></div>
-      <div><dt>使用工具</dt><dd>Figma · Claude</dd></div>
+      <div><dt>我的角色</dt><dd>Redesign、流程規劃、UI 設計、互動原型</dd></div>
+      <div><dt>使用平台</dt><dd>手機 App</dd></div>
+      <div><dt>專案狀態</dt><dd>概念專案，未進入測試；公司與部門名稱已更改，數據為示意</dd></div>
+      <div><dt>使用工具</dt><dd>Figma</dd></div>
     </dl>
   </div>
 </header>
@@ -611,15 +617,10 @@ body.ialock{overflow:hidden}
           <h3>要控管預算，系統卻沒有總覽</h3>
           <p>我是行銷部成員，也是公司請款系統的使用者。公司要求主管控管部門預算，部門成員一同留意預算，但請款系統只能送單，沒有費用總覽，主管只能一筆一筆把數字抓出來整理，提醒部門成員，也向上司報告。</p>
           <p>後來我做了一份雲端共用的 Excel：送單的人各自填入花費，其他數字會自動帶入計算，主管不用再逐筆整理。但只要有人漏填，主管還是得再核對一次。主管曾回饋：「你做的 Excel 費用紀錄，比公司的請款系統好用」，這讓我開始思考：系統能加上費用總覽嗎？</p>
-          <div class="stats">
-            <div><b>6 個</b><span>原系統盤點出的使用問題</span></div>
-            <div><b>3 位</b><span>日常討論的行銷部成員（含我與 1 位主管）</span></div>
-          </div>
           <p class="eyebrow">研究前的初步假設</p>
-          <div class="cards3">
+          <div class="cards3 cards2">
             <div class="box"><h4>需要一眼看到預算</h4><p>系統沒有費用總覽，主管檢查預算、同事送單前確認額度，都得自己整理數字</p></div>
-            <div class="box"><h4>自動計算能減輕負擔</h4><p>逐筆整理數字很花時間，如果數字能自動帶入，就能省下這段時間</p></div>
-            <div class="box"><h4>外出時需要用手機請款</h4><p>我只在電腦上用過網頁版請款系統，外出時沒有電腦就無法請款，推測手機版會有幫助（待驗證）</p></div>
+            <div class="box"><h4>外出時需要用手機請款</h4><p>原系統是電腦網頁版，外出時沒有電腦就無法請款</p></div>
           </div>
         </div>
       </div></section>
@@ -635,37 +636,20 @@ body.ialock{overflow:hidden}
           </div>
           <div class="sep"><h4>資料來源與目的</h4>
             <div class="steps3">
-              <div><h5>原系統盤點</h5><p>逐頁截圖原系統，標出 6 個使用問題，作為改版的起點</p></div>
+              <div><h5>原系統盤點</h5><p>逐頁截圖原系統，標出 3 個使用問題，作為改版的起點</p></div>
               <div><h5>親身經驗</h5><p>回顧自己用 Excel 追蹤花費、送單的過程，找出最花時間的步驟</p></div>
               <div><h5>同事討論</h5><p>從平時的抱怨與討論中，了解主管檢查預算時的困擾</p></div>
             </div>
           </div>
-          <p class="label">原系統盤點的 6 個問題</p>
-          <div class="iaimg"><svg viewBox="0 0 1120 590" width="1120" height="590" role="img" aria-label="原系統費用申請列表（重繪，資料為示意）：標題旁看不到已預計總花費、本月總花費、剩餘額度（盤點 02、04、05）；金額欄只有單筆金額" style="display:block;width:100%;height:auto;max-width:none"><g transform="translate(30 0)">
-            <defs><clipPath id="audc1"><rect x="1" y="1" width="798" height="518.1" rx="16"/></clipPath></defs>
-            <image href="images/expense-audit-list.jpg" x="0" y="0" width="800" height="520.1" preserveAspectRatio="none" clip-path="url(#audc1)"/>
-            <rect x="0.75" y="0.75" width="798.5" height="518.6" rx="16" fill="none" stroke="#D8DCE0" stroke-width="1.5"/>
-            <g fill="none" stroke="#557273">
-              <rect x="157.0" y="57.7" width="554.3" height="37.0" rx="6" stroke-width="1.5"/>
-              <path d="M711.3 94.7V102.5H826" stroke-width="1"/>
-              <rect x="290.1" y="154.7" width="43.39999999999998" height="345.1" rx="6" stroke-width="1.5"/>
-              <path d="M311.8 499.8V560H319.8" stroke-width="1"/>
-            </g>
-            <g font-size="14" fill="#557273" dominant-baseline="central">
-              <text x="836" y="102.5">看不到已預計總花費、本月總花費、</text>
-              <text x="836" y="124.5">剩餘額度（盤點 02、04、05）</text>
-              <text x="325.8" y="560">只有單筆金額</text>
-            </g>
-            <text x="836" y="508" font-size="14" fill="#557273" dominant-baseline="central">原系統畫面重繪，資料為示意</text>
-          </g></svg></div>
-          <dl class="steps">
-            <dt>01</dt><dd>登入頁面不美觀</dd>
-            <dt>02</dt><dd>缺少已預計的總花費</dd>
-            <dt>04</dt><dd>缺少月份總花費</dd>
-            <dt>05</dt><dd>缺少月份剩餘花費</dd>
-            <dt>06</dt><dd>表單有部門用不到的欄位（數量、採購日期）</dd>
-            <dt>07</dt><dd>可增添使用說明</dd>
-          </dl>
+          <p class="label">原系統盤點的 3 個問題</p>
+          <div class="auditrow">
+            <dl class="steps">
+              <dt>1.</dt><dd>缺少費用總覽、月份剩餘花費</dd>
+              <dt>2.</dt><dd>表單有部門用不到的欄位（數量、採購日期）</dd>
+              <dt>3.</dt><dd>部分欄位不好理解，缺少使用說明</dd>
+            </dl>
+            <div class="iaimg"><img src="images/expense-audit.jpg" width="2200" height="1017" style="box-sizing:border-box;border:1.5px solid #D8DCE0;border-radius:32px" alt="原系統畫面重繪（資料為示意）：1. 費用申請列表、2. 支出申請表單的數量與期望採購日期欄位、3. 另選審核部門" loading="lazy"></div>
+          </div>
         </div>
 
         <div class="unit">
@@ -704,9 +688,8 @@ body.ialock{overflow:hidden}
           <p class="eyebrow">假設驗證、關鍵洞察與設計提問</p>
           <h3>送出請款，就該等於記下花費</h3>
           <div class="flow">
-            <div class="vrow"><div><b>假設 1. 需要一眼看到預算</b><span class="tag">成立</span></div><p>主管直接回饋，有總覽的 Excel 比原系統好用</p></div>
-            <div class="vrow"><div><b>假設 2. 自動計算能減輕負擔</b><span class="tag">方向成立</span></div><p>自動計算有幫助，但同一筆資料要填兩次，漏填時主管仍要核對</p></div>
-            <div class="vrow"><div><b>假設 3. 外出時需要用手機請款</b><span class="chip">待驗證</span></div><p>還沒有實際在外出時試用過</p></div>
+            <div class="vrow"><div><b>假設 1. 需要一眼看到預算</b><span class="tag">成立</span></div><p>主管直接回饋，有總覽的 Excel 比原系統好用；但 Excel 要另外填一次，漏填時主管仍要核對</p></div>
+            <div class="vrow"><div><b>假設 2. 外出時需要用手機請款</b><span class="chip">待驗證</span></div><p>還沒有實際在外出時試用過</p></div>
           </div>
           <div class="pair">
             <div class="box"><h4>洞察</h4><p>Excel 解決了「看不到總覽」，卻帶來「同一筆資料填兩次」。只要要填兩次，就一定有人會漏，主管就得再核對一遍。所以總覽不能靠另一份文件維護，要直接從請款單產生：送出請款的同時，花費就自動計入預算</p></div>
@@ -716,11 +699,9 @@ body.ialock{overflow:hidden}
 
         <div class="unit">
           <p class="eyebrow">成功指標（待驗證）</p>
-          <p>如果正式導入，預計追蹤以下指標：</p>
+          <p>如果正式導入，預計追蹤這個指標：</p>
           <div class="cards4">
             <div class="box"><h4>主管核對時間</h4><p>主管每月核對預算花的時間</p></div>
-            <div class="box"><h4>漏填筆數</h4><p>漏填或需要修正的花費筆數（目標是 0）</p></div>
-            <div class="box"><h4>退回與超支筆數</h4><p>因預算不足而被退回或超支的筆數</p></div>
           </div>
         </div>
       </div></section>
@@ -731,7 +712,7 @@ body.ialock{overflow:hidden}
         <figure class="interlude"><img src="images/expense-banner.jpg" width="2240" height="1260" alt="MC Payline 請款系統的手機畫面集合：從登入、費用申請、經費總覽到新增四步驟與送出，共十個介面" loading="lazy"></figure>
 
         <div class="unit">
-          <p class="eyebrow">User Flow｜請款與審核流程</p>
+          <p class="eyebrow">Flowchart｜請款與審核流程</p>
           <p>送單前先確認預算，接近上限或超支時，金額會變成橘色或紅色提醒，由使用者自己決定調整金額、改期或知會主管。送出後依序經過主管、會計審核，任一關退回就修改後重新送出。</p>
           <div class="iaimg"><svg viewBox="0 0 1122 600" width="1122" height="600" role="img" aria-labelledby="expFlowTitle">
 <title id="expFlowTitle">請款與審核流程：送單前看預算、四步請款、四關審核</title>
@@ -807,7 +788,7 @@ body.ialock{overflow:hidden}
 
         <div class="unit">
           <p class="eyebrow">IA 資訊架構：功能優先順序</p>
-          <p>依照「送單前要先看到預算」的洞察，第一階段只做請款和預算兩條主線，其他功能之後再擴充。排序依據是使用頻率，以及資料之間的依賴關係（經費總覽的數字來自費用申請）。</p>
+          <p>第一階段先做最常用的兩個功能：費用申請和經費總覽，其他功能之後再加。</p>
           <div class="iaimg"><svg viewBox="0 0 1122 370" width="1122" height="370" role="img" aria-labelledby="expIaTitle">
 <title id="expIaTitle">資訊架構：請款系統的四個分頁與功能優先順序</title>
 <rect x="0.75" y="0.75" width="1120.5" height="368.5" rx="32" fill="#fff" stroke="#D8DCE0" stroke-width="1.5"/>
@@ -849,8 +830,8 @@ body.ialock{overflow:hidden}
 <text x="340.75" y="310.0" font-size="16" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">依部門切換導航列（構想）</text>
 </svg></div>
           <div class="cards2">
-            <div class="box"><h4>核心流程（第一階段）</h4><p>費用申請：新增請款，以及我的／部門申請單，每天都會用到。<br>經費總覽：本月與年度預算，直接回應設計提問。</p></div>
-            <div class="box"><h4>延伸功能（尚未設計畫面）</h4><p>請款列表：結構和費用申請相似，之後可以沿用同一套元件。<br>更多選項｜依部門切換導航列（構想）：選擇所屬部門後，導航列自動換成該部門最常用的分頁，也可以再手動調整。這個構想來自盤點 06：不同部門用到的欄位和功能不同（各部門常用分頁待驗證）。</p></div>
+            <div class="box"><h4>核心流程（第一階段）</h4><p>費用申請：新增請款，以及我的／部門申請單。<br>經費總覽：本月與年度預算，直接回應設計提問。</p></div>
+            <div class="box"><h4>延伸功能（尚未設計畫面）</h4><p>請款列表：結構和費用申請相似，之後可以沿用同一套元件。<br>更多選項｜依部門切換導航列（構想）：選擇所屬部門後，導航列自動換成該部門最常用的分頁，也可以再手動調整。這個構想來自盤點 2：不同部門用到的欄位和功能不同（各部門常用分頁待驗證）。</p></div>
           </div>
         </div>
 
@@ -860,32 +841,22 @@ body.ialock{overflow:hidden}
           <div class="flowbox">
           <div class="flow">
             <h4>費用申請列表</h4>
-            <div class="row"><span>只在電腦網頁版使用過，畫面是寬表格，不適合手機</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">設計成手機版卡片列表</span></div>
             <div class="row"><span>要另外篩選才找得到自己的單</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新增「我的／部門申請單」分頁</span></div>
-            <div class="row"><span>看不出審核進行到哪一步</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">卡片加上進度條，顏色代表狀態</span></div>
-            <div class="row"><span>表單有部門用不到的欄位（數量、採購日期）</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新版拿掉，填單更快（其他部門是否需要，待確認）</span></div>
           </div>
           <div class="flow">
             <h4>預算</h4>
             <div class="row"><span>系統看不到已花費與剩餘預算</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新增「經費總覽」，分本月與年度</span></div>
-            <div class="row"><span>稅額要自己算</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">輸入金額後自動換算 5% 稅額與含稅金額</span></div>
           </div>
           <div class="flow">
-            <h4>登入與填單</h4>
-            <div class="row"><span>登入頁面不美觀</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">重新設計登入頁</span></div>
+            <h4>填單</h4>
             <div class="row"><span>缺少使用說明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">「另選審核部門」旁加上說明圖示</span></div>
+            <div class="row"><span>表單有部門用不到的欄位（數量、採購日期）</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="to">新版拿掉，填單更快</span></div>
           </div></div>
         </div>
 
         <div class="unit">
           <p class="eyebrow">視覺規範與元件</p>
-          <div class="cards2">
-            <div class="box"><h4>主色青綠 #28B493</h4><p>為了去識別化，用青綠取代原公司的品牌色</p></div>
-            <div class="box"><h4>綠、橘、紅三色</h4><p>代表預算狀況：充足（小於 70%）、危險（70–100%）、超支（大於 100%），不用細看數字就能先看出狀況</p></div>
-            <div class="box"><h4>黃色與淺綠</h4><p>只用在圖表分類，不代表任何狀態，避免和預算警示混淆</p></div>
-            <div class="box"><h4>字型</h4><p>SF Pro（英文與數字）＋蘋方（中文）；大標題 32、區段標題 20、內文 16／14</p></div>
-          </div>
-          <div class="iaimg"><svg viewBox="0 0 1122 700" width="1122" height="700" role="img" aria-label="圖片待放：視覺規範與元件圖" style="display:block;width:100%;height:auto;max-width:none"><rect x="0.75" y="0.75" width="1120.5" height="698.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="561.0" y="350.0" font-size="28" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜視覺規範與元件圖</text><text x="561.0" y="387.0" font-size="18" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">元件狀態改名（預設／按下／停用）後再放</text></svg></div>
+          <div class="iaimg"><img src="images/expense-spec.svg" width="1284" height="816" alt="MC Payline 視覺規範與元件：色彩、字型與字級、按鈕（用途 × 狀態）、篩選鈕、Icon" loading="lazy"></div>
         </div>
       </div></section>
 
@@ -896,28 +867,28 @@ body.ialock{overflow:hidden}
           <p class="eyebrow">最終介面</p>
 <div class="fsteps">
             <div class="fstep">
-              <div class="step-tx"><h3><span class="step-no">1.</span>送單前就看得到預算</h3><p>匯總卡和「我的／部門」分頁，打開就看到自己的單與剩餘額度，回應盤點 02、05「看不到總花費和剩餘」。</p></div>
-              <div class="step-ph"><svg viewBox="0 0 520 1000" width="520" height="1000" role="img" aria-label="圖片待放：操作影片 1" style="display:block;width:100%;height:auto;max-width:320px"><rect x="0.75" y="0.75" width="518.5" height="998.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="260.0" y="500.0" font-size="22" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜操作影片 1</text><text x="260.0" y="530.0" font-size="16" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">費用申請頁</text></svg></div>
+              <div class="step-tx"><h3><span class="step-no">1.</span>送單前就看得到預算</h3><p>費用申請頁上方的匯總卡，顯示本月的申請金額與剩餘額度，送單前就知道這個月還能花多少；年度預算則放在經費總覽。每張卡片也加上進度條。</p></div>
+              <div class="step-ph"><video src="images/expense-step1.mp4" poster="images/expense-step1.jpg" width="520" height="1000" muted loop playsinline preload="metadata" aria-label="操作影片 1：費用申請頁"></video></div>
             </div>
             <div class="fstep rev">
-              <div class="step-tx"><h3><span class="step-no">2.</span>四步驟請款，同樣的資料不用重打</h3><p>分四步填寫，申請部門與申請人自動帶入上次填的內容，稅額與含稅金額也自動計算。回應洞察「資料只進來一次」：能自動帶入的，就不讓使用者再填一次。</p></div>
-              <div class="step-ph"><svg viewBox="0 0 520 1000" width="520" height="1000" role="img" aria-label="圖片待放：操作影片 2" style="display:block;width:100%;height:auto;max-width:320px"><rect x="0.75" y="0.75" width="518.5" height="998.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="260.0" y="500.0" font-size="22" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜操作影片 2</text><text x="260.0" y="530.0" font-size="16" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">新增 1/4～4/4</text></svg></div>
+              <div class="step-tx"><h3><span class="step-no">2.</span>四步驟請款，同樣的資料不用重打</h3><p>分四步填寫，自動帶入上次填的內容，稅額與含稅金額也自動計算。</p></div>
+              <div class="step-ph"><video src="images/expense-step2.mp4" poster="images/expense-step2.jpg" width="520" height="1000" muted loop playsinline preload="metadata" aria-label="操作影片 2：新增請款四步驟"></video></div>
             </div>
             <div class="fstep">
-              <div class="step-tx"><h3><span class="step-no">3.</span>用顏色看預算健康度</h3><p>經費總覽的金額跟著使用比例變色，綠、橘、紅對應充足、接近上限、超支，回應假設 1「需要一眼看到預算」。</p></div>
-              <div class="step-ph"><svg viewBox="0 0 520 1000" width="520" height="1000" role="img" aria-label="圖片待放：操作影片 3" style="display:block;width:100%;height:auto;max-width:320px"><rect x="0.75" y="0.75" width="518.5" height="998.5" rx="32" fill="#F2F2F2" stroke="#D8DCE0" stroke-width="1.5" stroke-dasharray="8 8"/><text x="260.0" y="500.0" font-size="22" font-weight="500" fill="#557273" text-anchor="middle" dominant-baseline="central">圖片待放｜操作影片 3</text><text x="260.0" y="530.0" font-size="16" font-weight="400" fill="#727272" text-anchor="middle" dominant-baseline="central">經費總覽</text></svg></div>
+              <div class="step-tx"><h3><span class="step-no">3.</span>新增經費總覽，用顏色看預算健康度</h3><p>新增經費總覽頁，把本月與年度預算放在同一頁，補上原系統沒有的費用總覽。看數字前，先用顏色了解目前的預算狀況：金額跟著使用比例變色，綠、橘、紅對應充足、接近上限、超支。</p></div>
+              <div class="step-ph"><video src="images/expense-step3.mp4" poster="images/expense-step3.jpg" width="520" height="1000" muted loop playsinline preload="metadata" aria-label="操作影片 3：經費總覽"></video></div>
             </div>
           </div>
         </div>
 
         <div class="unit">
           <p class="eyebrow">反思與下一步</p>
-          <div class="sep"><h4>1. 學到什麼</h4><p>Excel 讓我發現，資料要填兩次才是漏填的根源，所以解法是讓資料只進來一次。這也是我第一次設計手機 App：我只用過電腦網頁版的請款系統，正好讓我練習把一張大表格拆成適合手機的卡片和步驟，也開始照 iOS 規範設計元件。</p></div>
-          <div class="sep"><h4>2. 下次會怎麼做</h4><p>這是我的第一個 UI/UX 作品，設計完成後就停在原型，沒有驗證。下次會嘗試討論與實際操作測試部分。</p></div>
+          <div class="sep"><h4>1. 學到什麼</h4><p>雖然做了 Excel，但畢竟還是兩個工具，沒有同步功能，資料還是可能會錯誤。解法是讓資料只進來一次。這也是我第一次設計手機 App：練習把原系統的大表格拆成適合手機的卡片和步驟，也開始照 iOS 規範設計元件。</p></div>
+          <div class="sep"><h4>2. 下次會怎麼做</h4><p>這是我的第一個 UI/UX 作品，設計做到原型就停了。下次會找使用者討論，並實際操作測試。</p></div>
           <div class="sep"><h4>3. 目前解決了什麼、還沒證明什麼</h4>
             <dl class="steps">
-              <dt>已完成</dt><dd>把預算總覽併進請款流程，完成手機版高保真原型</dd>
-              <dt>還沒證明</dt><dd>新設計能不能真的減少主管核對的時間與漏填筆數；手機版是否真的讓外出請款更順手</dd>
+              <dt>已完成</dt><dd>把經費總覽併進請款流程，完成手機版高保真原型</dd>
+              <dt>還沒證明</dt><dd>新設計能不能真的減少主管核對的時間；手機版是否真的讓外出請款更順手</dd>
               <dt>下一步</dt><dd>如果繼續這個專案，會找主管與 2–3 位同事完成「查預算 → 新增 → 送出」，記錄完成時間與卡住的地方</dd>
             </dl>
           </div>
@@ -987,7 +958,7 @@ body.ialock{overflow:hidden}
   var inner=lb.querySelector('.ialb-inner'),btn=lb.querySelector('.ialb-close'),last=null;
   function open(src){last=document.activeElement;var im=src.cloneNode(true);im.removeAttribute('tabindex');im.removeAttribute('aria-label');im.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});inner.innerHTML='';inner.appendChild(im);lb.classList.add('open');document.body.classList.add('ialock');lb.scrollTo(0,0);btn.focus();}
   function close(){lb.classList.remove('open');document.body.classList.remove('ialock');if(last)last.focus();}
-  document.querySelectorAll('.iaimg>img,.iaimg>svg').forEach(function(src){
+  document.querySelectorAll('.iaimg>img,.iaimg>svg,.interlude>img').forEach(function(src){
     src.setAttribute('tabindex','0');
     src.addEventListener('click',function(){open(src);});
     src.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(src);}});
