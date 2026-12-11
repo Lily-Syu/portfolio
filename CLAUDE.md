@@ -1,0 +1,38 @@
+# 作品集網站｜給 Claude Code 的說明
+
+## 關於這個專案
+- 這是 Mio（英文名 Ellie，許雅淨）的 UI/UX 求職作品集網站，目標台北 UI/UX 職缺
+- 純 HTML／CSS／JS，沒有建置工具；上傳 GitHub（Lily-Syu/portfolio）後，Cloudflare Workers 會自動部署
+- 正式網址：https://portfolio.if113013.workers.dev
+- 這個資料夾是網站的最新版本，所有修改都在這裡做
+
+## 回覆方式
+- 一律用繁體中文回覆，包含簡短確認和完成說明
+- Mio 是設計師、正在學程式，說明要白話，少用術語
+- 做大量修改前，先說明打算怎麼改、預估用量，等 Mio 同意再動手
+
+## 檔案結構
+- index.html（首頁）、about.html（關於我）、visual.html（視覺設計頁）
+- 案例頁：douzozo.html（都走走）、expense.html（請款系統，製作中）、line-read.html（LINE 已讀）、palace-tea.html、palace-sauerkraut.html（故宮兩件）
+- images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-
+- 首頁卡片 2（請款系統）目前隱藏，Mio 說要打開時才打開
+
+## 修改規則
+- 改文字時只改文字，不動排版和樣式
+- 改排版或做新頁面：照現有樣式；改完要檢查電腦版和手機版（559px 以下）
+- 新樣式不可蓋掉 CSS 最後的「全站文字規範」區塊
+- 不要自行加東西；有自己的判斷先說明，等 Mio 決定
+- 刪除任何檔案前，先講清楚要刪哪些
+- 同類頁面要一致：一個案例改了樣式，同類案例也要問 Mio 要不要一起改
+
+## 設計重點
+- 顏色：全站只用一種綠 #1C7F82（圖片檔裡的顏色不用改）
+- 字型：Noto Sans TC，只用 400／500／700；全站最小 14px
+- 斷點：899、699、559
+- 文字連結滑過／點選時只有文字和圖示變色，不要底色框、不要底線
+- 可點的卡片用圓角；視覺作品頁裡的圖片一律直角
+
+## 預覽與上傳
+- Mio 用 VS Code 下方的「Go Live」預覽網站
+- 改完先讓 Mio 預覽確認；Mio 說「推版」才 commit 並 push 到 GitHub
+- commit 訊息用繁體中文，簡短寫改了什麼
