@@ -15,6 +15,7 @@
 - index.html（首頁）、about.html（關於我）、visual.html（視覺設計頁）
 - 案例頁：douzozo.html（都走走）、expense.html（請款系統，已公開）、line-read.html（LINE 已讀）、palace-tea.html、palace-sauerkraut.html（故宮兩件）
 - yihong.html（宜紅茶苑，視覺作品頁，從視覺設計頁的卡片進入）
+- favicon.svg（分頁小圖示，9 頁都有引用）
 - images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-、yihong-（yihong-process.jpg、yihong-machines.jpg、yihong-mockup.jpg、yihong-thumb.jpg）、bamboo-（竹編花紋圖鑑，目前只有首頁卡片圖 bamboo-home-card.jpg、bamboo-home-card-wide.jpg）
 - 首頁卡片 2（請款系統）已公開（expense.html）
 - 竹編花紋圖鑑卡片目前是「製作中」狀態，不能點、沒有作品頁；之後做好作品頁再改成可點的卡片
@@ -28,9 +29,9 @@
 - 同類頁面要一致：一個案例改了樣式，同類案例也要問 Mio 要不要一起改
 
 ## 設計重點
-- 顏色：全站只用一種綠 #1C7F82（圖片檔裡的顏色不用改）
+- 顏色：主色只用一種綠 #1C7F82；另外照全站設計規範使用標籤文字 #17686B、標籤底色 #E4F6F7、灰字 #557273（圖片檔裡的顏色不用改）
 - 字型：Noto Sans TC，只用 400／500／700；全站最小 14px
-- 斷點：899、699、559
+- 斷點：首頁與共用元件 1099／899／699／559／430；案例頁和宜紅頁另有 1199、949、799 的細部調整
 - 文字連結滑過／點選時只有文字和圖示變色，不要底色框、不要底線
 - 可點的卡片用圓角；視覺作品頁裡的圖片一律直角
 
