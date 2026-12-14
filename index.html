@@ -79,6 +79,15 @@ a{color:inherit;text-decoration:none}
 .more:hover,.more:active,.more:focus-visible{color:var(--accent-text)}
 .more:hover svg,.more:active svg{transform:translateX(4px)}
 
+/* ===== 製作中卡片（2026.12.14：竹編花紋圖鑑，不能點） ===== */
+.card.soon{cursor:default;box-shadow:none}  /* 2026.12.14：製作中卡片不要陰影 */
+.card.soon.in:hover{transform:none;box-shadow:none}  /* 滑過不上浮、也不出現陰影 */
+.card.soon:hover .cover{transform:none}  /* 滑過圖片不放大 */
+.card.soon .content{opacity:.7}
+.card.soon .cover{position:relative;background:transparent}  /* 底色透明，圖片變淡時透出白色卡片 */
+.card.soon .cover picture{opacity:.45}
+.soon-bar{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0;background:#1C7F82;color:#fff;font-size:16px;line-height:24px;font-weight:500;text-align:center}
+
 /* ===== 頁尾 ===== */
 .foot .wrap{display:flex;flex-direction:column;gap:16px;padding-top:64px;padding-bottom:80px}
 .foot h2{font-size:20px;line-height:28px;font-weight:700}
@@ -228,6 +237,20 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="cover"><picture><source media="(max-width:699px)" srcset="images/lineread-home-card-wide.jpg" width="1280" height="720"><img src="images/lineread-home-card.jpg" width="1200" height="1200" alt="LINE 聊天列表與「更多」選單，選項依分類變成好友、群組、社群、官方帳號標記為已讀" loading="lazy"></picture></div>
     </a>
+
+    <div class="card soon" aria-disabled="true"><!-- 卡片：竹編花紋圖鑑 2026.12.14 製作中，不能點 -->
+      <div class="content">
+        <div class="header">
+          <div class="meta"><span class="tag">Web App</span><span class="date">2026.11–製作中</span></div>
+          <h3>幫竹編學習者收集花紋的線上圖鑑</h3>
+        </div>
+        <div class="details">
+          <p>品牌｜個人專案</p>
+          <p>我的角色｜資料整理、資訊架構、UI 設計</p>
+        </div>
+      </div>
+      <div class="cover"><picture><source media="(max-width:699px)" srcset="images/bamboo-home-card-wide.jpg" width="1280" height="720"><img src="images/bamboo-home-card.jpg" width="1200" height="1200" alt="竹編花紋圖鑑電腦版首頁與手機版花紋介紹頁，以黃色方格圖示呈現各種編法" loading="lazy"></picture><span class="soon-bar">製作中</span></div>
+    </div>
   </div>
 </section>
 
