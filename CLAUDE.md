@@ -14,8 +14,9 @@
 ## 檔案結構
 - index.html（首頁）、about.html（關於我）、visual.html（視覺設計頁）
 - 案例頁：douzozo.html（都走走）、expense.html（請款系統，製作中）、line-read.html（LINE 已讀）、palace-tea.html、palace-sauerkraut.html（故宮兩件）
-- images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-
-- 首頁卡片 2（請款系統）目前隱藏，Mio 說要打開時才打開
+- images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-、bamboo-（竹編花紋圖鑑，目前只有首頁卡片圖 bamboo-home-card.jpg、bamboo-home-card-wide.jpg）
+- 首頁卡片 2（請款系統）已公開（expense.html）
+- 竹編花紋圖鑑卡片目前是「製作中」狀態，不能點、沒有作品頁；之後做好作品頁再改成可點的卡片
 
 ## 修改規則
 - 改文字時只改文字，不動排版和樣式
