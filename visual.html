@@ -140,6 +140,9 @@ button{font:inherit;color:inherit}
 }
 @media (max-width:430px){:root{--pad:24px;--float-out:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.work{opacity:1;transform:none}}
+/* 2026.12.15 559 以下卡片也排兩欄；899 以下年份和標題上下排（Mio 決定） */
+@media (max-width:559px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+@media (max-width:899px){.work .header{flex-direction:column;align-items:flex-start;gap:0}}
 </style>
 </head>
 <body>
