@@ -19,8 +19,10 @@
   - 這三頁的例外（Mio 決定）：頁首沒有品牌標籤；bing 和 xmas 的圖片分開排兩欄、間距 24（699 以下一欄）
 - anniversary-2023.html、anniversary-2025.html（GIORDANO 百貨週年慶視覺設計 2023／2025）：視覺作品頁，從視覺設計頁的卡片進入
   - 這兩頁也沒有品牌標籤（Mio 決定的例外）
-- favicon.svg（分頁小圖示，15 頁都有引用）
-- images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-、yihong-（yihong-process.jpg、yihong-machines.jpg、yihong-mockup.jpg、yihong-thumb.jpg）、bamboo-（竹編花紋圖鑑，首頁卡片圖＋案例頁圖）、bsx-（BSX）、bing-（根本文創）、xmas-（聖誕系列）、anniversary-2023-、anniversary-2025-（GIORDANO 週年慶）
+- xmas-2023.html（GIORDANO 聖誕促銷視覺設計 2023）：視覺作品頁，從視覺設計頁的卡片進入
+  - 也沒有品牌標籤（同週年慶兩頁，Mio 決定的例外）；注意 xmas.html 是另一頁（創作插畫 聖誕系列）
+- favicon.svg（分頁小圖示，16 頁都有引用）
+- images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-、yihong-（yihong-process.jpg、yihong-machines.jpg、yihong-mockup.jpg、yihong-thumb.jpg）、bamboo-（竹編花紋圖鑑，首頁卡片圖＋案例頁圖）、bsx-（BSX）、bing-（根本文創）、xmas-（聖誕系列）、anniversary-2023-、anniversary-2025-（GIORDANO 週年慶）、xmas-2023-（GIORDANO 聖誕促銷，和聖誕系列的 xmas- 分開）
 - 首頁卡片 2（請款系統）已公開（expense.html）
 
 ## 修改規則
