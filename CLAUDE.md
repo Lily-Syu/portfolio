@@ -15,14 +15,18 @@
 - index.html（首頁）、about.html（關於我）、visual.html（視覺設計頁）
 - 案例頁：douzozo.html（都走走）、expense.html（請款系統，已公開）、line-read.html（LINE 已讀）、palace-tea.html、palace-sauerkraut.html（故宮兩件）、bamboo.html（竹編花紋圖鑑）
 - yihong.html（宜紅茶苑，視覺作品頁，從視覺設計頁的卡片進入）
-- bsx.html（BSX 品牌社群製作）、bing.html（根本文創 動畫教材繪製）、xmas.html（創作插畫 聖誕系列）：視覺作品頁，從視覺設計頁的卡片進入
-  - 這三頁的例外（Mio 決定）：頁首沒有品牌標籤；bing 和 xmas 的圖片分開排兩欄、間距 24（699 以下一欄）
+- bsx.html（BSX 品牌社群製作）、xmas.html（創作插畫 聖誕系列）：視覺作品頁，從視覺設計頁的卡片進入
+  - 這兩頁的例外（Mio 決定）：頁首沒有品牌標籤；xmas 的圖片分開排兩欄、間距 24，699 以下一欄（手機版維持一欄是刻意的，不要改成兩欄）
+- bing.html（醫療單位｜動畫教材插畫）、nmmst.html（國立海洋科技博物館｜動畫教材插畫）：根本文創的案子，視覺作品頁，從視覺設計頁的卡片進入；兩頁寫法要一致
+  - 兩頁都有品牌標籤「根本文創｜教材動畫」
+  - 部分畫面所有寬度都兩欄（含 430 以下）：nmmst 是兩欄三排的組圖；bing 是分開的圖排兩欄，間距照 nmmst 組圖（內容寬 1120 時 32，跟著寬度等比例縮放）
+  - 圖片都可點開放大
 - anniversary-2023.html、anniversary-2025.html（GIORDANO 百貨週年慶視覺設計 2023／2025）：視覺作品頁，從視覺設計頁的卡片進入
   - 這兩頁也沒有品牌標籤（Mio 決定的例外）
 - xmas-2023.html（GIORDANO 聖誕促銷視覺設計 2023）：視覺作品頁，從視覺設計頁的卡片進入
   - 也沒有品牌標籤（同週年慶兩頁，Mio 決定的例外）；注意 xmas.html 是另一頁（創作插畫 聖誕系列）
-- favicon.svg（分頁小圖示，16 頁都有引用）
-- images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-、yihong-（yihong-process.jpg、yihong-machines.jpg、yihong-mockup.jpg、yihong-thumb.jpg）、bamboo-（竹編花紋圖鑑，首頁卡片圖＋案例頁圖）、bsx-（BSX）、bing-（根本文創）、xmas-（聖誕系列）、anniversary-2023-、anniversary-2025-（GIORDANO 週年慶）、xmas-2023-（GIORDANO 聖誕促銷，和聖誕系列的 xmas- 分開）
+- favicon.svg（分頁小圖示，17 頁都有引用）
+- images/：各案例圖片，前綴 douzozo-、expense-、lineread-、palace-tea-、sauerkraut-、yihong-（yihong-process.jpg、yihong-machines.jpg、yihong-mockup.jpg、yihong-thumb.jpg）、bamboo-（竹編花紋圖鑑，首頁卡片圖＋案例頁圖）、bsx-（BSX）、bing-（醫療單位，根本文創）、xmas-（聖誕系列）、anniversary-2023-、anniversary-2025-（GIORDANO 週年慶）、xmas-2023-（GIORDANO 聖誕促銷，和聖誕系列的 xmas- 分開）、nmmst-（海科館，根本文創）
 - 首頁卡片 2（請款系統）已公開（expense.html）
 
 ## 修改規則

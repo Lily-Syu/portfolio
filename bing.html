@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>根本文創 動畫教材繪製｜許雅淨 Ellie</title>
+<title>醫療單位 動畫教材插畫 2026｜許雅淨 Ellie</title>
 <meta name="claude:search" content="作品集的視覺作品頁，介紹為根本文創繪製的動畫教材畫面，主題是細菌、病毒、真菌與傳播途徑，下方「部分畫面」以兩欄排列 10 張動畫畫面，白底配青綠色重點。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -560,8 +560,9 @@ body.ialock{overflow:hidden}
 @media (max-width:559px){.vwork .top{padding-top:16px}.vwork .meta{flex-direction:column}.vsec>.wrap{gap:24px}}
 
 /* 2026.12.15 分開的畫面排兩欄（不合成組圖，Mio 決定的例外），699 以下一欄 */
-.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-@media (max-width:699px){.frame-grid{grid-template-columns:minmax(0,1fr)}}
+/* 2026.12.16 所有寬度都維持兩欄（Mio 決定）；間距照 nmmst.html 組圖：內容寬 1120 時 32，跟著寬度等比例縮放 */
+.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.857%;row-gap:0}
+.frame-grid>*:nth-child(n+3){margin-top:5.882%}  /* 上下間距＝左右間距（以單欄寬計算） */
 
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
    數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
@@ -601,18 +602,19 @@ body.ialock{overflow:hidden}
 </nav>
 
 <div class="vwork">
-<!-- ===== 頁首資訊（視覺作品頁：不放主視覺、不放目錄膠囊；本頁不放品牌標籤，Mio 決定的例外） ===== -->
+<!-- ===== 頁首資訊（視覺作品頁：不放主視覺、不放目錄膠囊） ===== -->
 <header class="wrap top">
   <div class="info">
     <div>
-      <h1>根本文創｜動畫教材繪製</h1>
+      <p class="brand">根本文創｜教材動畫</p>
+      <h1>醫療單位｜動畫教材插畫</h1>
     </div>
     <div class="lead">
-      <p>協助其中1支影片的畫面繪製。</p>
+      <p>協助其中 1 支影片的畫面繪製，依動畫需求分層，方便動畫師製作動畫。</p>
     </div>
     <hr class="info-sep">
     <dl class="meta">
-      <div><dt>我的角色</dt><dd>動畫繪製</dd></div>
+      <div><dt>我的角色</dt><dd>插畫繪製、動畫分層素材</dd></div>
       <div><dt>使用工具</dt><dd>Illustrator</dd></div>
     </dl>
   </div>
