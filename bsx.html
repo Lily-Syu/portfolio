@@ -143,7 +143,6 @@ ul,ol{padding-left:1.4em}
   
   .foot-cols{flex-direction:column;gap:24px}
   .foot-cols .sp{display:none}
-  .g-works{order:1}.g-contact{order:2}.g-resume{order:3}
 }
 @media (max-width:559px){
   .info h1{font-size:24px;line-height:36px}
@@ -568,6 +567,14 @@ body.ialock{overflow:hidden}
   .nav:has(.mobile-menu.open) .mobile-menu.open{position:absolute;z-index:-1;top:16px;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));margin:0;padding:64px var(--float-out) 16px;background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
   .mobile-menu a{text-align:center}
 }
+/* 2026.12.19 頁尾 899 以下：名字、職稱、工具那段在上；更多作品／聯繫我／線上履歷各自同一排（左標籤、右連結），標籤欄寬以「更多作品」為準；三組之間 24 */
+@media (max-width:899px){
+  .foot-cols{flex-direction:column;gap:24px}
+  .foot-cols .sp{display:none}
+  .g-works,.g-contact,.g-resume{flex-direction:row;align-items:center;gap:16px}
+  .g-works h4,.g-contact h4,.g-resume h4{flex:none;width:4em}  /* 4 個字 × 14px＝56，三組對齊 */
+  .g-works a,.g-contact a,.g-resume a{align-self:auto}
+}
 
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
    數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
@@ -639,11 +646,6 @@ body.ialock{overflow:hidden}
       <div class="fgroup">
         <p>UI/UX 設計師｜產品設計與平面設計背景</p>
         <p>工具｜Figma / Photoshop / Illustrator</p>
-      </div>
-      <div class="sp"></div>
-      <div class="fgroup g-works">
-        <h4>更多作品</h4>
-        <a href="https://www.behance.net/a194dac2" target="_blank" rel="noopener">Behance</a>
       </div>
       <div class="sp"></div>
       <div class="fgroup g-resume">

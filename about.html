@@ -49,17 +49,17 @@ button{font:inherit;color:inherit}
 /* ===== 首屏（關於我）：淺青綠底；照片、名字、職稱同首頁 ===== */
 .me{background:var(--chip-bg)}
 .hero{display:flex;align-items:stretch;gap:56px;padding-top:64px;padding-bottom:64px}
-.photo{width:303px;height:303px;border-radius:50px;border:3px solid #fff;display:block;object-fit:cover;flex-shrink:0;background:var(--ph)}
-.intro{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:24px 0}
+.photo{width:205px;height:205px;border-radius:50px;border:3px solid #fff;display:block;object-fit:cover;flex-shrink:0;background:var(--ph)}
+.intro{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:0}
 .name{display:flex;flex-direction:column;gap:8px}
 .hero h1{font-size:32px;line-height:40px;font-weight:700}
 .role-line{font-size:16px;line-height:26px;font-weight:400;color:var(--ink)}
 .contacts{display:flex;flex-wrap:nowrap;gap:16px clamp(24px,calc((100% - 440px) / 2),80px)}
 .ct{display:flex;flex-direction:column;gap:8px}
 .ct h2{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
-.ct a{display:inline-flex;align-items:center;gap:8px;font-size:20px;line-height:28px;font-weight:400;transition:color .2s}
+.ct a{display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:26px;font-weight:400;transition:color .2s}
 .ct a:hover,.ct a:active,.ct a:focus-visible{color:var(--accent-text)}
-.ct svg{width:24px;height:24px;flex-shrink:0}
+.ct svg{width:20px;height:20px;flex-shrink:0}
 
 /* ===== 關於我 ===== */
 /* 1100 以上：區塊標題放左欄；1099 以下改上下排 */
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit}
 .when{display:flex;flex-direction:column;font-size:14px;line-height:20px;color:var(--gray);padding-top:4px}
 .what{display:flex;flex-direction:column;max-width:640px}
 .what h3{font-size:20px;line-height:28px;font-weight:700}
-.what .co{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text);margin-top:4px}
+.what .co{font-size:14px;line-height:20px;font-weight:400;color:var(--accent-text);margin-top:4px}
 .what ul{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .what li{list-style:none;font-size:16px;line-height:26px}
 .bar{position:relative;padding-left:12px}
@@ -102,14 +102,12 @@ button{font:inherit;color:inherit}
 @media (max-width:1099px){
   :root{--pad:60px}
   .hero{gap:40px}
-  .intro{padding:16px 0}
   .contacts{display:grid;grid-template-columns:auto auto;justify-content:start;gap:16px 40px}
-  .ct:last-child{grid-column:1 / -1}
   .block{grid-template-columns:minmax(0,1fr);gap:40px}
   .block h2{padding-top:0}
 }
 @media (max-width:899px){
-  .photo{width:min(303px,calc(100% - 320px));height:auto;aspect-ratio:1/1;align-self:center}
+  .photo{width:205px;height:205px;align-self:center}
   .intro{flex:1;justify-content:center;padding:0}
   .contacts{display:flex;flex-direction:column;gap:16px}
 }
@@ -120,7 +118,6 @@ button{font:inherit;color:inherit}
   .intro{align-self:stretch;width:auto;padding:0;justify-content:flex-start}
   .foot-cols{flex-direction:column;gap:24px}
   .foot-cols .sp{display:none}
-  .g-works{order:1}.g-contact{order:2}.g-resume{order:3}
   .row{grid-template-columns:minmax(0,1fr);gap:8px}
   .when{flex-direction:row;gap:8px;padding-top:0}
   .block{gap:32px}
@@ -149,6 +146,12 @@ button{font:inherit;color:inherit}
   .nav:has(.mobile-menu.open) .nav-inner::before{opacity:0}
   .nav:has(.mobile-menu.open) .mobile-menu.open{position:absolute;z-index:-1;top:16px;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));margin:0;padding:64px var(--float-out) 16px;background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
   .mobile-menu a{text-align:center}
+}
+/* 2026.12.19 關於我首屏聯絡方式（小標 14／20、連結 16／26、圖示 20）；699 以下：同一排（左小標、右連結，文字基線對齊），標籤欄寬以「線上履歷」為準 */
+@media (max-width:699px){
+  .ct{flex-direction:row;align-items:baseline;gap:16px}  /* 標籤和連結用文字基線對齊 */
+  .ct h2{flex:none;width:4em}  /* 4 個字 × 14px＝56 */
+  .ct a{align-items:baseline}.ct svg{align-self:center}  /* Email 那排由文字決定基線，信封圖示仍垂直置中 */
 }
 </style>
 </head>
@@ -181,7 +184,6 @@ button{font:inherit;color:inherit}
         <div class="role-line">UI/UX 設計師｜產品設計與平面設計背景</div>
       </div>
       <div class="contacts">
-        <div class="ct"><h2>更多視覺作品</h2><a href="https://www.behance.net/a194dac2" target="_blank" rel="noopener">Behance</a></div>
         <div class="ct"><h2>線上履歷</h2><a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a></div>
         <div class="ct"><h2>聯繫我</h2><a href="mailto:if113013@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>if113013@gmail.com</a></div>
       </div>
