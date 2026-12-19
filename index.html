@@ -149,6 +149,17 @@ a{color:inherit;text-decoration:none}
 @media (max-width:430px){:root{--pad:24px;--float-out:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.card{opacity:1;transform:none}}
 
+/* 2026.12.19 手機版選單展開：Logo、漢堡按鈕和選單項目在同一張懸浮白卡片裡（不管有沒有捲動）；收合後恢復原樣 */
+@media (max-width:559px){
+  .nav.scrolled .nav-inner{height:64px}  /* 2026.12.19 懸浮卡片高度改成規範的 64，同案例頁 */
+  .nav:has(.mobile-menu.open){background:transparent;padding-top:16px}
+  .nav:not(.scrolled):has(.mobile-menu.open){margin-bottom:-16px}  /* 頁面在頂端時：導覽列佔的高度維持 64，下面內容不跳動 */
+  .nav:has(.mobile-menu.open) .nav-inner{height:64px}
+  .nav:has(.mobile-menu.open) .nav-inner::before{opacity:0}
+  .nav:has(.mobile-menu.open) .mobile-menu.open{position:absolute;z-index:-1;top:16px;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));margin:0;padding:64px var(--float-out) 16px;background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
+  .mobile-menu a{text-align:center}
+}
+
 /* ===== 全站文字規範（2026.12.06，與案例頁共用；此區塊放在最後） ===== */
 .hero h1,.card h3{font-size:32px;line-height:40px}
 .intro-text p,.details p{font-size:16px;line-height:26px}

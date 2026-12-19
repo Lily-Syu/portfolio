@@ -563,6 +563,16 @@ body.ialock{overflow:hidden}
 .xh-narrow{display:none}
 @media (max-width:699px){.xh-wide{display:none}.xh-narrow{display:block}}
 
+/* 2026.12.19 手機版選單展開：Logo、漢堡按鈕和選單項目在同一張懸浮白卡片裡（不管有沒有捲動）；收合後恢復原樣 */
+@media (max-width:559px){
+  .nav:has(.mobile-menu.open){background:transparent;padding-top:16px}
+  .nav:not(.scrolled):has(.mobile-menu.open){margin-bottom:-16px}  /* 頁面在頂端時：導覽列佔的高度維持 64，下面內容不跳動 */
+  .nav:has(.mobile-menu.open) .nav-inner{height:64px}
+  .nav:has(.mobile-menu.open) .nav-inner::before{opacity:0}
+  .nav:has(.mobile-menu.open) .mobile-menu.open{position:absolute;z-index:-1;top:16px;left:calc(var(--pad) - var(--float-out));right:calc(var(--pad) - var(--float-out));margin:0;padding:64px var(--float-out) 16px;background:#fff;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
+  .mobile-menu a{text-align:center}
+}
+
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
    數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
