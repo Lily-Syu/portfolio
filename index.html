@@ -31,6 +31,8 @@ a{color:inherit;text-decoration:none}
 .nav.scrolled .nav-inner::before{opacity:1}
 .nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
 .left{display:flex;align-items:center}
+/* 2026.12.20 導覽列 560 以上：Logo 靠左、選單按鈕靠右，最後一個按鈕的文字對齊內容區右邊（抵銷右內距 16） */
+@media (min-width:560px){.left{flex:1;justify-content:space-between}.links{margin-right:-16px}}
 .logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
 .logo span{color:var(--accent)}
 .links{display:flex}
@@ -166,6 +168,8 @@ a{color:inherit;text-decoration:none}
   .g-works a,.g-contact a,.g-resume a{align-self:auto}
 }
 
+/* 2026.12.20 卡片上文下圖時（699 以下）：標籤靠左、日期靠右，對齊文字區右邊 */
+@media (max-width:699px){.meta{justify-content:space-between}}
 /* ===== 全站文字規範（2026.12.06，與案例頁共用；此區塊放在最後） ===== */
 .hero h1,.card h3{font-size:32px;line-height:40px}
 .intro-text p,.details p{font-size:16px;line-height:26px}

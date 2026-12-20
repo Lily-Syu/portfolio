@@ -32,6 +32,8 @@ ul,ol{padding-left:1.4em}
 .nav.scrolled .nav-inner::before{opacity:1}
 .nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
 .left{display:flex;align-items:center}
+/* 2026.12.20 導覽列 560 以上：Logo 靠左、選單按鈕靠右，最後一個按鈕的文字對齊內容區右邊（抵銷右內距 16） */
+@media (min-width:560px){.left{flex:1;justify-content:space-between}.links{margin-right:-16px}}
 .logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
 .logo span{color:var(--accent)}
 .links{display:flex}
@@ -559,6 +561,9 @@ body.ialock{overflow:hidden}
   .g-works a,.g-contact a,.g-resume a{align-self:auto}
 }
 
+/* 2026.12.20 有編號的小標（例：1. 學到什麼）：不放綠色直條、不內縮，和上方大標左側對齊；沒編號的小標維持直條 */
+.sep.num,.vrow.num{padding-left:0}
+.sep.num>h4::before,.vrow.num::before{display:none}
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
    數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
@@ -900,9 +905,9 @@ body.ialock{overflow:hidden}
 
         <div class="unit">
           <p class="eyebrow">反思與下一步</p>
-          <div class="sep"><h4>1. 學到什麼</h4><p>雖然做了 Excel，但畢竟還是兩個工具，沒有同步功能，資料還是可能會錯誤。解法是讓資料只進來一次。這也是我第一次設計手機 App：練習把原系統的大表格拆成適合手機的卡片和步驟，也開始照 iOS 規範設計元件。</p></div>
-          <div class="sep"><h4>2. 下次會怎麼做</h4><p>這是我的第一個 UI/UX 作品，設計做到原型就停了。下次會找使用者討論，並實際操作測試。</p></div>
-          <div class="sep"><h4>3. 目前解決了什麼、還沒證明什麼</h4>
+          <div class="sep num"><h4>1. 學到什麼</h4><p>雖然做了 Excel，但畢竟還是兩個工具，沒有同步功能，資料還是可能會錯誤。解法是讓資料只進來一次。這也是我第一次設計手機 App：練習把原系統的大表格拆成適合手機的卡片和步驟，也開始照 iOS 規範設計元件。</p></div>
+          <div class="sep num"><h4>2. 下次會怎麼做</h4><p>這是我的第一個 UI/UX 作品，設計做到原型就停了。下次會找使用者討論，並實際操作測試。</p></div>
+          <div class="sep num"><h4>3. 目前解決了什麼、還沒證明什麼</h4>
             <dl class="steps">
               <dt>已完成</dt><dd>把經費總覽併進請款流程，完成手機版高保真原型</dd>
               <dt>還沒證明</dt><dd>新設計能不能真的減少主管核對的時間；手機版是否真的讓外出請款更順手</dd>

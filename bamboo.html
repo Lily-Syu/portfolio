@@ -32,6 +32,8 @@ ul,ol{padding-left:1.4em}
 .nav.scrolled .nav-inner::before{opacity:1}
 .nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
 .left{display:flex;align-items:center}
+/* 2026.12.20 導覽列 560 以上：Logo 靠左、選單按鈕靠右，最後一個按鈕的文字對齊內容區右邊（抵銷右內距 16） */
+@media (min-width:560px){.left{flex:1;justify-content:space-between}.links{margin-right:-16px}}
 .logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
 .logo span{color:var(--accent)}
 .links{display:flex}
@@ -562,6 +564,9 @@ body.ialock{overflow:hidden}
   .g-works a,.g-contact a,.g-resume a{align-self:auto}
 }
 
+/* 2026.12.20 有編號的小標（例：1. 學到什麼）：不放綠色直條、不內縮，和上方大標左側對齊；沒編號的小標維持直條 */
+.sep.num,.vrow.num{padding-left:0}
+.sep.num>h4::before,.vrow.num::before{display:none}
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
    數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
@@ -673,9 +678,9 @@ body.ialock{overflow:hidden}
         <h2>定義問題</h2>
         <div class="unit">
           <div class="flow">
-            <div class="vrow"><div><b>1. 資料散在各處</b></div><p>政府網站多半只介紹基礎技法，其他花紋只能從工藝師教學、社群分享、書籍和實體作品裡慢慢收集。</p></div>
-            <div class="vrow"><div><b>2. 很多花紋沒有固定名稱</b></div><p>基礎的編法中官方、民間、日文的叫法混在一起，同一個花紋有好幾個名字，更多延伸花紋則在網路上找不到名字（網站目前 17 種花紋裡，有 12 種不確定名稱）。</p></div>
-            <div class="vrow"><div><b>3. 看到了也查不到</b></div><p>不知道名字，就沒辦法搜尋怎麼編。</p></div>
+            <div class="vrow num"><div><b>1. 資料散在各處</b></div><p>政府網站多半只介紹基礎技法，其他花紋只能從工藝師教學、社群分享、書籍和實體作品裡慢慢收集。</p></div>
+            <div class="vrow num"><div><b>2. 很多花紋沒有固定名稱</b></div><p>基礎的編法中官方、民間、日文的叫法混在一起，同一個花紋有好幾個名字，更多延伸花紋則在網路上找不到名字（網站目前 17 種花紋裡，有 12 種不確定名稱）。</p></div>
+            <div class="vrow num"><div><b>3. 看到了也查不到</b></div><p>不知道名字，就沒辦法搜尋怎麼編。</p></div>
           </div>
           <div class="pair">
             <div class="box hl" style="grid-column:1/-1"><h4>設計提問</h4><p>如何讓竹編學習者即使不知道花紋的名字，也能找到花紋，並知道從哪裡開始編？</p></div>
@@ -748,10 +753,10 @@ body.ialock{overflow:hidden}
         </div>
         <div class="unit">
           <p class="eyebrow">反思</p>
-          <div class="sep"><h4>1. 還沒做使用者測試</h4><p>目前的設計主要根據我自己的學習經驗。下一步想請學竹編的朋友實際用用看。</p></div>
-          <div class="sep"><h4>2. 先訂規則</h4><p>整理大量資料時，要先訂好分類和編號規則，資料才不會越堆越亂。</p></div>
-          <div class="sep"><h4>3. 名稱難以確認</h4><p>只靠網路搜尋，很難確認花紋是不是真的沒有名字、名稱是否正確，歸類時常常要取捨。很多花紋還是「暫名」「待命名」，會讓資料看起來不夠可靠，這是我還在想怎麼改善的地方。</p></div>
-          <div class="sep"><h4>4. 從使用者角度看熟悉的事</h4><p>把自己的嗜好做成產品，要從使用者的角度，重新看自己熟悉的事。</p></div>
+          <div class="sep num"><h4>1. 還沒做使用者測試</h4><p>目前的設計主要根據我自己的學習經驗。下一步想請學竹編的朋友實際用用看。</p></div>
+          <div class="sep num"><h4>2. 先訂規則</h4><p>整理大量資料時，要先訂好分類和編號規則，資料才不會越堆越亂。</p></div>
+          <div class="sep num"><h4>3. 名稱難以確認</h4><p>只靠網路搜尋，很難確認花紋是不是真的沒有名字、名稱是否正確，歸類時常常要取捨。很多花紋還是「暫名」「待命名」，會讓資料看起來不夠可靠，這是我還在想怎麼改善的地方。</p></div>
+          <div class="sep num"><h4>4. 從使用者角度看熟悉的事</h4><p>把自己的嗜好做成產品，要從使用者的角度，重新看自己熟悉的事。</p></div>
         </div>
         <div class="unit">
           <p class="eyebrow">下一步</p>

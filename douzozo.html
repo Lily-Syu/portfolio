@@ -32,6 +32,8 @@ ul,ol{padding-left:1.4em}
 .nav.scrolled .nav-inner::before{opacity:1}
 .nav.scrolled .mobile-menu.open{background:#fff;margin:8px calc(var(--pad) - var(--float-out)) 0;padding:8px var(--float-out) 16px;border-radius:var(--r-m);box-shadow:0 10px 24px rgba(209,209,209,.5)}
 .left{display:flex;align-items:center}
+/* 2026.12.20 導覽列 560 以上：Logo 靠左、選單按鈕靠右，最後一個按鈕的文字對齊內容區右邊（抵銷右內距 16） */
+@media (min-width:560px){.left{flex:1;justify-content:space-between}.links{margin-right:-16px}}
 .logo{font-size:20px;line-height:28px;font-weight:700;padding-right:16px}
 .logo span{color:var(--accent)}
 .links{display:flex}
@@ -553,6 +555,9 @@ body.ialock{overflow:hidden}
   .g-works a,.g-contact a,.g-resume a{align-self:auto}
 }
 
+/* 2026.12.20 有編號的小標（例：1. 學到什麼）：不放綠色直條、不內縮，和上方大標左側對齊；沒編號的小標維持直條 */
+.sep.num,.vrow.num{padding-left:0}
+.sep.num>h4::before,.vrow.num::before{display:none}
 /* ===== 全站文字規範（2026.12.06，與首頁共用；此區塊放在最後，勿在後面再改字級） =====
    數值同 Project「全站設計規範.md」：大標／引言／數字 32/40（559 以下 24/32）｜章節標題 20/28｜人物卡名字 20/28｜小標題 16/24 粗｜內文 16/26｜品牌標籤 14/20、單元小標 16/26，兩者皆青綠 #1C7F82 粗｜標籤、註解 14/20 */
 .info h1,.unit h3,.pull blockquote,.stats b{font-size:32px;line-height:40px}
@@ -1172,10 +1177,10 @@ body.ialock{overflow:hidden}
 
         <div class="unit">
           <p class="eyebrow">反思與下一步</p>
-          <div class="sep"><h4>1. 學到什麼</h4><p>我學到先弄清楚使用者真正的負擔在哪裡，而不是追求一個能收齊所有請假的完美系統。一開始我想讓所有請假都線上化，訪談後才理解，老師真正需要的是減少重複的回覆與抄寫。</p></div>
+          <div class="sep num"><h4>1. 學到什麼</h4><p>我學到先弄清楚使用者真正的負擔在哪裡，而不是追求一個能收齊所有請假的完美系統。一開始我想讓所有請假都線上化，訪談後才理解，老師真正需要的是減少重複的回覆與抄寫。</p></div>
           
-          <div class="sep"><h4>2. 下次會怎麼做</h4><p>下次會在第一次訪談就確認課程類型與報名規則，並更早讓老師操作上線版本。這次大部分問題是我自己測試時發現的，之後要讓使用者更早參與測試，避免漏掉設計者以為很直覺的地方。</p></div>
-          <div class="sep"><h4>3. 目前解決了什麼、還沒證明什麼</h4>
+          <div class="sep num"><h4>2. 下次會怎麼做</h4><p>下次會在第一次訪談就確認課程類型與報名規則，並更早讓老師操作上線版本。這次大部分問題是我自己測試時發現的，之後要讓使用者更早參與測試，避免漏掉設計者以為很直覺的地方。</p></div>
+          <div class="sep num"><h4>3. 目前解決了什麼、還沒證明什麼</h4>
             <dl class="steps">
               <dt>已完成</dt><dd>已上線，老師完成 1 次實際操作</dd>
               <dt>還沒證明</dt><dd>家長端尚未由真實家長測試，系統也還沒正式使用，無法確認老師的負擔是否真的下降</dd>
