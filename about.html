@@ -57,9 +57,8 @@ button{font:inherit;color:inherit}
 .contacts{display:flex;flex-wrap:nowrap;gap:16px clamp(24px,calc((100% - 440px) / 2),80px)}
 .ct{display:flex;flex-direction:column;gap:8px}
 .ct h2{font-size:14px;line-height:20px;font-weight:700;color:var(--accent-text)}
-.ct a{display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:26px;font-weight:400;transition:color .2s}
+.ct a{display:inline-flex;align-items:center;font-size:16px;line-height:26px;font-weight:400;transition:color .2s}
 .ct a:hover,.ct a:active,.ct a:focus-visible{color:var(--accent-text)}
-.ct svg{width:20px;height:20px;flex-shrink:0}
 
 /* ===== 關於我 ===== */
 /* 1100 以上：區塊標題放左欄；1099 以下改上下排 */
@@ -95,8 +94,7 @@ button{font:inherit;color:inherit}
 .fgroup h4{font-size:14px;line-height:22px;font-weight:700}
 .fgroup a{align-self:flex-start;transition:color .2s}
 .fgroup a:hover,.fgroup a:active,.fgroup a:focus-visible{color:var(--accent-text)}
-.mail{display:inline-flex;align-items:center;gap:8px}
-.mail svg{width:20px;height:20px;flex-shrink:0}
+.mail{display:inline-flex;align-items:center}
 
 /* ===== 響應式（切換點同首頁） ===== */
 @media (max-width:1099px){
@@ -151,7 +149,6 @@ button{font:inherit;color:inherit}
 @media (max-width:699px){
   .ct{flex-direction:row;align-items:baseline;gap:16px}  /* 標籤和連結用文字基線對齊 */
   .ct h2{flex:none;width:4em}  /* 4 個字 × 14px＝56 */
-  .ct a{align-items:baseline}.ct svg{align-self:center}  /* Email 那排由文字決定基線，信封圖示仍垂直置中 */
 }
 /* 2026.12.20 技能／經歷／學歷三個區塊之間的分隔線：1px 灰線同每段經歷之間的線，跟內容同寬；線放在區塊間距正中間（上下各 48，559 以下各 32） */
 .about .wrap{gap:48px}
@@ -192,7 +189,7 @@ button{font:inherit;color:inherit}
       </div>
       <div class="contacts">
         <div class="ct"><h2>線上履歷</h2><a href="https://www.cake.me/me/yajing-syu" target="_blank" rel="noopener">CakeResume</a></div>
-        <div class="ct"><h2>聯繫我</h2><a href="mailto:if113013@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>if113013@gmail.com</a></div>
+        <div class="ct"><h2>聯繫我</h2><a href="mailto:if113013@gmail.com">if113013@gmail.com</a></div>
       </div>
     </div>
   </div>
