@@ -92,7 +92,6 @@ button{font:inherit;color:inherit}
 .lb-next{right:24px;top:50%;transform:translateY(-50%)}
 
 /* ===== 頁尾（同首頁） ===== */
-.foot{border-top:1px solid var(--line)}  /* 2026.12.19 卡片區和頁尾之間的滿版分隔線，同其他頁 */
 .foot .wrap{display:flex;flex-direction:column;gap:16px;padding-top:64px;padding-bottom:80px}
 .foot h2{font-size:20px;line-height:28px;font-weight:700}
 .foot-cols{display:flex;align-items:flex-start}
@@ -143,6 +142,8 @@ button{font:inherit;color:inherit}
 /* 2026.12.15 559 以下卡片也排兩欄；899 以下年份和標題上下排（Mio 決定） */
 @media (max-width:559px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 @media (max-width:899px){.work .header{flex-direction:column;align-items:flex-start;gap:0}}
+/* 2026.12.20 559 以下卡片年份與作品名稱 13／20（Mio 同意的例外，低於全站最小 14），字重、顏色不變；電腦版維持 14 */
+@media (max-width:559px){.work .date,.work h3{font-size:13px;line-height:20px}}
 /* 2026.12.19 手機版選單展開：Logo、漢堡按鈕和選單項目在同一張懸浮白卡片裡（不管有沒有捲動）；收合後恢復原樣 */
 @media (max-width:559px){
   .nav.scrolled .nav-inner{height:64px}  /* 2026.12.19 懸浮卡片高度改成規範的 64，同案例頁 */

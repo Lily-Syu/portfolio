@@ -153,6 +153,13 @@ button{font:inherit;color:inherit}
   .ct h2{flex:none;width:4em}  /* 4 個字 × 14px＝56 */
   .ct a{align-items:baseline}.ct svg{align-self:center}  /* Email 那排由文字決定基線，信封圖示仍垂直置中 */
 }
+/* 2026.12.20 技能／經歷／學歷三個區塊之間的分隔線：1px 灰線同每段經歷之間的線，跟內容同寬；線放在區塊間距正中間（上下各 48，559 以下各 32） */
+.about .wrap{gap:48px}
+.block+.block{border-top:1px solid var(--line);padding-top:48px}
+@media (max-width:559px){
+  .about .wrap{gap:32px}
+  .block+.block{padding-top:32px}
+}
 </style>
 </head>
 <body>
@@ -205,7 +212,7 @@ button{font:inherit;color:inherit}
       <div class="rows">
       <div class="row">
         <div class="when"><span>2023.05 - 2026.08</span><span>台北</span></div>
-        <div class="what"><h3>平面設計師</h3><p class="co">香港商捷時海外貿易有限公司台灣分公司（佐丹奴 Giordano）</p><ul><li class="bar">每年負責 5–7 場大型門市活動視覺（週年慶、會員日）與 15+ 件節慶文宣，以及每週門市 POP、社群圖文、DM 與影片。</li><li class="bar">每年參與 4 場品牌形象拍攝（2 大品牌）。</li><li class="bar">擔任 20+ 位區域業務的需求窗口，收斂並排定需求優先順序；透過巡店觀察文宣成效，依第一線回饋迭代設計。</li></ul></div>
+        <div class="what"><h3>平面設計師</h3><p class="co">香港商捷時海外貿易有限公司台灣分公司<br>（佐丹奴 Giordano）</p><ul><li class="bar">每年負責 5–7 場大型門市活動視覺（週年慶、會員日）與 15+ 件節慶文宣，以及每週門市 POP、社群圖文、DM 與影片。</li><li class="bar">每年參與 4 場品牌形象拍攝，涵蓋 2 大品牌。</li><li class="bar">擔任 20+ 位區域業務的需求窗口，收斂並排定需求優先順序；透過巡店觀察文宣成效，依第一線回饋迭代設計。</li></ul></div>
       </div>
       <div class="row">
         <div class="when"><span>2022.06 - 2023.01</span><span>台北</span></div>
@@ -213,11 +220,11 @@ button{font:inherit;color:inherit}
       </div>
       <div class="row">
         <div class="when"><span>2021.10 - 2022.04</span><span>台中</span></div>
-        <div class="what"><h3>平面設計師</h3><p class="co">荔寶文創股份有限公司</p><ul><li class="bar">參與 5 起文化活動專案（如：山那邊的市集），負責部分活動視覺、現場導覽圖、Truss 結構視覺與指示系統。</li><li class="bar">新惠生醫院導引系統視覺改造，並與廠商確認尺寸與材料規格。</li><li class="bar">完成 6 件包裝設計，從結構提案、視覺設計到打樣送印全程對接廠商。</li><li class="bar">《茂林 20 週年》專書排版與封面，以及中區國稅局等公部門與企業的社群圖文、名片與 DM。</li></ul></div>
+        <div class="what"><h3>平面設計師</h3><p class="co">荔寶文創股份有限公司</p><ul><li class="bar">參與山那邊的市集等 5 起文化活動專案，負責部分活動視覺、現場導覽圖、Truss 結構視覺與指示系統。</li><li class="bar">新惠生醫院導引系統視覺改造，並與廠商確認尺寸與材料規格。</li><li class="bar">完成 6 件包裝設計，從結構提案、視覺設計到打樣送印全程對接廠商。</li><li class="bar">《茂林 20 週年》專書排版與封面，以及中區國稅局等公部門與企業的社群圖文、名片與 DM。</li></ul></div>
       </div>
       <div class="row">
         <div class="when"><span>2019.08 - 2021.04</span><span>台中</span></div>
-        <div class="what"><h3>家飾產品設計＆3D建模師</h3><p class="co">泰源設計有限公司</p><ul><li class="bar">設計歐美市場節慶家飾與小型燈飾（如：聖誕節、萬聖節），從造型發想、結構設計到打樣。</li><li class="bar">以 Rhino、ZBrush 建模、KeyShot 算圖製作產品提案，並負責商品攝影與後製。</li></ul></div>
+        <div class="what"><h3>家飾產品設計＆3D建模師</h3><p class="co">泰源設計有限公司</p><ul><li class="bar">設計歐美市場聖誕節、萬聖節等節慶家飾與小型燈飾，從造型發想、結構設計到打樣。</li><li class="bar">以 Rhino、ZBrush 建模、KeyShot 算圖製作產品提案，並負責商品攝影與後製。</li></ul></div>
       </div>
       </div>
     </section>
@@ -226,7 +233,7 @@ button{font:inherit;color:inherit}
       <div class="rows">
       <div class="row">
         <div class="when"><span>2015 - 2019</span></div>
-        <div class="what"><h3>藝術與設計學系</h3><p class="co">國立清華大學</p><p class="desc">大學期間深耕陶藝與木作，以 Rhino 建模設計家具，並透過實際試用調整尺寸與細節。畢業製作入圍新一代設計展「金點新秀年度最佳設計獎－工藝設計類」。曾擔任畢業展總召及多項活動幹部，具備時間規劃與團隊領導經驗。</p></div>
+        <div class="what"><h3>藝術與設計學系</h3><p class="co">國立清華大學</p><p class="desc">大學期間深耕陶藝與木作，以 Rhino 建模設計家具，並透過實際試用調整尺寸與細節。畢業製作入圍新一代設計展「金點新秀年度最佳設計獎・工藝設計類」。曾擔任畢業展總召及多項活動幹部，具備時間規劃與團隊領導經驗。</p></div>
       </div>
       </div>
     </section>

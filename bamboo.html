@@ -541,6 +541,9 @@ body.ialock{overflow:hidden}
 .auditrow .steps{grid-template-columns:auto minmax(0,1fr);gap:12px}
 .auditrow .steps dd{margin-bottom:0}  /* 所有寬度：數字與文字維持同一行 */
 @media (max-width:799px){.auditrow{grid-template-columns:minmax(0,1fr);gap:24px}}
+/* 2026.12.20 竹編頁編號列表：所有寬度數字在左、文字接在後面（換行時對齊文字開頭），欄距 12，照請款系統「原系統盤點」寫法 */
+.steps{grid-template-columns:auto minmax(0,1fr);gap:12px}
+.steps dd{margin-bottom:0}
 
 /* 2026.12.19 手機版選單展開：Logo、漢堡按鈕和選單項目在同一張懸浮白卡片裡（不管有沒有捲動）；收合後恢復原樣 */
 @media (max-width:559px){
