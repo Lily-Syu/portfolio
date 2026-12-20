@@ -242,6 +242,19 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 const nav = document.querySelector('.nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
 
+// 2026.12.20 手機版選單：點選單卡片以外的地方、或按 Esc 就關閉；點卡片裡面（包括 Logo 那一排）不關閉，漢堡按鈕照舊開關
+const menu = document.querySelector('.mobile-menu');
+document.addEventListener('click', e => {
+  if (!menu.classList.contains('open')) return;
+  const r = menu.getBoundingClientRect();
+  if (!r.width) { menu.classList.remove('open'); return; }  // 視窗拉寬、選單已隱藏時：只收起，不擋點擊
+  if (e.target.closest('.menu-btn, .mobile-menu, .nav-inner')) return;
+  if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+  e.preventDefault(); e.stopPropagation();  // 這一下只用來關選單，不會誤點到下面的卡片或連結
+  menu.classList.remove('open');
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.classList.remove('open'); });
+
 // 進場：捲動到時從下方淡入
 const works = [...document.querySelectorAll('.work')];
 const lbWorks = works.filter(w => w.tagName === 'BUTTON');  // 連到作品頁的卡片不開放大檢視

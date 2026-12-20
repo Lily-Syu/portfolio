@@ -555,7 +555,11 @@ body.ialock{overflow:hidden}
 .vimg img{aspect-ratio:auto}
 
 @media (max-width:699px){.vsec>.wrap{padding-top:24px;padding-bottom:40px}.vwork .top{padding-bottom:16px}}  /* 窄螢幕段落間距：段落之間 64、頁首到第一段 40 */
-@media (max-width:559px){.vwork .top{padding-top:16px}.vwork .meta{flex-direction:column}.vsec>.wrap{gap:24px}}
+@media (max-width:559px){.vwork .top{padding-top:16px}.vwork .meta{column-gap:40px}.vsec>.wrap{gap:24px}}  /* 2026.12.20 我的角色／使用工具：放得下就並排（欄距 40），放不下「使用工具」整欄換到下一行（上下間距 16 同原本） */
+/* 2026.12.20 頁首順序：說明 → 我的角色／使用工具 → 1px 灰線 → 第一段；說明→角色 32、工具→線 40、線→第一段 42（699 以下 16／24） */
+.vwork .top{padding-bottom:0}
+.vwork .info-sep{margin-top:40px}
+@media (max-width:699px){.vwork .top{padding-bottom:0}.vwork .info-sep{margin-top:16px}}
 
 /* 2026.12.19 手機版選單展開：Logo、漢堡按鈕和選單項目在同一張懸浮白卡片裡（不管有沒有捲動）；收合後恢復原樣 */
 @media (max-width:559px){
@@ -623,12 +627,12 @@ body.ialock{overflow:hidden}
     <div class="lead">
       <p>與行銷、採購討論衣服上架時間，與設計師溝通衣服特色，將衣服介紹融入社群圖文中。</p>
     </div>
-    <hr class="info-sep">
     <dl class="meta">
       <div><dt>我的角色</dt><dd>社群排版</dd></div>
       <div><dt>使用工具</dt><dd>Illustrator · Photoshop</dd></div>
     </dl>
   </div>
+  <hr class="info-sep">
 </header>
 
 <!-- 1. 社群圖文（不放單元小標） -->
@@ -666,6 +670,19 @@ body.ialock{overflow:hidden}
 {
   const nav = document.querySelector('.nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+
+// 2026.12.20 手機版選單：點選單卡片以外的地方、或按 Esc 就關閉；點卡片裡面（包括 Logo 那一排）不關閉，漢堡按鈕照舊開關
+const menu = document.querySelector('.mobile-menu');
+document.addEventListener('click', e => {
+  if (!menu.classList.contains('open')) return;
+  const r = menu.getBoundingClientRect();
+  if (!r.width) { menu.classList.remove('open'); return; }  // 視窗拉寬、選單已隱藏時：只收起，不擋點擊
+  if (e.target.closest('.menu-btn, .mobile-menu, .nav-inner')) return;
+  if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+  e.preventDefault(); e.stopPropagation();  // 這一下只用來關選單，不會誤點到下面的卡片或連結
+  menu.classList.remove('open');
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.classList.remove('open'); });
 
   // 目錄：捲到哪一章就標示哪一章
   const links = [...document.querySelectorAll('.toc a')];
