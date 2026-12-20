@@ -156,6 +156,9 @@ button{font:inherit;color:inherit}
 }
 /* 2026.12.20 技能兩組：所有寬度都上下排（間距 24，同手機版） */
 .skills{flex-direction:column;gap:24px}
+/* 2026.12.20 技能內容左邊對齊經歷職稱、學歷科系：多空出日期欄 160＋欄距 24＝184；699 以下日期移到上方時不內縮 */
+.skills{padding-left:184px}
+@media (max-width:699px){.skills{padding-left:0}}
 </style>
 </head>
 <body>
