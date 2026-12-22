@@ -232,6 +232,7 @@ ul,ol{padding-left:1.4em}
 .meta{gap:80px;padding-top:0;border-top:none}
 .meta dt{font-size:16px;line-height:24px}
 .meta dd{font-size:16px;line-height:24px;margin-top:4px}
+.meta dd a{color:var(--teal);font-weight:500}
 /* 目錄：膠囊按鈕，捲動時黏在懸浮導覽列下方 */
 .toc-bar{position:sticky;top:96px;z-index:40;background:#fff;padding:12px 0}
 .toc{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}
@@ -710,17 +711,17 @@ body.ialock{overflow:hidden}
         <div class="unit">
           <p class="eyebrow">2. 用規範分類，用編號處理沒有名字的花紋</p>
           <p>依《技術士技能檢定竹編職類規範》分成 9 種基本編法，無法分類的歸在第 10 類「創新」。每位老師都有自己的分類方式，所以統一採用政府的規範；比起日本技法書的分類，也更貼近台灣的用法。</p>
-          <p>每個花紋有 6 位數編號：分類－花紋－竹篾配色或寬窄（例如 02-01-00）。沒有名字的花紋，也能用編號找到。介紹頁的編號旁有「?」按鈕，點開說明三段編號各代表什麼。</p>
+          <p>每個花紋有 6 位數編號：分類－花紋－竹篾配色或寬窄（例如 02-01-00）。沒有名字的花紋，也能用編號找到。介紹頁的編號有底線，點開會說明三段編號各代表什麼。</p>
           <div class="iaimg two"><img src="images/bamboo-category.jpg" style="box-sizing:border-box;border:1.5px solid #D8DCE0;border-radius:32px" alt="首頁編法分類：依技術士規範的 9 種基礎編法" ><img src="images/bamboo-number.jpg" style="box-sizing:border-box;border:1.5px solid #D8DCE0;border-radius:32px" alt="花紋介紹頁：編號 02-01-00 與類別、竹篾" ></div>
         </div>
 
         <div class="unit">
-          <p class="eyebrow">3. 讓大家一起決定名字</p>
+          <p class="eyebrow">3. 先用暫名，再收集大家的叫法</p>
           <dl class="steps">
             <dt>1.</dt><dd>名稱最多顯示兩個（用「/」分開），其他有來源的名字列在「更多稱呼」。</dd>
             <dt>2.</dt><dd>沒有來源的叫法標成「提名稱呼」，和有來源的名字分開，避免把還沒查證的名字當成正式名稱。</dd>
-            <dt>3.</dt><dd>還沒有正式名稱的花紋，先用暫時的名字，並開放「你平常怎麼叫它？」：手作者可以分享自己的叫法，也能幫喜歡的名字按愛心投票。</dd>
-            <dt>4.</dt><dd>網友提的名字不會直接變成正式名稱，票數高會更新在最前面。來源可靠的，會再經過查證改為正式名稱。</dd>
+            <dt>3.</dt><dd>還沒有正式名稱的花紋，我猶豫過要不要取名：取了名，怕被當成正式名稱；只放編號，又不好閱讀。最後決定先放一個好讀的名字當暫名，同時開放「你平常怎麼叫它？」：手作者可以分享自己的叫法，也能幫喜歡的名字按愛心投票。</dd>
+            <dt>4.</dt><dd>網友提的名字不會直接變成正式名稱，票數只影響這一區的排序，標題不會跟著變動（規劃中）。來源可靠的，會再經過查證改為正式名稱。</dd>
           </dl>
           <div class="iaimg"><img src="images/bamboo-name.jpg" style="box-sizing:border-box;border:1.5px solid #D8DCE0;border-radius:32px" alt="電腦版「你平常怎麼叫它？」：提名卡、愛心票數與分享名字" ></div>
         </div>
@@ -738,6 +739,7 @@ body.ialock{overflow:hidden}
             <dt>2.</dt><dd>用語統一：因為民間有很多說法，一律寫「直篾／橫篾」，「壓」寫在前面（壓三挑三）。</dd>
             <dt>3.</dt><dd>「編織筆記」是我在編織時找到的規律，用圖片加分析說明。製作難度較高，算是額外的想法，非主軸。</dd>
             <dt>4.</dt><dd>「實體作品」放作品照，也開放手作者分享自己的作品與個人連結。我的作品照片不多，希望透過共同累積，能從網頁看到同一個花紋做成各種物品的樣子。</dd>
+            <dt>5.</dt><dd>規劃中：分享先公布，再管理。目前只有我一個人經營，沒辦法逐則審核，所以打算讓分享直接公布，但只能在各花紋的頁面裡分享，並加上檢舉功能；被多次檢舉的內容會先隱藏，由我確認後刪除或恢復。</dd>
           </dl>
           <div class="iaimg two"><img src="images/bamboo-notes.jpg" style="box-sizing:border-box;border:1.5px solid #D8DCE0;border-radius:32px" alt="編織筆記：用圖片分析編織時找到的規律" ><img src="images/bamboo-works.jpg" style="box-sizing:border-box;border:1.5px solid #D8DCE0;border-radius:32px" alt="實體作品：作品照與分享作品" ></div>
         </div>
@@ -755,14 +757,14 @@ body.ialock{overflow:hidden}
           <p class="eyebrow">反思</p>
           <div class="sep num"><h4>1. 還沒做使用者測試</h4><p>目前的設計主要根據我自己的學習經驗。下一步想請學竹編的朋友實際用用看。</p></div>
           <div class="sep num"><h4>2. 先訂規則</h4><p>整理大量資料時，要先訂好分類和編號規則，資料才不會越堆越亂。</p></div>
-          <div class="sep num"><h4>3. 名稱難以確認</h4><p>只靠網路搜尋，很難確認花紋是不是真的沒有名字、名稱是否正確，歸類時常常要取捨。很多花紋還是「暫名」「待命名」，會讓資料看起來不夠可靠，這是我還在想怎麼改善的地方。</p></div>
-          <div class="sep num"><h4>4. 從使用者角度看熟悉的事</h4><p>把自己的嗜好做成產品，要從使用者的角度，重新看自己熟悉的事。</p></div>
+          <div class="sep num"><h4>3. 名稱難以確認</h4><p>只靠網路搜尋，很難確認花紋是不是真的沒有名字、名稱是否正確，歸類時常常要取捨。很多花紋還沒有正式名稱，會讓資料看起來不夠可靠，這是我還在想怎麼改善的地方。</p></div>
+          <div class="sep num"><h4>4. 從使用者角度看熟悉的事</h4><p>把自己的嗜好做成產品，要從使用者的角度，重新看自己熟悉的事，思考使用者能從網站獲得哪些竹編花紋資訊。</p></div>
         </div>
         <div class="unit">
           <p class="eyebrow">下一步</p>
           <div class="sep"><h4>網站內容</h4><p>繪製、收錄更多花紋，並陸續新增自己的作品照片。竹編練習多從平面花紋開始，所以先收平面花紋；立體的起底、立邊、收口比較難記錄，之後再慢慢新增。</p></div>
-          <div class="sep"><h4>和大家一起完成</h4><p>累積手作者的提名稱呼和作品照，讓圖鑑由大家一起完成；如果有機會跟工藝機構或工藝師一起合作，就能把竹編資訊補得更完整。</p></div>
-          <p>先看網站上線後的反應，反應好再思考下一步怎麼進行。</p>
+          <div class="sep"><h4>和大家一起完成</h4><p>累積手作者的提名稱呼和作品照，讓圖鑑由大家一起完成；如果有機會跟工藝機構或工藝師一起合作，就能把竹編資訊補得更完整，名稱更明確。</p><p>開放大家分享編織筆記：還在構思用怎樣的形式讓大家填寫才能整合，所以先不開放。</p></div>
+          <div class="sep"><h4>測試與迭代</h4><p>請竹編朋友測試、詢問竹編老師，獲得回饋後進行迭代。</p></div>
         </div>
       </div></section>
 
