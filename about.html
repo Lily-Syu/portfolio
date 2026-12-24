@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>關於我｜許雅淨 Ellie</title>
+<meta name="description" content="許雅淨 Ellie，UI/UX 設計師，產品設計與平面設計背景。整理技能、經歷與學歷，以及線上履歷與聯絡方式。">
+<meta property="og:title" content="關於我｜許雅淨 Ellie">
+<meta property="og:description" content="許雅淨 Ellie，UI/UX 設計師，產品設計與平面設計背景。整理技能、經歷與學歷，以及線上履歷與聯絡方式。">
+<meta property="og:image" content="https://portfolio.if113013.workers.dev/images/douzozo-home-card-wide.jpg">
+<meta property="og:url" content="https://portfolio.if113013.workers.dev/about">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="作品集的關於我頁：技能、工作經歷與學歷，左欄日期、右欄內容；白底、青綠色重點。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -172,7 +179,7 @@ button{font:inherit;color:inherit}
         <a href="index.html#uiux">UI/UX</a><a href="visual.html">視覺設計</a><a href="about.html" aria-current="page">關於我</a>
       </div>
     </div>
-    <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+    <button class="menu-btn" aria-label="開啟選單" aria-expanded="false" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
@@ -247,6 +254,9 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20),
 
 // 2026.12.20 手機版選單：點選單卡片以外的地方、或按 Esc 就關閉；點卡片裡面（包括 Logo 那一排）不關閉，漢堡按鈕照舊開關
 const menu = document.querySelector('.mobile-menu');
+// 2026.12.24 漢堡按鈕的 aria-expanded 跟著選單開關同步（漢堡按鈕、Esc、點外面都適用）
+const menuBtn = document.querySelector('.menu-btn');
+new MutationObserver(() => menuBtn.setAttribute('aria-expanded', menu.classList.contains('open'))).observe(menu, { attributes: true, attributeFilter: ['class'] });
 document.addEventListener('click', e => {
   if (!menu.classList.contains('open')) return;
   const r = menu.getBoundingClientRect();

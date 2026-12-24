@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>GIORDANO 聖誕促銷視覺設計 2023｜許雅淨 Ellie</title>
+<meta name="description" content="GIORDANO 聖誕促銷視覺設計 2023：聖誕促銷視覺運用在門市各尺寸印製物、社群媒材上，並負責打樣到印製的檔案交付。">
+<meta property="og:title" content="GIORDANO 聖誕促銷視覺設計 2023｜許雅淨 Ellie">
+<meta property="og:description" content="GIORDANO 聖誕促銷視覺設計 2023：聖誕促銷視覺運用在門市各尺寸印製物、社群媒材上，並負責打樣到印製的檔案交付。">
+<meta property="og:image" content="https://portfolio.if113013.workers.dev/images/xmas-2023-thumb.jpg">
+<meta property="og:url" content="https://portfolio.if113013.workers.dev/xmas-2023">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="作品集的視覺作品頁，介紹 2023 年為 GIORDANO 設計的聖誕促銷視覺，運用在門市各尺寸印製物與社群媒材，並負責打樣到印製的檔案交付，下方是一張組圖：酒紅底配金色 SALE 與 Happy Holidays 字樣的橫幅、橫式與直式海報，白底配青綠色重點。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -612,7 +619,7 @@ body.ialock{overflow:hidden}
         <a href="index.html#uiux">UI/UX</a><a href="visual.html" aria-current="page">視覺設計</a><a href="about.html">關於我</a>
       </div>
     </div>
-    <button class="menu-btn" aria-label="開啟選單" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+    <button class="menu-btn" aria-label="開啟選單" aria-expanded="false" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
@@ -676,6 +683,9 @@ body.ialock{overflow:hidden}
 
 // 2026.12.20 手機版選單：點選單卡片以外的地方、或按 Esc 就關閉；點卡片裡面（包括 Logo 那一排）不關閉，漢堡按鈕照舊開關
 const menu = document.querySelector('.mobile-menu');
+// 2026.12.24 漢堡按鈕的 aria-expanded 跟著選單開關同步（漢堡按鈕、Esc、點外面都適用）
+const menuBtn = document.querySelector('.menu-btn');
+new MutationObserver(() => menuBtn.setAttribute('aria-expanded', menu.classList.contains('open'))).observe(menu, { attributes: true, attributeFilter: ['class'] });
 document.addEventListener('click', e => {
   if (!menu.classList.contains('open')) return;
   const r = menu.getBoundingClientRect();
@@ -710,10 +720,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.classLi
 (function(){
   var lb=document.querySelector('.ialb');if(!lb)return;
   var inner=lb.querySelector('.ialb-inner'),btn=lb.querySelector('.ialb-close'),last=null;
-  function open(src){last=document.activeElement;var im=src.cloneNode(true);im.removeAttribute('tabindex');im.removeAttribute('aria-label');im.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});inner.innerHTML='';inner.appendChild(im);lb.classList.add('open');document.body.classList.add('ialock');lb.scrollTo(0,0);btn.focus();}
+  function open(src){last=document.activeElement;var im=src.cloneNode(true);im.removeAttribute('tabindex');im.removeAttribute('aria-label');if(src.dataset.role){im.setAttribute('role',src.dataset.role);im.removeAttribute('data-role');}else{im.removeAttribute('role');}im.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});inner.innerHTML='';inner.appendChild(im);lb.classList.add('open');document.body.classList.add('ialock');lb.scrollTo(0,0);btn.focus();}
   function close(){lb.classList.remove('open');document.body.classList.remove('ialock');if(last)last.focus();}
   document.querySelectorAll('.iaimg>img,.iaimg>svg').forEach(function(src){
     src.setAttribute('tabindex','0');
+    if(src.getAttribute('role'))src.dataset.role=src.getAttribute('role');  // 2026.12.24 可點開放大的圖片標示為按鈕，保留原本的圖片說明
+    src.setAttribute('role','button');
+    if(src.tagName==='IMG'&&src.alt&&!src.getAttribute('aria-label'))src.setAttribute('aria-label',src.alt);
     src.addEventListener('click',function(){open(src);});
     src.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(src);}});
   });
