@@ -492,6 +492,14 @@ body.ialock{overflow:hidden}
 .unit .fstep .step-tx h3,.fstep .step-tx h3{font-size:20px;line-height:28px;font-weight:700}
 .step-ph{background:transparent;border-radius:var(--r-l);padding:24px 30px;display:flex;justify-content:center} /* 2026.12.07：操作影片改白底，影片框不加底色，只留影片內的手機外框 */
 .step-ph video{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:520/1000}
+/* 2026.12.24 竹編最終介面：橫式電腦版影片在文字下方；699 以下改看直式手機版影片 */
+.vstep{display:flex;flex-direction:column;gap:24px}
+.vstep .step-tx h3{font-size:16px;line-height:26px;font-weight:700}
+.vstep .sp{display:none}
+@media (max-width:699px){
+  .vstep .pc,.fstep.rwd{display:none}
+  .vstep .sp{display:flex}
+}
 .ext{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .ext h4{font-size:16px;line-height:24px;font-weight:700}
 
@@ -900,6 +908,25 @@ body.ialock{overflow:hidden}
       <section class="chapter" id="outcome"><div class="wrap">
         <h2>成果與反思</h2>
         <div class="unit">
+          <p class="eyebrow">最終介面</p>
+          <div class="fsteps">
+            <div class="vstep">
+              <div class="step-tx"><h3><span class="step-no">1.</span>不知道名字，也能找到花紋</h3><p>從編法分類點開「斜紋編」，用示意圖比對就能找到花紋；介紹頁依序看到編號與說明、大家的叫法、編織筆記和實體作品。</p></div>
+              <div class="demo pc"><video src="images/bamboo-step1-web.mp4" poster="images/bamboo-step1-web.jpg" muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="操作影片（電腦版）：從編法分類點開斜紋編，找到壓三挑三斜紋，再依序看介紹頁的編號、名稱、編織筆記和實體作品"></video></div>
+              <div class="step-ph sp"><video src="images/bamboo-step1.mp4" poster="images/bamboo-step1.jpg" muted loop playsinline preload="metadata" width="520" height="1000" aria-label="操作影片（手機版）：從編法分類點開斜紋編，找到壓三挑三斜紋，再依序看介紹頁的編號、名稱、編織筆記和實體作品"></video></div>
+            </div>
+            <div class="fstep rwd">
+              <div class="step-tx"><h3>同一個流程，手機上重新排列</h3><p>分類卡改成一排一張，花紋一排兩張；點開花紋時，介紹頁從右邊滑入。</p></div>
+              <div class="step-ph"><video src="images/bamboo-step1.mp4" poster="images/bamboo-step1.jpg" muted loop playsinline preload="metadata" width="520" height="1000" aria-label="操作影片（手機版）：從編法分類點開斜紋編，找到壓三挑三斜紋，再依序看介紹頁的編號、名稱、編織筆記和實體作品"></video></div>
+            </div>
+            <div class="vstep">
+              <div class="step-tx"><h3><span class="step-no">2.</span>分享平常的叫法，讓名稱由大家一起補</h3><p>填寫名字、來由和來源，送出後直接公開；看到無關的內容可以檢舉，自己分享的也可以刪除。分享作品也是相同的流程。</p></div>
+              <div class="demo pc"><video src="images/bamboo-step2-web.mp4" poster="images/bamboo-step2-web.jpg" muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="操作影片（電腦版）：填寫並送出花紋的名字，接著檢舉一則無關的內容，再刪除自己的分享"></video></div>
+              <div class="step-ph sp"><video src="images/bamboo-step2.mp4" poster="images/bamboo-step2.jpg" muted loop playsinline preload="metadata" width="520" height="1000" aria-label="操作影片（手機版）：填寫並送出花紋的名字，接著檢舉一則無關的內容，再刪除自己的分享"></video></div>
+            </div>
+          </div>
+        </div>
+        <div class="unit">
           <p class="eyebrow">成果</p>
           <dl class="steps">
             <dt>1.</dt><dd>嘗試用 Cloudflare、GitHub 上線網站，目前收錄 17 種花紋（示意圖 17 張、實體作品照 7 張），有手機版和電腦版。</dd>
@@ -1006,7 +1033,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.classLi
 </script>
 <script>
 (function(){
-  var vs=document.querySelectorAll('.demo video,.fstep video');if(!vs.length)return;
+  var vs=document.querySelectorAll('.demo video,.fstep video,.vstep .sp video');if(!vs.length)return;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true;});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else{v.pause();}});},{threshold:.4});vs.forEach(function(v){io.observe(v);});
